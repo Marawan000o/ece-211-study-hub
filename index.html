@@ -682,10 +682,35 @@ aside,.map,dialog .board{scrollbar-width:thin;scrollbar-color:var(--line) transp
 @media print{
  body,body:not(.dark){background:#fff!important}
  article{border:1px solid #cbd5e1!important;box-shadow:none!important}
+ #salawat-gate{display:none!important}
 }
 
+/* Salawat Entry Gate */
+html.gate-locked,html.gate-locked body,html:has(#salawat-gate:not(.gate-leaving)),body:has(#salawat-gate:not(.gate-leaving)){overflow:hidden}
+#salawat-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,42,92,.52);backdrop-filter:blur(20px) saturate(1.15);-webkit-backdrop-filter:blur(20px) saturate(1.15);opacity:1;transition:opacity .45s ease}
+#salawat-gate.gate-leaving{opacity:0;pointer-events:none}
+.gate-card{background:#fff;border:1px solid #c3d2ea;border-radius:26px;box-shadow:0 24px 60px rgba(15,42,92,.38);width:100%;max-width:430px;padding:38px 32px 28px;text-align:center;animation:gate-in .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes gate-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.gate-icon{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(145deg,#2563eb,#0f2a5c);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(29,78,216,.38)}
+.gate-site{font-size:13px;font-weight:800;letter-spacing:.7px;color:#1d4ed8;margin:0 0 8px;direction:ltr;unicode-bidi:isolate}
+.gate-title{font-size:26px;font-weight:800;line-height:1.65;color:#0f2a5c;margin:0 0 22px}
+#gatebtn{position:relative;overflow:hidden;width:100%;min-height:60px;padding:12px 20px;border:0;border-radius:16px;background:#2563eb;color:#fff;font-size:22px;font-weight:800;box-shadow:0 6px 18px rgba(29,78,216,.28);isolation:isolate;transform:none}
+#gatebtn:hover:enabled{background:#1e40af;color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(29,78,216,.36);transform:none}
+#gatebtn.loading,#gatebtn.loading:hover:enabled{background:#2563eb;color:#fff;cursor:default;transform:none}
+#gatebtn .gatefill{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#0a2450,#123a7d 70%,#1d4ed8);transform:scaleX(0);transform-origin:right center}
+#gatebtn .gatelabel{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.gatespinner{display:none;width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:gate-spin .75s linear infinite}
+#gatebtn.loading .gatespinner{display:inline-block}
+@keyframes gate-spin{to{transform:rotate(360deg)}}
+.gate-by{font-size:12.5px;font-weight:700;color:#64748b;margin:16px 0 0;direction:ltr;unicode-bidi:isolate}
+body.dark .gate-card{background:#111c33!important;border:1.5px solid #354d73!important;color:#e2e8f0!important}
+body.dark .gate-title{color:#f8fafc!important}
+body.dark .gate-site{color:#93c5fd!important}
+body.dark .gate-by{color:#94a3b8!important}
+body.dark #gatebtn:hover:enabled:not(.loading){background:#1d4ed8}
+
 </style></head>
-<body><div id="glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="reading"></div><div id="app"></div><dialog id="draw"></dialog>
+<body><div id="glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="reading"></div><div id="salawat-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title"><div class="gate-card"><div class="gate-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M33.5 5.5A19 19 0 1 0 42.5 33 15.5 15.5 0 0 1 33.5 5.5Z" fill="#fff"/><path d="M36.5 8.5l1.7 3.9 4.2.4-3.2 2.8 1 4.1-3.7-2.2-3.6 2.2 1-4.1-3.2-2.8 4.2-.4 1.6-3.9Z" fill="#fbbf24"/></svg></div><p class="gate-site">ECE 211 STUDY HUB</p><p class="gate-title" id="gate-title">اللهم صلِّ وسلِّم وبارك<br>على نبينا محمد ﷺ</p><button type="button" id="gatebtn" autofocus><span class="gatefill" aria-hidden="true"></span><span class="gatelabel"><span class="gatespinner" aria-hidden="true"></span>صلي على النبي</span></button><p class="gate-by">by Marawan Badawey</p></div></div><div id="app" inert></div><dialog id="draw"></dialog>
 <script>
 
 const paths={
@@ -1001,6 +1026,7 @@ function useTone(n){
 }
 const backMarkup='<button type="button" class="alwaysBack" dir="ltr" aria-label="Back · رجوع" title="Back · رجوع">'+icon('left')+'<span>Back</span></button>'
 function backStep(){
+ if(document.getElementById('salawat-gate'))return
  if(dialog.open){dialog.close();return}
  if(open){open=false;document.body.classList.remove('open');return}
  if(history.state?.hasPrevious){history.back();return}
@@ -1010,7 +1036,9 @@ function backStep(){
  else scrollTo({top:0,behavior:motion()})
 }
 document.body.insertAdjacentHTML('afterbegin',backMarkup)
-document.querySelector('body>.alwaysBack').onclick=backStep
+const rootBackBtn=document.querySelector('body>.alwaysBack')
+rootBackBtn.onclick=backStep
+if(document.getElementById('salawat-gate'))rootBackBtn.setAttribute('inert','')
 function recordView(){
  const prior=history.state
  if(!prior?.ece||prior.hash!==location.hash)return
@@ -1291,7 +1319,7 @@ svg.classList.toggle('panning',pan);scale=zoom?Math.min(fit*1.5,original*2.1,inn
 resize();animate(dialog.querySelector('.board'),[{opacity:0,transform:'scale(.975)'},{opacity:1,transform:'none'}],230)
 }
 document.onkeydown=e=>{
-if(e.altKey||e.ctrlKey||e.metaKey||dialog.open||/INPUT|SELECT/.test(e.target.tagName))return
+if(document.getElementById('salawat-gate')||e.altKey||e.ctrlKey||e.metaKey||dialog.open||/INPUT|SELECT/.test(e.target.tagName))return
 if(e.key==='Escape'&&open){open=false;render()}
 if(s.mode==='focus'&&!open&&visible.length){
 if(['f','F','ب'].includes(e.key)&&!e.repeat){e.preventDefault();return toggleFlag(s.id)}
@@ -1306,7 +1334,251 @@ if(s.mode!=='all'||!visible.length)return
 const q=visible.find(q=>art(q)?.getBoundingClientRect().bottom>innerHeight*.32)
 if(q&&q.id!==s.id){s.id=q.id;save();document.querySelector('.current')?.classList.remove('current');document.querySelector('[data-a="go-'+s.id+'"]')?.classList.add('current');syncMap()}
 },{passive:true})
-route()
+route();
+
+// Salawat Entry Gate (1500ms fill bar, appears on every full page load/refresh only)
+;(function initGate(){
+ const gate=document.getElementById('salawat-gate'),gbtn=document.getElementById('gatebtn')
+ if(!gate||!gbtn)return
+ document.documentElement.classList.add('gate-locked')
+ const fill=gbtn.querySelector('.gatefill')
+ let started=false
+ gbtn.addEventListener('click',()=>{
+  if(started)return
+  started=true
+  gbtn.classList.add('loading')
+  fill.style.transition='transform 1500ms cubic-bezier(.22,1,.36,1)'
+  requestAnimationFrame(()=>{fill.style.transform='scaleX(1)'})
+  setTimeout(()=>{
+   gate.classList.add('gate-leaving')
+   document.documentElement.classList.remove('gate-locked')
+   app.removeAttribute('inert')
+   rootBackBtn?.removeAttribute('inert')
+   setTimeout(()=>gate.remove(),480)
+  },1500)
+ })
+})();
+
+// Silent Real-Time Presence, Visitors & Salawat Telemetry (Cross-Tab & Cross-Browser Single-Device Deduplication)
+;(function initEce211Telemetry(){
+ try{
+  const FB_BASE='https://arab101-presence-default-rtdb.firebaseio.com'
+  const HB_MS=25000
+  const HB_LOCK_KEY='ece211_hb_ts_v1'
+  const FP_CACHE_KEY='ece211_fp_id_v1'
+  const VIS_DONE_PREFIX='ece211_vis_ok_'
+
+  function getCairoDate(){
+   try{
+    const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
+    const m={};for(const p of parts)m[p.type]=p.value
+    if(m.year&&m.month&&m.day)return `${m.year}-${m.month}-${m.day}`
+   }catch{}
+   return new Date(Date.now()+2*3600000).toISOString().slice(0,10)
+  }
+
+  function getOsFamily(){
+   const ua=(navigator.userAgent||'').toLowerCase()
+   if(/android/.test(ua))return 'android'
+   if(/iphone|ipad|ipod/.test(ua))return 'ios'
+   if(/windows/.test(ua))return 'win'
+   if(/mac os x|macintosh/.test(ua))return 'mac'
+   if(/linux/.test(ua))return 'linux'
+   return 'other'
+  }
+
+  function normalizeGpu(raw){
+   if(!raw)return 'nogpu'
+   let str=String(raw).toLowerCase()
+   str=str.replace(/\bangle\b/g,' ')
+    .replace(/\bgoogle\s+inc\.?\b/g,' ')
+    .replace(/\b(corporation|corp|inc|llc|ltd)\b/g,' ')
+    .replace(/\bdirect3d\d*\b/g,' ')
+    .replace(/\bd3d\d*\b/g,' ')
+    .replace(/\b(opengl|vulkan|metal|mesa|pci|gpu|adapter|series)\b/g,' ')
+    .replace(/\bvs_\d+_\d+\b/g,' ')
+    .replace(/\bps_\d+_\d+\b/g,' ')
+    .replace(/\b0x[0-9a-f]+\b/g,' ')
+    .replace(/\([r|tm]+\)/g,' ')
+    .replace(/[^a-z0-9]+/g,' ')
+    .trim()
+   const seen=new Set(),out=[]
+   for(const tok of str.split(/\s+/)){
+    if(tok&&!seen.has(tok)){seen.add(tok);out.push(tok)}
+   }
+   return out.join('_')||'nogpu'
+  }
+
+  function getGpuSignature(){
+   try{
+    const c=document.createElement('canvas')
+    const gl=c.getContext('webgl')||c.getContext('experimental-webgl')
+    if(!gl)return 'nogpu'
+    const ext=gl.getExtension('WEBGL_debug_renderer_info')
+    const ren=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)
+    return normalizeGpu(ren)
+   }catch{return 'nogpu'}
+  }
+
+  function fnv1aHex(str){
+   let h1=0x811c9dc5>>>0,h2=0x01000193>>>0
+   for(let i=0;i<str.length;i++){
+    const ch=str.charCodeAt(i)
+    h1^=ch;h1=Math.imul(h1,0x01000193)>>>0
+    h2^=(ch+i);h2=Math.imul(h2,0x85ebca6b)>>>0
+   }
+   return h1.toString(16).padStart(8,'0')+h2.toString(16).padStart(8,'0')
+  }
+
+  async function sha256Hex16(str){
+   try{
+    if(window.crypto&&crypto.subtle&&typeof TextEncoder!=='undefined'){
+     const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str))
+     return Array.from(new Uint8Array(buf)).slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('')
+    }
+   }catch{}
+   return fnv1aHex(str)
+  }
+
+  async function fetchPublicIp(){
+   const endpoints=['https://api.ipify.org?format=json','https://api4.ipify.org?format=json','https://api.seeip.org/jsonip','https://api64.ipify.org?format=json']
+   for(const ep of endpoints){
+    try{
+     const ctrl=typeof AbortController!=='undefined'?new AbortController():null
+     const timer=ctrl?setTimeout(()=>ctrl.abort(),2500):null
+     const res=await fetch(ep,ctrl?{signal:ctrl.signal,cache:'no-store'}:{cache:'no-store'})
+     if(timer)clearTimeout(timer)
+     if(res&&res.ok){
+      const j=await res.json()
+      if(j&&j.ip)return String(j.ip).trim()
+     }
+    }catch{}
+   }
+   return ''
+  }
+
+  async function computeDeviceId(){
+   const sw=(window.screen&&screen.width)||0
+   const sh=(window.screen&&screen.height)||0
+   const cd=(window.screen&&screen.colorDepth)||0
+   const cores=navigator.hardwareConcurrency||0
+   const touch=(navigator.maxTouchPoints||0)>0?1:0
+   let tz=''
+   try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
+   const os=getOsFamily()
+   const gpu=getGpuSignature()
+   const ip=await fetchPublicIp()
+
+   if(!ip){
+    try{
+     const cached=localStorage.getItem(FP_CACHE_KEY)
+     if(cached&&/^ece211_[a-f0-9]{16}$/.test(cached))return cached
+    }catch{}
+   }
+
+   const rawSig=['ece211_v1',os,Math.min(sw,sh)+'x'+Math.max(sw,sh),cd,cores,touch,tz,gpu,ip].join('|')
+   const hash=await sha256Hex16(rawSig)
+   const id='ece211_'+hash
+   try{localStorage.setItem(FP_CACHE_KEY,id)}catch{}
+   return id
+  }
+
+  const devIdPromise=computeDeviceId()
+
+  let lastLocalHb=0,bc=null
+  try{
+   if(typeof BroadcastChannel!=='undefined'){
+    bc=new BroadcastChannel('ece211_presence_bc_v1')
+    bc.onmessage=ev=>{if(ev&&ev.data&&ev.data.type==='hb'&&ev.data.ts>lastLocalHb)lastLocalHb=ev.data.ts}
+   }
+  }catch{}
+
+  function shouldSendHeartbeat(force,minGap){
+   if(force)return true
+   const now=Date.now(),gap=minGap??(HB_MS-5000)
+   if(now-lastLocalHb<gap)return false
+   try{
+    const stored=Number(localStorage.getItem(HB_LOCK_KEY)||'0')
+    if(now-stored<gap){lastLocalHb=stored;return false}
+   }catch{}
+   return true
+  }
+
+  async function sendHeartbeat(force,minGap){
+   try{
+    if(document.hidden&&!force)return
+    if(!shouldSendHeartbeat(force,minGap))return
+    const devId=await devIdPromise
+    const now=Date.now()
+    lastLocalHb=now
+    try{localStorage.setItem(HB_LOCK_KEY,String(now))}catch{}
+    if(bc){try{bc.postMessage({type:'hb',ts:now})}catch{}}
+    await fetch(`${FB_BASE}/online/${encodeURIComponent(devId)}.json`,{
+     method:'PUT',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({ts:now}),keepalive:true
+    })
+   }catch{}
+  }
+
+  async function registerUniqueVisitor(){
+   try{
+    const devId=await devIdPromise
+    const vKey=VIS_DONE_PREFIX+devId
+    try{if(localStorage.getItem(vKey)==='1')return}catch{}
+    const url=`${FB_BASE}/visitors/${encodeURIComponent(devId)}.json`
+    const check=await fetch(url,{cache:'no-store'})
+    if(check&&check.ok){
+     const existing=await check.json()
+     if(existing&&existing.ts){
+      try{localStorage.setItem(vKey,'1')}catch{}
+      return
+     }
+    }
+    const put=await fetch(url,{
+     method:'PUT',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({ts:Date.now()}),keepalive:true
+    })
+    if(put&&put.ok){try{localStorage.setItem(vKey,'1')}catch{}}
+   }catch{}
+  }
+
+  async function recordSalawat(){
+   try{
+    const devId=await devIdPromise
+    const day=getCairoDate()
+    const url=`${FB_BASE}/salawat_day/${day}/${encodeURIComponent(devId)}.json`
+    let prev=0
+    try{
+     const r=await fetch(url,{cache:'no-store'})
+     if(r&&r.ok){
+      const j=await r.json()
+      if(j&&typeof j.c==='number')prev=j.c
+      else if(typeof j==='number')prev=j
+     }
+    }catch{}
+    await fetch(url,{
+     method:'PUT',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({c:prev+1,ts:Date.now()}),keepalive:true
+    })
+   }catch{}
+  }
+
+  const gateBtn=document.getElementById('gatebtn')
+  if(gateBtn){
+   let salawatLogged=false
+   gateBtn.addEventListener('click',()=>{
+    if(salawatLogged)return
+    salawatLogged=true
+    recordSalawat()
+   })
+  }
+
+  sendHeartbeat(true)
+  registerUniqueVisitor()
+  setInterval(()=>sendHeartbeat(false),HB_MS)
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sendHeartbeat(false,15000)})
+ }catch{}
+})()
 </script><!--Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
