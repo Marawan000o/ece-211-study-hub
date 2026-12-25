@@ -883,6 +883,211 @@ aside .tools.actions{margin-top:0}
 }
 @media print{.mobileHud{display:none!important}}
 
+/* Professional A4 PDF Print Engine (Zero-Split Cards, Filter-Exact, Dark-Mode Safe) */
+.numbers>span{display:inline-block;line-height:1.45}
+.printMeta,.printFlag,.printFoot{display:none}
+@page{size:A4 portrait;margin:11mm 10mm 13mm 10mm}
+@media print{
+ html,body,body.dark{
+  --bg:#ffffff!important;
+  --halo:#ffffff!important;
+  --card:#ffffff!important;
+  --frost:#ffffff!important;
+  --soft:#f5f8fd!important;
+  --ink:#0f2142!important;
+  --sub:#475c7d!important;
+  --line:#c8d5e7!important;
+  --tint:#ebf2ff!important;
+  --blue:#1c4bd3!important;
+  --good:#087644!important;
+  --mint:#ecfdf5!important;
+  --bad:#b91c1c!important;
+  --rose:#fff1f2!important;
+  --gold:#92400e!important;
+  --cream:#fff8e6!important;
+  --iris:#4f3cc9!important;
+  --lilac:#f2effe!important;
+  background:#ffffff!important;
+  color:#0f2142!important;
+  padding:0!important;
+  margin:0!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow:visible!important;
+  print-color-adjust:exact!important;
+  -webkit-print-color-adjust:exact!important;
+ }
+ #glow,#reading,.backtop,.currentFlow,.alwaysBack,aside,header,nav,.filters,.mobileHud,.rating,.workspaces,.buttons,.caption button,.foot,.outgoing,#salawat-gate,dialog{
+  display:none!important;
+ }
+ #app,#app.landing{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+ }
+ main{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+ .hero{
+  display:block!important;
+  background:#f3f7fe!important;
+  color:#0f2142!important;
+  border:1.5px solid #bfd0e6!important;
+  border-right:5px solid #1c4bd3!important;
+  border-radius:12px!important;
+  padding:11px 16px!important;
+  margin:0 0 10px 0!important;
+  box-shadow:none!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+  break-after:avoid!important;
+  page-break-after:avoid!important;
+ }
+ .hero:before,.hero .pcb{display:none!important}
+ .hero small{color:#1c4bd3!important;background:transparent!important;font-size:10px!important;letter-spacing:1.8px!important}
+ .hero h1,.hero .quizName{color:#0f2142!important;background:transparent!important;font-size:20px!important;max-width:100%!important;margin:2px 0 3px!important;line-height:1.25!important}
+ .hero span{color:#475c7d!important;background:transparent!important;font-size:12px!important;margin-top:2px!important}
+ .printMeta{
+  display:flex!important;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin:0 0 12px 0!important;
+  padding:7px 12px!important;
+  background:#f8fbff!important;
+  border:1px solid #cbd7e8!important;
+  border-radius:10px!important;
+  font-size:11.5px!important;
+  font-weight:800;
+  color:#1e3a5f!important;
+  break-inside:avoid!important;
+  break-after:avoid!important;
+  page-break-after:avoid!important;
+ }
+ .printMeta span{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:2px 9px;
+  border-radius:999px;
+  background:#ffffff!important;
+  border:1px solid #c5d4e8!important;
+  color:#102445!important;
+ }
+ .printMeta span.pm-count{background:#10203d!important;border-color:#10203d!important;color:#ffffff!important}
+ .printMeta span.pm-accent{background:#ebf2ff!important;border-color:#9db9f2!important;color:#1c4bd3!important}
+ article{
+  display:block!important;
+  position:static!important;
+  background:#ffffff!important;
+  color:#0f2142!important;
+  border:1.25px solid #c4d3e6!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+  padding:11px 14px!important;
+  margin:0 0 11px 0!important;
+  overflow:visible!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+  -webkit-column-break-inside:avoid!important;
+ }
+ article.is-good,article.is-bad{border-color:#c4d3e6!important}
+ article .caption{display:flex!important;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+ article .tag{font-size:11px!important;padding:2px 9px!important;border-radius:999px!important}
+ article .tag:first-child{background:#10203d!important;color:#ffffff!important}
+ article .tag.topic{background:#f0f4ff!important;color:#1d4ed8!important;border:1px solid #c7d7f7!important}
+ article .source{font-size:10.5px!important;padding:2px 8px!important;background:#f5f8fd!important;border:1px solid #cbd7e8!important;color:#3b4f70!important}
+ .printFlag{
+  display:inline-flex!important;
+  align-items:center;
+  gap:3px;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:800;
+  background:#fff4db!important;
+  color:#92400e!important;
+  border:1px solid #eab308!important;
+ }
+ article .also{font-size:10.5px!important;color:#526785!important;margin:2px 0 0!important}
+ article .q{
+  font-size:13.5px!important;
+  line-height:1.48!important;
+  margin:7px 0 8px!important;
+  color:#0f2142!important;
+  break-after:avoid!important;
+  page-break-after:avoid!important;
+ }
+ article .part{margin-top:4px!important}
+ article .notice{
+  font-size:11px!important;
+  padding:5px 10px!important;
+  margin:0 0 7px!important;
+  background:#fff8e6!important;
+  color:#92400e!important;
+  border:1px solid #e6b84c!important;
+  border-radius:8px!important;
+ }
+ article .mblock{
+  background:#f7faff!important;
+  border:1px solid #cbd7e8!important;
+  color:#0f2142!important;
+  padding:7px 13px!important;
+  margin:6px auto!important;
+  font-size:13.5px!important;
+  border-radius:9px!important;
+  break-inside:avoid!important;
+ }
+ article .mbrace{color:#0f2142!important}
+ article .board{
+  display:block!important;
+  background:#ffffff!important;
+  border:1px solid #d4dfee!important;
+  border-radius:10px!important;
+  padding:6px 8px!important;
+  margin:6px 0 0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  text-align:center!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+ }
+ article .board[data-board="blank"]:not(:has(.ink path)){display:none!important}
+ article .board[data-board="blank"] .circuit{display:block!important;max-height:210px!important;margin:0 auto!important}
+ article .circuit.illustrated{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  max-height:215px!important;
+  height:auto!important;
+  margin:0 auto!important;
+ }
+ article .numbers{
+  font-size:11.5px!important;
+  margin:7px 0 0!important;
+  gap:4px 6px!important;
+  color:#0f2142!important;
+  break-inside:avoid!important;
+ }
+ article .numbers>span{
+  background:#f5f8fd!important;
+  border:1px solid #c5d4e8!important;
+  padding:2px 7px!important;
+  border-radius:6px!important;
+  color:#0f2142!important;
+  break-inside:avoid!important;
+ }
+ .printFoot{
+  display:block!important;
+  text-align:center;
+  font-size:10.5px;
+  color:#64748b;
+  margin-top:10px;
+  padding-top:6px;
+  border-top:1px solid #d5e0ee;
+ }
+}
+
 /* Salawat Entry Gate */
 html.gate-locked,html.gate-locked body,html:has(#salawat-gate:not(.gate-leaving)),body:has(#salawat-gate:not(.gate-leaving)){overflow:hidden}
 #salawat-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,42,92,.52);backdrop-filter:blur(20px) saturate(1.15);-webkit-backdrop-filter:blur(20px) saturate(1.15);opacity:1;transition:opacity .45s ease}
@@ -1092,7 +1297,7 @@ function card(q){
  const pos=pool().indexOf(q)+1
  return `<article id="${id}" style="${tone(q.lecture)}" class="is-${st}">
  <div class="between caption"><div class="row"><span class="tag">سؤال ${pos}</span>${s.lecture===-1?'<span class="tag">'+describe(q.lecture)+'</span>':''}<span class="tag topic" lang="en" dir="ltr" title="${topicFor(q)}">${en(topicFor(q))}</span><span class="source" dir="ltr">${icon('file')} ${formatMath(mainRef)}</span></div>
- ${btn('flag',flagText(flag),'','flag '+(flag?'active':''),'aria-pressed="'+!!flag+'" title="للمراجعة (F)"')}</div>
+ ${flag?'<span class="printFlag">🚩 معلّم</span>':''}${btn('flag',flagText(flag),'','flag '+(flag?'active':''),'aria-pressed="'+!!flag+'" title="للمراجعة (F)"')}</div>
  ${others.length?'<small class="also" dir="ltr">'+formatMath(others.join(' / '))+'</small>':''}
  <h2 class="q" dir="ltr">${formatMath(q.text)}</h2>
  ${q.note?'<div class="notice">'+q.note+'</div>':''}
@@ -1474,11 +1679,12 @@ app.innerHTML=`<aside><div class="aside-top"><div class="between">${btn('close',
 ${settings()}</header>
 <section class="hero">${traces}<div><small dir="ltr">ECE211 &nbsp; / &nbsp; CIRCUITS I</small><h1 class="quizName" dir="ltr">${titles[s.lecture]||"Question Bank"}</h1><span><bdi>${s.lecture===-1?"كل المحاضرات":describe(s.lecture)}</bdi> · <bdi>${N} سؤال</bdi> · <bdi>${lec.topics.length===2?"موضوعين":lec.topics.length+(lec.topics.length>10?" موضوع":" موضوعات")}</bdi></span></div></section>
 ${mobileHud}
+${printSummary(visible)}
 <div class="filters"><div class="row switch">${btn('focus','سؤال بسؤال','focus',single?'primary':'')}${btn('all','كل الأسئلة','list',single?'':'primary')}</div><div class="row">
 ${menu('topic',[['','All topics'],...lec.topics.map(x=>[x,en(x)])],topic,'الموضوع')}${sourceOptions(all).length>2?menu('source',sourceOptions(all),source,'المصدر'):''}${topic||source||filter?btn('clear','إلغاء الفلاتر','x','clear'):''}</div></div>
 ${storageError?'<div class="notice">تعذّر حفظ التقدّم في المتصفح.</div>':''}
 ${!visible.length?'<div class="panel empty">مفيش أسئلة مطابقة حاليًا'+btn('clear','عرض كل الأسئلة')+'</div>':single?card(visible[cursor])+nav:visible.map(card).join('')}
-<div class="foot">أسئلة المحاضرات ١–٩ والشيتات ١–٨ · التقييم ذاتي</div></main>${btn("top","","left","backtop",'aria-label="الرجوع لأعلى"')}`
+<div class="foot">أسئلة المحاضرات ١–٩ والشيتات ١–٨ · التقييم ذاتي</div><div class="printFoot" dir="ltr">ECE211 Study Hub · Electric Circuits I · by Marawan Badawey</div></main>${btn("top","","left","backtop",'aria-label="الرجوع لأعلى"')}`
 app.querySelector('aside').scrollTop=asideScroll
 app.querySelector('.map').scrollTop=mapScroll
 syncMap()
@@ -1552,7 +1758,7 @@ if(s.order.length)s.order=[]
 else{const arr=pool().map(q=>q.id);for(let j=arr.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[arr[k],arr[j]]=[arr[j],arr[k]]}s.order=arr}
 s.id='';open=false;sticky=null;return changeList('filters')}
 
-if(a==='print'){const mode=s.mode;s.mode='all';open=false;render();window.print();s.mode=mode}
+if(a==='print'){triggerPrint();return}
 render(id)
 }
 function editor(q,zoom){
@@ -1602,6 +1808,53 @@ if(s.mode!=='all'||!visible.length)return
 const q=visible.find(q=>art(q)?.getBoundingClientRect().bottom>innerHeight*.32)
 if(q&&q.id!==s.id){s.id=q.id;save();document.querySelector('.current')?.classList.remove('current');document.querySelector('[data-a="go-'+s.id+'"]')?.classList.add('current');syncMap()}
 },{passive:true})
+const FILTER_LABELS={bad:'غلطاتي',flag:'المعلّمة للمراجعة 🚩',left:'المتبقي',time:'بترتيب الحل'}
+function printSummary(items){
+ const chips=['<span class="pm-count">الأسئلة المطبوعة: '+items.length+'</span>']
+ if(filter&&FILTER_LABELS[filter])chips.push('<span class="pm-accent">الفلتر: '+FILTER_LABELS[filter]+'</span>')
+ if(topic)chips.push('<span class="pm-accent" dir="ltr">Topic: '+en(topic)+'</span>')
+ if(source){
+  const srcLabel=source==='pair'?(s.lecture===8?'Lecture 9 & Sheet 8':'Lecture & Sheet '+(s.lecture+1)):source==='محاضرة'?'Lectures':source==='شيت'?'Sheets':source
+  chips.push('<span class="pm-accent" dir="ltr">Source: '+srcLabel+'</span>')
+ }
+ if(s.order.length)chips.push('<span>الترتيب: مخلوط</span>')
+ return '<div class="printMeta">'+chips.join('')+'</div>'
+}
+let printRestore=null
+function enterPrintView(){
+ if(page!=='quiz'||printRestore)return
+ printRestore={mode:s.mode,id:s.id,y:scrollY,sticky}
+ sticky=null
+ open=false
+ document.body.classList.remove('open')
+ s.mode='all'
+ render()
+}
+function leavePrintView(){
+ if(!printRestore)return
+ const prev=printRestore
+ printRestore=null
+ s.mode=prev.mode
+ s.id=prev.id
+ sticky=prev.sticky
+ render()
+ scrollTo({top:prev.y,behavior:'instant'})
+}
+function triggerPrint(){
+ if(page!=='quiz')return
+ const prevSticky=sticky
+ sticky=null
+ const currentItems=list()
+ sticky=prevSticky
+ if(!currentItems.length){alert('مفيش أسئلة مطابقة للفلتر الحالي عشان تطبعها.');return}
+ enterPrintView()
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  window.print()
+ }))
+}
+window.addEventListener('beforeprint',enterPrintView)
+window.addEventListener('afterprint',leavePrintView)
+try{matchMedia('print').addEventListener('change',m=>{if(!m.matches)leavePrintView()})}catch{}
 route();
 
 // Salawat Entry Gate (1500ms fill bar, appears on every full page load/refresh only)
