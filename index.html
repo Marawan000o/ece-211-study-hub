@@ -4258,24 +4258,69 @@ route();
 
 // Salawat Entry Gate runs immediately after #salawat-gate markup for 0ms responsiveness.
 
-// Silent Real-Time Presence, Visitors & Salawat Telemetry v2 (Server Timestamps + Exact Cross-Tab & Cross-Browser Single-Device Deduplication)
+// Silent Real-Time Presence, Visitors & Salawat Telemetry v3 (Instant Cached ID + Multi-Browser Slot Deduplication + Instant Pagehide Leave + Race-Free Salawat)
 ;(function initEce211Telemetry(){
  try{
   const FB_BASE='https://arab101-presence-default-rtdb.firebaseio.com'
   const SV_TS={'.sv':'timestamp'}
-  const HB_MS=15000
-  const HB_LOCK_KEY='ece211_hb_ts_v2'
+  const HB_MS=10000
+  const TAB_STALE_MS=14000
+  const HB_LOCK_KEY='ece211_hb_ts_v3'
   const FP_CACHE_KEY='ece211_fp_id_v2'
+  const BID_KEY='ece211_bid_v3'
+  const TABS_KEY='ece211_tabs_v3'
   const VIS_DONE_PREFIX='ece211_vis_v2_'
+  const SAL_FLOOR_PREFIX='ece211_sal_c_'
 
+  let serverOffsetMs=0
   function getCairoDate(){
+   const nowMs=Date.now()+serverOffsetMs
    try{
-    const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
+    const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(nowMs))
     const m={};for(const p of parts)m[p.type]=p.value
     if(m.year&&m.month&&m.day)return `${m.year}-${m.month}-${m.day}`
    }catch{}
-   return new Date(Date.now()+2*3600000).toISOString().slice(0,10)
+   return new Date(nowMs+2*3600000).toISOString().slice(0,10)
   }
+
+  function getBrowserSlotId(){
+   try{
+    const existing=localStorage.getItem(BID_KEY)
+    if(existing&&/^b[a-z0-9]{6,12}$/.test(existing))return existing
+   }catch{}
+   const fresh='b'+Math.random().toString(36).slice(2,10)
+   try{localStorage.setItem(BID_KEY,fresh)}catch{}
+   return fresh
+  }
+  const browserSlot=getBrowserSlotId()
+  const tabId='t'+Math.random().toString(36).slice(2,10)
+
+  function readOpenTabs(){
+   try{
+    const raw=localStorage.getItem(TABS_KEY)
+    const obj=raw?JSON.parse(raw):{}
+    if(!obj||typeof obj!=='object')return {}
+    const now=Date.now(),clean={}
+    for(const k in obj){if(now-Number(obj[k]||0)<TAB_STALE_MS)clean[k]=Number(obj[k])}
+    return clean
+   }catch{return {}}
+  }
+  function touchMyTab(){
+   try{
+    const tabs=readOpenTabs()
+    tabs[tabId]=Date.now()
+    localStorage.setItem(TABS_KEY,JSON.stringify(tabs))
+   }catch{}
+  }
+  function dropMyTabAndCountOthers(){
+   try{
+    const tabs=readOpenTabs()
+    delete tabs[tabId]
+    localStorage.setItem(TABS_KEY,JSON.stringify(tabs))
+    return Object.keys(tabs).length
+   }catch{return 0}
+  }
+  touchMyTab()
 
   function getOsFamily(){
    const ua=(navigator.userAgent||'').toLowerCase()
@@ -4322,6 +4367,11 @@ route();
     }
     const txt=(await res.text()).trim()
     if(mode==='trace'){
+     const tsM=txt.match(/^ts=([\d.]+)$/m)
+     if(tsM){
+      const srvMs=Math.round(parseFloat(tsM[1])*1000)
+      if(Number.isFinite(srvMs)&&srvMs>1700000000000)serverOffsetMs=srvMs-Date.now()
+     }
      const m=txt.match(/^ip=(.+)$/m)
      const ip=m?m[1].trim():''
      if(ip)return ip
@@ -4336,11 +4386,10 @@ route();
   }
 
   async function fetchPublicIp(){
-   // Race IPv4-only CORS endpoints first so Chrome/Edge/Firefox/Brave/Opera all get the exact same IPv4 fast
    const v4Tasks=[
-    fetchOneIp('https://api.ipify.org?format=json','json'),
-    fetchOneIp('https://api4.ipify.org?format=json','json'),
     fetchOneIp('https://ipv4.icanhazip.com','text'),
+    fetchOneIp('https://api4.ipify.org?format=json','json'),
+    fetchOneIp('https://api.ipify.org?format=json','json'),
     fetchOneIp('https://api.seeip.org/jsonip','json')
    ]
    try{
@@ -4351,27 +4400,30 @@ route();
    return ''
   }
 
-  async function computeDeviceId(){
+  function readCachedDeviceId(){
+   try{
+    const cached=localStorage.getItem(FP_CACHE_KEY)
+    if(cached&&/^ece211_[a-f0-9]{16}$/.test(cached))return cached
+   }catch{}
+   return ''
+  }
+
+  let resolvedDevId=readCachedDeviceId()
+
+  async function computeFreshDeviceId(){
    const os=getOsFamily()
    const touch=(navigator.maxTouchPoints||0)>0?1:0
    let tz=''
    try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
    const ip=await fetchPublicIp()
-
    if(ip){
-    // Browser-agnostic signature: identical across Chrome, Edge, Firefox, Brave, Opera, Safari & Incognito on the same device
     const rawSig=['ece211_v2',ip,os,touch,tz].join('|')
-    const hash=await sha256Hex16(rawSig)
-    const id='ece211_'+hash
+    const id='ece211_'+(await sha256Hex16(rawSig))
     try{localStorage.setItem(FP_CACHE_KEY,id)}catch{}
     return id
    }
-
-   try{
-    const cached=localStorage.getItem(FP_CACHE_KEY)
-    if(cached&&/^ece211_[a-f0-9]{16}$/.test(cached))return cached
-   }catch{}
-
+   const cached=readCachedDeviceId()
+   if(cached)return cached
    const sw=(window.screen&&screen.width)||0
    const sh=(window.screen&&screen.height)||0
    const fallbackSig=['ece211_v2_fb',os,Math.min(sw,sh)+'x'+Math.max(sw,sh),touch,tz].join('|')
@@ -4380,19 +4432,43 @@ route();
    return id
   }
 
-  const devIdPromise=computeDeviceId()
+  // Use cached devId instantly (0ms) for zero-delay heartbeat/Salawat/pagehide, while refreshing IP in background!
+  const devIdPromise=resolvedDevId
+   ? Promise.resolve(resolvedDevId)
+   : computeFreshDeviceId().then(id=>{resolvedDevId=id;return id})
 
-  let lastLocalHb=0,bc=null
+  if(resolvedDevId){
+   computeFreshDeviceId().then(freshId=>{
+    if(freshId&&freshId!==resolvedDevId){
+     const prevKey=onlineKeyFor(resolvedDevId)
+     resolvedDevId=freshId
+     try{fetch(`${FB_BASE}/online/${encodeURIComponent(prevKey)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({ts:0}),keepalive:true})}catch{}
+     sendHeartbeat(true)
+     registerUniqueVisitor()
+    }
+   }).catch(()=>{})
+  }
+
+  // Non-blocking server clock calibration so wrong phone dates never write to future salawat_day keys
+  const clockReady=fetchOneIp('https://www.cloudflare.com/cdn-cgi/trace','trace').catch(()=>{})
+
+  function onlineKeyFor(devId){return `${devId}__${browserSlot}`}
+
+  let lastLocalHb=0,bc=null,offlineSent=false
   try{
    if(typeof BroadcastChannel!=='undefined'){
-    bc=new BroadcastChannel('ece211_presence_bc_v2')
-    bc.onmessage=ev=>{if(ev&&ev.data&&ev.data.type==='hb'&&ev.data.ts>lastLocalHb)lastLocalHb=ev.data.ts}
+    bc=new BroadcastChannel('ece211_presence_bc_v3')
+    bc.onmessage=ev=>{
+     if(!ev||!ev.data)return
+     if(ev.data.type==='hb'&&ev.data.ts>lastLocalHb)lastLocalHb=ev.data.ts
+     else if(ev.data.type==='who'){touchMyTab();try{bc.postMessage({type:'alive',tab:tabId})}catch{}}
+    }
    }
   }catch{}
 
   function shouldSendHeartbeat(force,minGap){
    if(force)return true
-   const now=Date.now(),gap=minGap??(HB_MS-3000)
+   const now=Date.now(),gap=minGap??(HB_MS-2200)
    if(now-lastLocalHb<gap)return false
    try{
     const stored=Number(localStorage.getItem(HB_LOCK_KEY)||'0')
@@ -4403,16 +4479,35 @@ route();
 
   async function sendHeartbeat(force,minGap){
    try{
+    touchMyTab()
     if(document.hidden&&!force)return
     if(!shouldSendHeartbeat(force,minGap))return
     const devId=await devIdPromise
+    resolvedDevId=devId
+    offlineSent=false
     const now=Date.now()
     lastLocalHb=now
     try{localStorage.setItem(HB_LOCK_KEY,String(now))}catch{}
     if(bc){try{bc.postMessage({type:'hb',ts:now})}catch{}}
-    await fetch(`${FB_BASE}/online/${encodeURIComponent(devId)}.json`,{
+    await fetch(`${FB_BASE}/online/${encodeURIComponent(onlineKeyFor(devId))}.json`,{
      method:'PUT',headers:{'Content-Type':'application/json'},
      body:JSON.stringify({ts:SV_TS}),keepalive:true
+    })
+   }catch{}
+  }
+
+  function sendOfflineSync(){
+   if(offlineSent)return
+   const remainingTabs=dropMyTabAndCountOthers()
+   if(remainingTabs>0)return
+   const devId=resolvedDevId||readCachedDeviceId()
+   if(!devId)return
+   offlineSent=true
+   try{localStorage.removeItem(HB_LOCK_KEY)}catch{}
+   try{
+    fetch(`${FB_BASE}/online/${encodeURIComponent(onlineKeyFor(devId))}.json`,{
+     method:'PUT',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({ts:0}),keepalive:true
     })
    }catch{}
   }
@@ -4441,21 +4536,26 @@ route();
 
   async function recordSalawat(){
    try{
-    const devId=await devIdPromise
+    const [devId]=await Promise.all([devIdPromise,Promise.race([clockReady,new Promise(r=>setTimeout(r,450))])])
     const day=getCairoDate()
+    const floorKey=SAL_FLOOR_PREFIX+day+'_'+devId
+    let localPrev=0
+    try{localPrev=Number(localStorage.getItem(floorKey)||'0')||0}catch{}
     const url=`${FB_BASE}/salawat_day/${day}/${encodeURIComponent(devId)}.json`
-    let prev=0
+    let remotePrev=0
     try{
      const r=await fetch(url,{cache:'no-store'})
      if(r&&r.ok){
       const j=await r.json()
-      if(j&&typeof j.c==='number')prev=j.c
-      else if(typeof j==='number')prev=j
+      if(j&&typeof j.c==='number')remotePrev=j.c
+      else if(typeof j==='number')remotePrev=j
      }
     }catch{}
+    const nextCount=Math.max(remotePrev,localPrev)+1
+    try{localStorage.setItem(floorKey,String(nextCount))}catch{}
     await fetch(url,{
      method:'PUT',headers:{'Content-Type':'application/json'},
-     body:JSON.stringify({c:prev+1,ts:SV_TS}),keepalive:true
+     body:JSON.stringify({c:nextCount,ts:SV_TS}),keepalive:true
     })
    }catch{}
   }
@@ -4471,8 +4571,13 @@ route();
 
   sendHeartbeat(true)
   registerUniqueVisitor()
-  setInterval(()=>sendHeartbeat(false),HB_MS)
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sendHeartbeat(false,8000)})
+  setInterval(()=>{touchMyTab();sendHeartbeat(false)},HB_MS)
+  document.addEventListener('visibilitychange',()=>{
+   if(!document.hidden){offlineSent=false;touchMyTab();sendHeartbeat(true)}
+  })
+  window.addEventListener('pageshow',ev=>{if(ev&&ev.persisted){offlineSent=false;touchMyTab();sendHeartbeat(true)}})
+  window.addEventListener('pagehide',sendOfflineSync)
+  window.addEventListener('beforeunload',sendOfflineSync)
  }catch{}
 })()
 </script><!--Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
