@@ -1836,11 +1836,6 @@ dialog.diagramOverlay{max-width:96vw;width:fit-content;padding:10px;border:1px s
 @media print{.solFig button{display:block!important}.solFig img{max-height:170px}.solFig figcaption{display:none}}
 
 
-/* Screen-only performance boost (#bank 141 cards) & mobile 150% scale mblock guard */
-@media screen{
- /* Single cards and time-sorted results need their actual height immediately. */
- #app:not(.landing) main:not(.byTime) article:not(:only-of-type){content-visibility:auto;contain-intrinsic-size:auto 460px}
-}
 @media(max-width:540px){
  .mblock{
   font-size:clamp(13px,calc(15.5px * min(var(--scale,1),1.16)),18.5px);
@@ -2724,7 +2719,10 @@ function sizePaperMath(root){
 let paperFrame
 function queuePaperFit(){
  cancelAnimationFrame(paperFrame)
- paperFrame=requestAnimationFrame(()=>sizePaperMath(app))
+ paperFrame=requestAnimationFrame(()=>{
+  sizePaperMath(app)
+  if(mapTarget?.y===scrollY&&mapTarget.id===s.id&&!printRestore)alignQuestion(mapTarget.offset)
+ })
 }
 queueMicrotask(()=>{
 new MutationObserver(events=>{
@@ -2981,8 +2979,9 @@ function readPosition(){
 }
 const observer=new IntersectionObserver(entries=>{
  for(const item of entries){
-   if(!item.isIntersecting)continue
+   if(!item.isIntersecting||!item.target.isConnected)continue
    observer.unobserve(item.target)
+   if(item.target.id===mapTarget?.id)continue
    const offset=item.boundingClientRect.top<0?-16:18
    animate(item.target,[{opacity:.25,transform:'translateY('+offset+'px)'},{opacity:1,transform:'none'}],320)
  }
@@ -2992,6 +2991,7 @@ function revealCards(dir=1){
  if(reduced.matches)return
  let n=0
  for(const el of app.querySelectorAll('article,.empty')){
+   if(el.id&&el.id===mapTarget?.id)continue
    const rect=el.getBoundingClientRect()
    if(rect.bottom>0&&rect.top<innerHeight){
      animate(el,[{opacity:0,transform:'translateY('+dir*19+'px) scale(.994)'},{opacity:1,transform:'none'}],270,{delay:45*(n++),fill:'backwards'})
@@ -3000,6 +3000,8 @@ function revealCards(dir=1){
 }
 // A short outgoing snapshot keeps the controls responsive while the new question enters.
 function changeList(reason,id){
+ cancelSearch()
+ mapTarget=null
  document.querySelector('.outgoing')?.remove()
  const old=app.querySelector('#'+(id||s.id||'none'))||app.querySelector('article,.empty')
  const box=old?.getBoundingClientRect()
@@ -3016,8 +3018,8 @@ function changeList(reason,id){
   const next=document.getElementById(s.id)
   if(next&&s.id!==id&&box.top<0)scrollBy(0,next.getBoundingClientRect().top-anchor)
  }else if(reason!=='remove'){
-   if(s.mode==='all'&&reason==='go')document.getElementById(s.id)?.scrollIntoView({behavior:motion(),block:'start'})
-   else scrollTo({top:0,behavior:motion()})
+   if(s.mode==='all'&&reason==='go')alignQuestion()
+   else scrollTo({top:0,behavior:'instant'})
  }
  revealCards(reason==='prev'?-1:1)
 }
@@ -3144,21 +3146,29 @@ if(document.getElementById('salawat-gate')&&!window.__eceGateDismissed)rootBackB
 function recordView(){
  const prior=history.state
  if(!prior?.ece||prior.hash!==location.hash)return
- history.replaceState({...prior,view:{y:scrollY,id:s.id,topic,filter,source,query,mode:s.mode,order:s.order.slice(),map:app.querySelector('.map')?.scrollTop||0}},'')
+ const card=page==='quiz'&&s.mode==='all'?document.getElementById(s.id):null
+ const offset=card&&scrollY>0?questionY(card)-scrollY:null
+ history.replaceState({...prior,view:{y:scrollY,offset,id:s.id,sticky,topic,filter,source,query,mode:s.mode,order:s.order.slice(),map:app.querySelector('.map')?.scrollTop||0}},'')
 }
 function initEntry(){
  if(history.state?.ece&&history.state.hash===location.hash)return history.state.view
  history.replaceState({ece:1,hash:location.hash,hasPrevious:false},'')
 }
 function visit(hash){
- if(hash===location.hash)return
+ if(hash===location.hash){
+  // A deep link can still be the current URL after scrolling to another card.
+  if(page==='quiz'&&hash.includes('/q/'))go(hash.split('/').at(-1))
+  return
+ }
  recordView()
  history.pushState({ece:1,hash,hasPrevious:true},'',hash)
  route()
 }
 function restoreY(snapshot){
  if(!snapshot)return
- scrollTo({top:snapshot.y,behavior:'instant'})
+ if(page==='quiz'&&s.mode==='all'&&visible.length&&
+    (s.id!==snapshot.id||Number.isFinite(snapshot.offset)))alignQuestion(s.id===snapshot.id?snapshot.offset:null)
+ else scrollTo({top:snapshot.y,behavior:'instant'})
  const map=app.querySelector('.map')
  if(map)map.scrollTop=snapshot.map
 }
@@ -3290,7 +3300,8 @@ function showMenu(transition=false){
  readPosition()
 }
 function route(){
- clearTimeout(searchTimer);searchTimer=null
+ mapTarget=null
+ cancelSearch()
  closeOverlay()
  const snapshot=initEntry()
  const [,view,arg,type,part]=location.hash.match(/^#([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?(?:\/([^/]+))?$/)||[]
@@ -3310,9 +3321,10 @@ function route(){
  if(n!==-1&&type==='topic')topic=lectures[n].topics[Number(part)-1]||''
  if(snapshot){topic=snapshot.topic||'';filter=snapshot.filter||'';source=snapshot.source||'';query=snapshot.query||'';s.mode=snapshot.mode||s.mode;s.order=Array.isArray(snapshot.order)?snapshot.order:[]}
  const deepQ=n===-1?(arg==='q'&&byId(type)?type:''):(type==='q'&&byId(part)?.lecture===n?part:'')
+ if(snapshot?.id&&snapshot.sticky===snapshot.id)sticky=snapshot.id
  s.id=snapshot?.id||(deepQ||s.positions[n]||'')
  render()
- if(snapshot)restoreY(snapshot);else if(s.mode==='all')document.getElementById(s.id)?.scrollIntoView({behavior:'instant'})
+ if(snapshot)restoreY(snapshot);else if(s.mode==='all')alignQuestion()
  animate(app.querySelector('.hero'),[{opacity:.2,transform:'translateY(-9px)'},{opacity:1,transform:'none'}],275)
  animate(app.querySelector('.filters'),[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],260,{delay:45,fill:'backwards'})
  revealCards()
@@ -3323,8 +3335,7 @@ window.addEventListener('popstate',route)
 window.addEventListener('hashchange',()=>{if(history.state?.hash!==location.hash)route()})
 
 
-// On grading, keep the other articles mounted. Replacing them would discard
-// their measured content-visibility heights and move the question on screen.
+// Keep unchanged questions mounted while updating the current grade.
 function refreshQuiz(shell,id){
  const main=app.querySelector('main'),next=shell.querySelector('main')
  app.querySelector('aside').replaceWith(shell.querySelector('aside'))
@@ -3333,9 +3344,6 @@ function refreshQuiz(shell,id){
  before.setEndBefore(main.querySelector('article'))
  before.deleteContents()
  const updated=next.querySelector('article')
- // A new card would otherwise use the 460px estimate for its first frame.
- updated.style.contentVisibility='visible'
- requestAnimationFrame(()=>{updated.style.contentVisibility=''})
  const head=document.createRange()
  head.setStart(next,0)
  head.setEndBefore(updated)
@@ -3350,6 +3358,7 @@ function refreshQuiz(shell,id){
 }
 let alignedScroll=null
 function render(anchor,control){
+ mapTarget=null
 if(page!=='quiz'){save();showMenu();return}
 const activeNoteEl=document.activeElement?.matches?.('textarea[data-note]')?document.activeElement:null
 const activeNoteState=activeNoteEl?{id:activeNoteEl.dataset.note,ss:activeNoteEl.selectionStart,se:activeNoteEl.selectionEnd}:null
@@ -3364,14 +3373,14 @@ const all=pool(),N=all.length,count=k=>all.filter(q=>match(q,k)).length,g=count(
 posMap=new Map(all.map((q,idx)=>[q.id,idx+1]))
 visible=list()
 cursor=Math.max(0,visible.findIndex(q=>q.id===s.id))
-if(visible.length)s.id=visible[cursor].id
+s.id=visible[cursor]?.id||''
 useTone(s.lecture)
 const single=s.mode==='focus',lec=lectures[s.lecture]||{name:'بنك الأسئلة الشامل',topics:allTopics}
 document.body.className=(s.dark?'dark ':'')+(open?'open':'')
 syncThemeMeta()
 document.body.style.setProperty('--scale',s.size/100)
 const filterBtn=(f,t,k)=>btn('filter-'+f,t+(f==='time'?'':'<b>'+count(f)+'</b>'),f==='flag'?'':k,(filter===f?'active ':'')+(f==='time'?'wide':''))
-const nav=`<nav class="panel">${btn('prev','السؤال السابق','right','',cursor?'':'disabled')}<b>${icon('focus')}سؤال ${cursor+1} من ${visible.length}</b>${btn('next','السؤال التالي '+icon('left'),'','primary',cursor+1<visible.length?'':'disabled')}</nav>`
+const nav=`<nav class="panel">${btn('prev','السؤال السابق','right','',cursor?'':'disabled')}<b>${icon('focus')}سؤال ${posMap.get(s.id)}${visible.length===N&&!s.order.length&&filter!=='time'?' من '+N:' · الترتيب '+(cursor+1)+' من '+visible.length}</b>${btn('next','السؤال التالي '+icon('left'),'','primary',cursor+1<visible.length?'':'disabled')}</nav>`
 const pct=Math.round(100*(g+b)/N),flg=count('flag')
 const mobileHud=`<div class="mobileHud" aria-label="إحصائيات التقدّم"><div class="mobileHud-row">${btn('open','<b>'+g+'</b> صح','','mh-good','title="الأسئلة الصحيحة · افتح الخريطة"')}${btn('filter-bad','<b>'+b+'</b> غلط','','mh-bad'+(filter==='bad'?' active':''),'title="غلطاتي"')}${btn('filter-left','<b>'+l+'</b> متبقي','','mh-left'+(filter==='left'?' active':''),'title="المتبقي"')}${btn('filter-flag',flagIcon+'<b>'+flg+'</b>','','mh-flag'+(filter==='flag'?' active':''),'title="المعلّمة للمراجعة"')}${btn('open',pct+'%','','mh-pct','dir="ltr" title="افتح خريطة الأسئلة"')}</div><div class="track"><i style="width:${100*g/N}%"></i><em style="width:${100*b/N}%"></em></div></div>`
 const refresh=control&&!single&&point&&visible[cursor]?.id===anchor
@@ -3381,11 +3390,11 @@ shell.innerHTML=`<aside><div class="aside-top"><div class="between">${btn('close
 <div class="stats"><div class="good"><b>${g}</b>صح</div><div class="bad"><b>${b}</b>غلط</div><div><b>${l}</b>متبقي</div></div>
 <div class="track"><i style="width:${100*g/N}%"></i><em style="width:${100*b/N}%"></em></div><div class="sep"></div></div>
 <div class="aside-mid"><div class="between"><h3>خريطة الأسئلة</h3><small>${N} سؤال</small></div>
-<div class="map">${all.map((q,j)=>{const st=status(q),stAr=st==='good'?'صح':st==='bad'?'غلط':'متبقي';return btn('go-'+q.id,j+1,'',st+(!visible.includes(q)?' dim':'')+(q.id===s.id&&visible.length?' current':'')+(s.flags[q.id]?' marked':''),'title="'+dotTitle(q)+'" aria-label="سؤال '+(j+1)+' · '+stAr+(s.flags[q.id]?' · معلّم للمراجعة':'')+'"')}).join('')}</div>
+<div class="map">${all.map((q,j)=>{const st=status(q),stAr=st==='good'?'صح':st==='bad'?'غلط':'متبقي';return btn('go-'+q.id,j+1,'',st+(!visible.includes(q)?' dim':'')+(q.id===s.id&&visible.length?' current':'')+(s.flags[q.id]?' marked':''),'title="'+dotTitle(q)+'" aria-label="سؤال '+(j+1)+' · '+stAr+(s.flags[q.id]?' · معلّم للمراجعة':'')+'"'+(s.id===q.id?' aria-current="true"':''))}).join('')}</div>
 <div class="legend">${['صح','غلط','متبقي','معلّم 🚩'].map((x,j)=>'<span style="--c:'+['#18b67a','#ea5661','#b9c8dc','#f3a315'][j]+'">'+x+'</span>').join('')}</div></div>
 <div class="aside-bot"><div class="sep"></div><h3>مراجعة الأسئلة</h3><div class="tools">${filterBtn('bad','غلطاتي','x')}${filterBtn('flag',flagIcon+' المعلّمة','flag')}${filterBtn('left','المتبقي','clock')}${filterBtn('','الكل','grid')}${filterBtn('time','بترتيب الحل','list')}</div>
 <div class="sep"></div><div class="tools actions">${btn('mix',s.order.length?'إلغاء الخلط':'خلط الأسئلة','shuffle',s.order.length?'active':'')}${btn('print','طباعة / PDF','print')}${btn('tools','بياناتي','save','','title="نسخ احتياطي أو تصفير التقدّم"')}${btn('shortcuts','اختصارات','kbd','','title="اختصارات الكيبورد (?)"')}${removeFlags(flg)}</div><div class="asideTimer">${btn('timer','<i class="timerDot"></i><span>مؤقت المذاكرة:</span> <span class="tClock" dir="ltr">'+fmtClock(getTimerSec())+'</span>','clock','timerMain'+(timerOn?' running':''),'aria-label="مؤقت المذاكرة"')}${btn('treset','','reset','timerResetBtn','title="تصفير المؤقت" aria-label="تصفير المؤقت"')}</div></div></aside>
-<main class="${filter==='time'?'byTime':''}"><header><div class="row">${rootLink()}${btn('open','<span>الأسئلة</span>','grid','mobile primary','aria-label="خريطة الأسئلة"')}${menu('lec',[[-1,'Question Bank'],...available.map(({n})=>[n,describe(n)])],s.lecture,'المحاضرات')}<a class="sectionLink" href="#lectures">فهرس المحاضرات</a></div>
+<main><header><div class="row">${rootLink()}${btn('open','<span>الأسئلة</span>','grid','mobile primary','aria-label="خريطة الأسئلة"')}${menu('lec',[[-1,'Question Bank'],...available.map(({n})=>[n,describe(n)])],s.lecture,'المحاضرات')}<a class="sectionLink" href="#lectures">فهرس المحاضرات</a></div>
 ${settings()}</header>
 <section class="hero">${traces}<div><small dir="ltr">ECE211 &nbsp; / &nbsp; CIRCUITS I</small><h1 class="quizName" dir="ltr">${titles[s.lecture]||"Question Bank"}</h1><span><bdi>${s.lecture===-1?"كل المحاضرات":describe(s.lecture)}</bdi> · <bdi>${arCount(N,'سؤال واحد','سؤالان','أسئلة','سؤال')}</bdi> · <bdi>${arCount(lec.topics.length,'موضوع واحد','موضوعان','موضوعات','موضوع')}</bdi></span></div></section>
 ${mobileHud}
@@ -3419,21 +3428,71 @@ if(y!=null&&current){
 function syncMap(){
  const grid=app.querySelector('.map'),now=grid?.querySelector('.current')
  if(!now)return
+ if(!grid.clientHeight)return
  const top=now.getBoundingClientRect().top-grid.getBoundingClientRect().top
  if(top<7||top>grid.clientHeight-44)grid.scrollTop+=top-grid.clientHeight/2+17
 }
 function clear(){filter=source=topic=query='';sticky=null}
+// Map jumps need real article heights, not offscreen estimates. Ignore the
+// entrance transform and allow for fixed bars when placing the question.
+let mapTarget=null
+function questionY(el){
+ let y=0
+ for(let node=el;node;node=node.offsetParent)y+=node.offsetTop
+ return y
+}
+function questionInset(){
+ const header=app.querySelector('header'),hud=app.querySelector('.mobileHud')
+ return (header?.offsetHeight||0)+(hud?.offsetHeight?hud.offsetHeight+5:0)+12
+}
+function alignQuestion(offset=null){
+ const el=document.getElementById(s.id)
+ if(!el||!visible.length||page!=='quiz')return
+ observer.unobserve(el)
+ el.getAnimations().forEach(a=>{if(!a.transitionProperty)a.cancel()})
+ const inset=questionInset()
+ // A restored solution might have closed, or the viewport may be shorter now.
+ const top=Number.isFinite(offset)&&offset<innerHeight-60&&offset+el.offsetHeight>inset+35?offset:inset
+ scrollTo({top:questionY(el)-top,behavior:'instant'})
+ mapTarget={id:s.id,y:scrollY,offset}
+ readPosition()
+}
+function selectQuestion(id){
+ const index=visible.findIndex(q=>q.id===id)
+ if(index<0)return
+ cursor=index;s.id=id
+ const old=app.querySelector('.map .current')
+ old?.classList.remove('current')
+ old?.removeAttribute('aria-current')
+ const dot=app.querySelector('[data-a="go-'+id+'"]')
+ dot?.classList.add('current')
+ dot?.setAttribute('aria-current','true')
+ syncMap()
+}
 function go(id){
+ if(!pool().some(q=>q.id===id))return
+ cancelSearch()
  const baseHash=location.hash.includes('/q/')?address(s.lecture)+'/q/'+id:location.hash
  if(s.mode==='focus'&&s.id!==id){recordView();history.pushState({ece:1,hash:baseHash,hasPrevious:true},'',baseHash)}
- else if(location.hash.includes('/q/')&&s.id!==id){history.replaceState({...(history.state||{ece:1}),hash:baseHash},'',baseHash)}
+ else if(baseHash!==location.hash)history.replaceState({...history.state,hash:baseHash},'',baseHash)
  const last=s.id
  const back=visible.findIndex(q=>q.id===id)<cursor
- sticky=null
- if(!list().some(q=>q.id===id))clear()
- s.id=id;open=false
- changeList(s.mode==='all'?'go':back?'prev':'next',last)
- if(s.mode==='focus')recordView()
+ if(sticky!==id)sticky=null
+ let next=list()
+ if(!next.some(q=>q.id===id)){clear();next=list()}
+ open=false
+ const same=next.length===visible.length&&next.every((q,i)=>q.id===visible[i].id)
+ if(s.mode==='all'&&same&&document.getElementById(id)){
+  // Reuse the list and map, including their scroll positions and pending inputs.
+  document.body.classList.remove('open')
+  selectQuestion(id)
+  alignQuestion()
+  save()
+ }else{
+  s.id=id
+  changeList(s.mode==='all'?'go':back?'prev':'next',last)
+ }
+ recordView()
 }
 app.addEventListener('click',e=>{
  const caption=e.target.closest('.solFig figcaption')
@@ -3467,10 +3526,8 @@ app.onclick=e=>{
 if(page==='quiz'&&s.mode==='all'){
  const hitArt=e.target.closest('article')
  if(hitArt&&hitArt.id&&hitArt.id!==s.id&&byId(hitArt.id)){
-  s.id=hitArt.id;saveSoon()
-  document.querySelector('.current')?.classList.remove('current')
-  document.querySelector('[data-a="go-'+s.id+'"]')?.classList.add('current')
-  syncMap()
+  mapTarget=null
+  selectQuestion(hitArt.id);saveSoon()
  }
 }
 const button=e.target.closest('[data-a]')
@@ -3538,9 +3595,16 @@ if(a==='up'||a==='down'||a==='normal'){
  document.body.style.setProperty('--scale',s.size/100)
  const label=app.querySelector('[data-a="normal"]')
  if(label)label.textContent=s.size+'%'
+ if(mapTarget&&mapTarget.id===s.id)alignQuestion(mapTarget.offset)
  save();requestAnimationFrame(readPosition);return
 }
-if(a==='focus'||a==='all'){if(s.mode===a)return;sticky=null;s.mode=a;return changeList(a==='all'?'go':'prev')}
+if(a==='focus'||a==='all'){
+ if(s.mode===a)return
+ s.mode=a
+ changeList(a==='all'?'go':'prev')
+ recordView()
+ return
+}
 if(a==='filter'){if(!v)clear();else{filter=filter===v?'':v;if(filter==='time')s.order=[]}sticky=null;s.id='';open=false;return changeList('filters')}
 if(a==='mix'){
 if(s.order.length)s.order=[]
@@ -3711,6 +3775,12 @@ app.addEventListener('dblclick',e=>{
 
 // Live inline search input (debounced, keeps focus & caret cleanly)
 let searchTimer=null
+function cancelSearch(){
+ if(searchTimer==null)return
+ clearTimeout(searchTimer);searchTimer=null
+ const input=app.querySelector('[data-search="inline"]')
+ if(input)input.value=query
+}
 app.addEventListener('input',e=>{
  const inp=e.target
  if(inp.dataset.search==='inline'){
@@ -3719,7 +3789,8 @@ app.addEventListener('input',e=>{
   const val=inp.value,pos=inp.selectionStart??val.length
   const waitMs=(s.mode==='all'&&pool().length>40)?260:140
   searchTimer=setTimeout(()=>{
-   if(page!=='quiz')return
+   searchTimer=null
+   if(page!=='quiz'||!inp.isConnected)return
    query=val;sticky=null;s.id=''
    render()
    const nextInp=app.querySelector('input[data-search="inline"]')
@@ -4893,23 +4964,29 @@ document.onkeydown=e=>{
   }
  }
 }
+let quizWidth=innerWidth
 window.addEventListener('resize',()=>{
  if(open&&innerWidth>850){open=false;document.body.classList.remove('open')}
  readPosition()
+ // Rotation can clamp scrollY before the next frame, especially near the end.
+ if(quizWidth!==innerWidth&&mapTarget&&mapTarget.id===s.id&&!printRestore)alignQuestion(mapTarget.offset)
+ quizWidth=innerWidth
 })
 window.addEventListener('scroll',()=>{
  readPosition()
  // A layout correction isn't a request to select the neighbouring question.
  const aligned=alignedScroll
  alignedScroll=null
+ if(mapTarget?.y===scrollY)return
+ mapTarget=null
  if(s.mode!=='all'||!visible.length||scrollY===aligned)return
- const q=visible.find(q=>art(q)?.getBoundingClientRect().bottom>innerHeight*.32)
- if(q&&q.id!==s.id){
-  s.id=q.id;saveSoon()
-  document.querySelector('.current')?.classList.remove('current')
-  document.querySelector('[data-a="go-'+s.id+'"]')?.classList.add('current')
-  syncMap()
- }
+ const line=scrollY+Math.max(innerHeight*.32,questionInset()+10)
+ const atEnd=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-2
+ const q=atEnd?visible.at(-1):visible.find(q=>{
+  const el=art(q)
+  return el&&questionY(el)+el.offsetHeight>line
+ })
+ if(q&&q.id!==s.id){selectQuestion(q.id);saveSoon()}
 },{passive:true})
 const FILTER_LABELS={bad:'غلطاتي',flag:'المعلّمة للمراجعة 🚩',left:'المتبقي',time:'بترتيب الحل'}
 function printSummary(items){
