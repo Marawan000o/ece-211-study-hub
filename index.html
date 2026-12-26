@@ -536,7 +536,7 @@ dialog .numbers{font-size:calc(16px * var(--scale))}
 }
 @media print{.alwaysBack,header,.backtop,.board .buttons{display:none!important}body{padding:0}article .circuit.illustrated{max-height:280px}.numbers{font-size:12px}}
 button.primary{background:linear-gradient(115deg,#1647d2,#2963f0);border-color:#2056dc;color:white}
-article .circuit.illustrated{max-width:min(100%,max(354px,calc(var(--nativeW) * 1.55)));margin-block:6px}
+article .circuit.illustrated{max-width:min(100%,max(440px,calc(var(--nativeW) * 1.55)));margin-block:6px}
 article .board .buttons:after{content:"Circuit diagram";text-transform:uppercase;letter-spacing:1.4px;font-size:10px}
 article .board:has(.blank) .buttons:after{content:"Workspace"}
 .hero span{flex-wrap:wrap}
@@ -1822,17 +1822,21 @@ html.dark #gatebtn:hover:enabled:not(.loading),body.dark #gatebtn:hover:enabled:
 }
 .solFig{margin:11px 0 0;display:flex;align-items:center;flex-direction:column;gap:4px}
 .solFig button{margin:0;background:white!important;width:100%;border-radius:11px;padding:5px;cursor:zoom-in;overflow:hidden}
-.solFig img{display:block;height:auto;width:100%;max-height:246px;object-fit:contain}
+.solFig img{display:block;height:auto;width:100%;max-height:clamp(288px,43vh,440px);object-fit:contain}
 .solWave img{max-height:650px}
 .solFig figcaption{cursor:zoom-in;display:flex;gap:5px;align-items:center;color:var(--sub);font-size:11px;direction:ltr}
 .solFig figcaption bdi{font:600 12px Arial}
 .solFig .ico{width:14px}
-dialog.diagramOverlay{max-width:96vw;width:fit-content;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-height:95dvh}
+dialog.diagramOverlay{inset:0;margin:auto;max-width:min(96vw,100%);width:fit-content;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-height:95dvh}
 .diagramOverlay::backdrop{background:#051532b3;backdrop-filter:blur(5px)}
 .diagramOverlay>div:first-child{display:flex;align-items:center;justify-content:space-between;padding-bottom:9px}
-.diagramStage{direction:ltr;overflow:auto;max-width:90vw;max-height:78dvh;background:#fff;border-radius:8px}
-.diagramStage img{display:block;max-width:90vw;max-height:78dvh;object-fit:contain;width:auto;height:auto;cursor:zoom-in}
-.diagramStage img.nativeSize{min-width:150%;max-width:none;max-height:none;cursor:zoom-out}
+.diagramStage{direction:ltr;overflow:auto;max-width:90vw;max-height:min(74dvh,calc(95dvh - 130px));background:#fff;border-radius:8px;overscroll-behavior:contain}
+.diagramStage img{display:block;width:auto;height:auto;max-width:none;max-height:none;margin:auto;cursor:zoom-in;user-select:none}
+.diagramStage img.nativeSize{cursor:zoom-out}
+.diagramOverlay .zoomTools{display:flex;gap:6px;direction:ltr;justify-content:center;margin-top:9px}
+.zoomTools button{min-width:42px;min-height:38px;padding:4px 10px}
+.diagramOverlay>div:first-child{gap:8px;flex-wrap:wrap}
+.diagramStage img.nativeSize:active{cursor:grabbing}
 @media print{.solFig button{display:block!important}.solFig img{max-height:170px}.solFig figcaption{display:none}}
 
 
@@ -2326,6 +2330,24 @@ const strokes=q=>(s.ink[inkKey(q)]||[]).map(st=>{
  return `<path d="${a.d}" stroke="${a.c}" stroke-width="${a.w}"${a.o<1?' stroke-opacity="'+a.o+'"':''} fill="none" stroke-linejoin="round" stroke-linecap="round"/>`
 }).join('')
 const imgSrc=v=>v&&(v.startsWith('assets/')||v.startsWith('data:'))?v:'data:image/png;base64,'+v
+// Reading and zoom versions share the original crop. PNG remains an offline fallback.
+// Each entry is [reading width, reading height, large width, large height].
+const diagramSizes={"L1p15q1":[1218,585,1920,922],"L1p17q1":[1215,586,1920,926],"L1p17q2":[1227,580,1920,908],"L1p17q3":[1240,575,1920,890],"L1p17q5":[1139,625,1920,1053],"L1p20q1":[1320,381,1920,554],"S1p1q2":[1137,626,1920,1057],"S1p1q3":[1213,587,1920,929],"S1p3q1":[1203,592,1920,945],"S1p3q3":[1089,655,1920,1154],"L2p6q1":[1055,676,1920,1230],"L2p6q2":[1182,602,1920,978],"L2p6q3":[1047,680,1920,1247],"L2p7q1":[1032,690,1920,1283],"L2p11q1":[936,761,1920,1562],"L2p12q1":[1089,655,1920,1154],"L2p13q1":[989,720,1920,1398],"L2p15q1":[965,738,1920,1469],"L2p18q1":[1101,647,1920,1129],"L2p19q1":[1113,640,1920,1104],"L2p21q1":[1062,671,1920,1214],"L2p22q1":[1179,605,1920,985],"L2p23q1":[1147,621,1920,1040],"L2p25q1":[1166,612,1920,1007],"L2p27q1":[786,972,1920,2375],"L2p29q1":[1165,612,1920,1008],"L2p31q1":[1208,590,1920,937],"S2p1q1":[786,1263,1494,2401],"S2p1q2":[1242,574,1920,887],"S2p2q1":[982,726,1920,1419],"S2p2q2":[1125,633,1920,1081],"S2p2q3":[1320,292,1920,424],"S2p2q4":[786,1219,1547,2400],"S2p3q1":[1195,596,1920,957],"L3p6q1":[907,785,1920,1661],"L3p7q1":[1223,582,1920,914],"L3p8q1":[1152,619,1920,1031],"L3p10q1":[1050,678,1920,1240],"L3p10q2":[1079,660,1920,1174],"L3p10q3":[1037,688,1920,1273],"L3p11q1":[1134,628,1920,1063],"L3p11q2":[1128,632,1920,1075],"L3p12q1":[1101,647,1920,1128],"L3p13q1":[976,730,1920,1437],"L3p15q1":[965,738,1920,1469],"L3p19q1":[1320,464,1920,675],"L3p20q1":[1184,602,1920,976],"L3p22q1":[1320,509,1920,740],"L3p23q1":[955,746,1920,1500],"S3p1q1":[883,807,1920,1755],"S3p1q2":[1320,519,1920,755],"S3p2q1":[1225,582,1920,912],"S3p2q2":[1320,415,1920,603],"S3p2q3":[1073,664,1920,1188],"L4p17q1":[1036,687,1920,1274],"L4p25q1":[1320,450,1920,654],"L5p5q1":[988,721,1920,1401],"L5p6q1":[1320,512,1920,745],"L5p7q2":[1112,641,1920,1106],"L8p5q1":[1056,674,1920,1225],"L8p6q1":[1142,624,1920,1049],"L8p11q1":[1083,658,1920,1166],"S2p3q2":[1307,545,1920,800],"S4p2q1":[952,749,1920,1510],"S4p3q1":[1010,705,1920,1340],"L4p6sBranch":[1245,572,1920,882],"L4p9sLoop":[1200,593,1920,949],"L4p15sFig17":[1187,600,1920,971],"L4p10sFig12":[979,728,1920,1427],"L4p16sAssignment1":[969,735,1920,1457],"L4p16sAssignment2":[1029,693,1920,1293],"L4p23q1":[1320,511,1920,743],"S4p1sQ1":[1052,677,1920,1235],"S4p1sQ2":[1095,651,1920,1141],"S4p1sQ3":[1164,612,1920,1010],"S4p2sQ4":[1284,554,1920,829],"S4p2sQ5":[966,738,1920,1466],"S4p3q2":[1226,582,1920,911],"S4p3q3":[1146,621,1920,1041],"L5p7q1":[1036,687,1920,1274],"L5p8q1":[1021,698,1920,1313],"S1p2q1":[1188,600,1920,970],"S1p2q2":[1050,679,1920,1241],"S1p2q3":[1060,672,1920,1217],"S3p1q3":[1237,576,1920,894],"S3p2q4":[1320,536,1920,780],"L5p9sNodal":[1116,639,1920,1099],"L5p10sPower":[988,720,1920,1400],"L5p12sPower":[1120,636,1920,1091],"L5p13sMesh":[974,732,1920,1442],"L5p14sMesh":[1141,624,1920,1050],"S5p1sQ1":[1271,561,1920,847],"S5p1sQ2":[1108,643,1920,1114],"S5p1sQ3":[1320,432,1920,628],"S5p1sQ4":[957,745,1920,1495],"L8p17sFig1":[1088,655,1920,1155],"L8p18sFig2":[942,756,1920,1541],"L6p7sAB":[1162,613,1920,1013],"L6p8sab":[1155,617,1920,1026],"L6p10sIo":[1320,479,1920,697],"L6p14sACBC":[1011,704,1920,1337],"L6p16sBridge":[1038,687,1920,1270],"L6p17sFig46":[1320,415,1920,604],"L6p20sAB":[1168,610,1920,1002],"L6p24sLightmeter":[1320,346,1920,503],"S6p1sQ1":[1302,547,1920,807],"S6p1sQ2":[1319,540,1920,786],"S6p1sQ3":[1064,670,1920,1209],"S6p2sQ4":[1028,693,1920,1295],"S6p2sQ5":[959,742,1920,1486],"L7p6sPower":[1173,607,1920,994],"L7p7sLoad":[1320,449,1920,653],"L7p8sLoad":[1320,409,1920,595],"L7p14sBridge":[897,795,1920,1701],"L7p16scFig1":[969,735,1920,1457],"L7p16scFig2":[1029,693,1920,1293],"S7p1sQ1":[1320,442,1920,643],"S7p1sQ2":[1284,555,1920,830],"S7p1sQ3":[1320,393,1920,572],"S7p1sQ4":[935,762,1920,1565],"L9p8sSeries":[1123,635,1920,1085],"L9p10sExample1":[1187,600,1920,971],"L9p10sExample2":[1320,375,1920,545],"L9p11sab":[960,742,1920,1483],"L9p19sExample1":[1320,224,1920,326],"L9p19sExample2":[1202,592,1920,946],"L9p20sab":[1195,596,1920,957],"L9p21sVoltagepulse":[1320,396,1920,576],"L9p22sCurrentpulse":[1320,395,1920,575],"L9p25sDC":[1248,571,1920,878],"S8p1sQ1":[1223,583,1920,915],"S8p4sQ3":[1145,622,1920,1043],"L3p13q1-1":[1164,759,2340,1526],"L3p19q1-2":[1537,575,2340,875],"L3p19q1-3":[1466,603,2340,962],"L3p20q1-2":[1511,585,2340,906],"L3p20q1-3":[1452,609,2340,981],"L3p22q1-1":[1400,631,2340,1055],"L3p22q1-2":[1423,621,2340,1021],"L3p23q1-2":[1000,1037,2340,2426],"L3p23q1-3":[1000,995,2340,2329],"S3p1q1-3":[1190,743,2340,1461],"S3p1q2-2":[1348,655,2340,1137],"S3p2q1-3":[1540,541,2340,822],"S3p2q2-2":[1540,280,2340,426],"S3p2q2-4":[1540,338,2340,514],"S3p2q3-2":[1308,676,2340,1209],"S3p2q3-3":[1540,569,2340,865],"S3p2q3-4":[1283,689,2340,1257],"L4p17q1-1":[1002,883,2340,2061],"L4p17q1-3":[1037,853,2340,1924],"L4p17q1-4":[1039,850,2340,1914],"L4p25q1-1":[1402,630,2340,1052],"L4p25q1-2":[1540,276,2340,419],"L4p25q1-4":[1540,281,2340,427],"L4p25q1-5":[1492,592,2340,929],"L5p5q1-1":[1131,782,2340,1617],"L5p5q1-2":[1153,766,2340,1554],"L5p5q1-3":[1153,767,2340,1556],"L5p5q1-4":[1078,820,2340,1779],"L5p6q1-1":[1388,636,2340,1073],"L5p6q1-2":[1540,522,2340,793],"L5p6q1-3":[1501,589,2340,918],"L5p6q1-4":[1442,613,2340,995],"L8p5q1-2":[1254,705,2340,1315],"L8p5q1-3":[1439,614,2340,998],"S4p2q1-1":[1326,667,2340,1177],"S4p2q1-2":[1371,644,2340,1100],"S4p2q1-3":[1099,805,2340,1713],"S4p3q1-1":[1129,783,2340,1622],"S4p3q1-2":[1180,749,2340,1485],"S4p3q1-3":[1181,748,2340,1483],"L4p23q1-2":[1316,671,2340,1193],"L4p23q1-4":[1464,604,2340,965],"S4p1sQ1-1":[1206,733,3200,1944],"S4p1sQ2-1":[1163,760,3200,2090],"S4p1sQ3-1":[1327,666,3200,1605],"S4p2sQ5-2":[1258,703,2340,1307],"S4p2sQ5-6":[1030,858,2340,1950],"S4p3q3-2":[1294,682,2340,1234],"S4p3q3-3":[1171,755,2340,1509],"L5p8q1-1":[1079,818,2340,1775],"L5p9sNodal-1":[1214,728,2340,1404],"L5p10sPower-3":[1138,777,2340,1598],"L5p12sPower-1":[1268,697,2340,1286],"L5p13sMesh-1":[1117,791,2340,1658],"L5p14sMesh-1":[1331,664,2340,1167],"S5p1sQ1-1":[1412,626,2340,1037],"S5p1sQ2-1":[1327,666,2340,1175],"S5p1sQ3-1":[1540,561,2340,852],"S5p1sQ4-1":[1265,698,2340,1291],"L8p17sFig1-1":[1221,724,2340,1388],"L8p18sFig2-1":[1048,842,2340,1881],"L6p7sAB-1":[1099,805,2340,1713],"L6p7sAB-3":[1203,735,2340,1430],"L6p7sAB-4":[1312,673,2340,1201],"L6p8sab-1":[1384,638,2340,1079],"L6p8sab-2":[1258,703,2340,1307],"L6p8sab-4":[1319,670,2340,1188],"L6p10sIo-1":[1520,581,2340,895],"L6p10sIo-2":[1491,593,2340,930],"L6p10sIo-5":[1000,937,2340,2192],"L6p14sACBC-2":[1140,776,2340,1592],"L6p14sACBC-3":[1123,787,2340,1640],"L6p16sBridge-1":[1008,877,2340,2035],"L6p16sBridge-2":[1072,824,2340,1799],"L6p16sBridge-3":[1000,938,2340,2195],"L6p16sBridge-4":[1365,648,2340,1110],"L6p20sAB-1":[1176,752,2340,1496],"L6p20sAB-3":[1222,723,2340,1385],"L6p20sAB-4":[1339,660,2340,1154],"S6p1sQ1-1":[1540,573,3200,1190],"S6p1sQ2-1":[1367,646,3200,1513],"S6p1sQ3-5":[1143,773,3200,2165],"S6p2sQ4-3":[1163,760,3200,2091],"S6p2sQ4-4":[1258,703,3200,1787],"S6p2sQ5-2":[1013,872,3200,2755],"S6p2sQ5-3":[1066,828,3200,2486],"S6p2sQ5-6":[1151,767,3200,2133],"L7p6sPower-3":[1326,667,2340,1177],"L7p7sLoad-1":[1260,702,2340,1303],"L7p7sLoad-3":[1277,693,2340,1269],"L7p8sLoad-1":[1286,688,2340,1251],"L7p8sLoad-4":[1230,718,2340,1366],"L7p8sLoad-6":[1305,677,2340,1214],"L7p14sBridge-1":[1476,599,2340,949],"L7p14sBridge-3":[1000,1355,2214,2999],"L7p16scFig1-5":[1000,1023,2340,2394],"S7p1sQ1-3":[1540,515,3200,1071],"S7p1sQ2-1":[1372,644,3200,1502],"S7p1sQ2-4":[1279,691,3200,1728],"S7p1sQ3-2":[1513,584,3200,1235],"S7p1sQ3-4":[1540,508,3200,1056],"S7p1sQ4-1":[1515,584,3200,1233],"L9p14sPulse-4":[1000,1618,1854,3000],"L9p21sVoltagepulse-2":[1315,673,2340,1197],"L9p21sVoltagepulse-5":[1286,687,2340,1250],"L9p22sCurrentpulse-2":[1427,620,2340,1016],"L9p22sCurrentpulse-4":[1378,641,2340,1088],"L9p25sDC-1":[1249,708,2340,1326],"S8p1sQ1-1":[1540,529,2340,804],"S8p1sQ1-2":[1540,463,2340,704],"S8p1sQ1-3":[1540,442,2340,672],"S8p1sQ1-4":[1540,406,2340,617],"S8p2sQ2-6":[1400,631,2340,1055],"S8p4sQ3-1":[1540,393,2340,597],"S8p4sQ3-2":[1540,542,2340,823],"S8p4sQ3-3":[1494,591,2340,926],"S8p4sQ3-4":[1540,573,2340,870]}
+function diagramAsset(url,large=false){
+ const key=/^assets\/(?:img|solution-steps)\/([\w-]+)\.png$/.exec(url)?.[1]
+ const sizes=diagramSizes[key]
+ if(!Array.isArray(sizes))return {url}
+ const n=large?2:0
+ return {url:'assets/'+(large?'large/':'read/')+key+'.webp',w:sizes[n],h:sizes[n+1]}
+}
+document.addEventListener('error',e=>{
+ const el=e.target
+ const fallback=el.dataset?.diagramFallback
+ if(!fallback)return
+ delete el.dataset.diagramFallback
+ if(el.localName==='image')el.setAttribute('href',fallback)
+ else el.src=fallback
+},true)
 function circuit(q,prefix=''){
  if(activeMethod(q)?.img)q={...q,...activeMethod(q)}
  const tall=!q.img&&(q.id==='L9p14sPulse'||q.id==='S8p2sQ2')
@@ -2335,9 +2357,11 @@ function circuit(q,prefix=''){
  const width=Math.max(565,w+56)
  const h=height+34
  const pid='grid'+prefix+q.id
- return `<svg viewBox="0 0 ${width} ${h}" style="--nativeW:${Math.round((q.native?.[0]||0)*width/w)}px;--aspect:${width/h};--limit:${q.img?Math.min(h,425):tall?430:200}px" class="circuit ${tall?"tall ":""}${q.img?'illustrated':'blank'}" role="img" aria-label="${q.ref.replaceAll('"','&quot;')}"><defs><pattern id="${pid}" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d7e1ef"/></pattern></defs>
+ const original=q.img&&imgSrc(q.img),asset=original&&diagramAsset(original,!!prefix)
+ const pixels=(prefix&&asset?.w)||q.native?.[0]||0
+ return `<svg viewBox="0 0 ${width} ${h}" style="--nativeW:${Math.round(pixels*width/w)}px;--aspect:${width/h};--limit:${q.img?Math.min(h,425):tall?430:200}px" class="circuit ${tall?"tall ":""}${q.img?'illustrated':'blank'}" role="img" aria-label="${q.ref.replaceAll('"','&quot;')}"><defs><pattern id="${pid}" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d7e1ef"/></pattern></defs>
  <rect width="100%" height="100%" fill="url(#${pid})"/>
- ${q.img?`<rect x="${(width-w)/2-7}" y="8" width="${w+14}" height="${h-16}" rx="9" fill="white"/><image x="${(width-w)/2}" y="17" width="${w}" height="${height}" href="${imgSrc(q.img)}"/>`:''}<g class="ink">${strokes(q)}</g></svg>`
+ ${q.img?`<rect x="${(width-w)/2-7}" y="8" width="${w+14}" height="${h-16}" rx="9" fill="white"/><image x="${(width-w)/2}" y="17" width="${w}" height="${height}" href="${asset.url}" data-diagram-fallback="${original}"/>`:''}<g class="ink">${strokes(q)}</g></svg>`
 }
 const UNI_SUB={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₛ':'s','ₒ':'o','ₐ':'a','ₑ':'e','ₓ':'x'}
 const SUB_RM=/^(?:[0-9]+|TH|Th|IN|OUT|eq|AB|BC|CD|AC|BD|Δ|φ|RC|RL|max|oc|sc|loop|in|out|series|parallel|Y|T|S|L|N|C|tot|adj|branch|source|start|end|ind|DC|drops|loaded|unloaded|shared)$/
@@ -2744,19 +2768,78 @@ function stepDiagram(item,step){
  const fig=workFigures[item.id+'-'+step]
  if(!fig)return ''
  const [url,source,w,h,size]=fig
- return '<figure class="solFig'+(item.plots?' solWave':'')+'"><button type="button" data-a="enlarge" aria-label="تكبير رسم الخطوة '+step+'" style="max-width:'+size+'px"><img src="'+url+'" width="'+w+'" height="'+h+'" alt="رسم الخطوة '+step+' من '+source+'"></button><figcaption><bdi dir="ltr">'+source+'</bdi> '+icon('zoom')+' تكبير</figcaption></figure>'
+ const preview=diagramAsset(url),large=diagramAsset(url,true)
+ const readingWidth=Math.min(910,Math.max(440,Math.round(size*1.25)))
+ return '<figure class="solFig'+(item.plots?' solWave':'')+'"><button type="button" data-a="enlarge" aria-label="تكبير رسم الخطوة '+step+'" style="max-width:'+readingWidth+'px"><img src="'+preview.url+'" data-diagram-fallback="'+url+'" data-large="'+large.url+'" data-pixels="'+(large.w||w)+'" width="'+(preview.w||w)+'" height="'+(preview.h||h)+'" alt="رسم الخطوة '+step+' من '+source+'"></button><figcaption><bdi dir="ltr">'+source+'</bdi> '+icon('zoom')+' تكبير</figcaption></figure>'
 }
 function zoomStep(button){
  const d=document.createElement('dialog')
  d.className='diagramOverlay'
  d.innerHTML='<div><bdi dir="ltr">'+escHtml(button.nextElementSibling.querySelector('bdi').textContent)+'</bdi><button type="button" aria-label="إغلاق">'+icon('x')+'</button></div>'
- const stage=document.createElement('div'),img=button.querySelector('img').cloneNode()
+ const stage=document.createElement('div'),preview=button.querySelector('img'),img=preview.cloneNode()
+ const tools=document.createElement('div')
+ tools.className='zoomTools'
+ tools.innerHTML='<button type="button" aria-label="تصغير">−</button><button type="button">Fit</button><button type="button" title="عرض الصورة بحجم الملف">1:1</button><button type="button" aria-label="تكبير">＋</button>'
  stage.className='diagramStage'
- stage.append(img);d.append(stage);document.body.append(d)
+ img.dataset.diagramFallback=preview.currentSrc||preview.src
+ img.src=preview.dataset.large
+ stage.append(img);d.append(stage,tools);document.body.append(d)
+ const [minus,fit,native,plus]=tools.children
+ const pixels=Number(preview.dataset.pixels)
+ const ratio=Number(preview.getAttribute('width'))/Number(preview.getAttribute('height'))
+ let minimum,width
+ function setWidth(target,x=.5,y=.5){
+  width=Math.max(minimum,Math.min(pixels,Math.round(target)))
+  stage.style.width=Math.min(width,Math.floor(document.documentElement.clientWidth*.89))+'px'
+  img.style.width=width+'px'
+  img.classList.toggle('nativeSize',width>minimum)
+  stage.scrollLeft=x*img.clientWidth-stage.clientWidth/2
+  stage.scrollTop=y*img.clientHeight-stage.clientHeight/2
+  minus.disabled=fit.disabled=width===minimum
+  plus.disabled=native.disabled=width===pixels
+ }
+ function fitScreen(){
+  const maxHeight=Math.max(80,Math.min(innerHeight*.73,innerHeight*.95-132))
+  minimum=Math.floor(Math.min(document.documentElement.clientWidth*.89,maxHeight*ratio,pixels))
+  setWidth(minimum)
+ }
+ function zoom(target){
+  setWidth(target,(stage.scrollLeft+stage.clientWidth/2)/img.clientWidth,(stage.scrollTop+stage.clientHeight/2)/img.clientHeight)
+ }
+ minus.onclick=()=>zoom(width/1.35)
+ plus.onclick=()=>zoom(width*1.35)
+ native.onclick=()=>zoom(pixels)
+ fit.onclick=fitScreen
  d.querySelector('button').onclick=()=>d.close()
- d.onclick=e=>{if(e.target===d)d.close();else if(e.target===img)img.classList.toggle('nativeSize')}
- d.onclose=()=>{d.remove();button.focus({preventScroll:true})}
+ // Native touch scrolling on mobile, pointer drag on desktop.
+ let dragStart=null,moved=false
+ img.draggable=false
+ img.onpointerdown=e=>{
+  moved=false
+  if(width<=minimum||e.pointerType!=='mouse'||e.button!==0)return
+  dragStart=[e.clientX,e.clientY,stage.scrollLeft,stage.scrollTop]
+  img.setPointerCapture(e.pointerId)
+ }
+ img.onpointermove=e=>{
+  if(!dragStart)return
+  const [x,y,left,top]=dragStart,dx=x-e.clientX,dy=y-e.clientY
+  if(!moved&&Math.abs(dx)+Math.abs(dy)<4)return
+  moved=true
+  stage.scrollLeft=left+dx
+  stage.scrollTop=top+dy
+ }
+ img.onlostpointercapture=()=>{dragStart=null}
+ d.onclick=e=>{
+  if(e.target===d)d.close()
+  if(e.target===img&&!moved){
+   if(width>minimum)return fitScreen()
+   setWidth(Math.min(pixels,width*2.25),e.offsetX/img.clientWidth,e.offsetY/img.clientHeight)
+  }
+ }
+ d.onclose=()=>{window.removeEventListener('resize',fitScreen);d.remove();button.focus({preventScroll:true})}
  d.showModal()
+ fitScreen()
+ window.addEventListener('resize',fitScreen)
 }
 function stepContent(item,mode){
  if(!mode)return ''
@@ -3695,10 +3778,10 @@ function editor(q,zoom){
  boardEl.onwheel=e=>{
   if(!e.ctrlKey&&!pan)return
   e.preventDefault()
-  scale=Math.max(bounds.minimum,Math.min(5,scale*(e.deltaY<0?1.15:.87)))
+  scale=Math.max(bounds.minimum,Math.min(Math.max(5,bounds.original),scale*(e.deltaY<0?1.15:.87)))
   resize(false)
  }
- const onWinResize=()=>{bounds=calcBounds();scale=Math.max(bounds.minimum,Math.min(5,scale));resize(false)}
+ const onWinResize=()=>{bounds=calcBounds();scale=Math.max(bounds.minimum,Math.min(Math.max(5,bounds.original),scale));resize(false)}
  window.addEventListener('resize',onWinResize)
  dialog.onclick=e=>{
   if(e.target===dialog){
@@ -3745,7 +3828,7 @@ function editor(q,zoom){
   }
   if(a==='fit'||a==='native'||a==='plus'||a==='minus'){
    bounds=calcBounds()
-   scale=a==='fit'?bounds.fit:a==='native'?bounds.original:Math.max(bounds.minimum,Math.min(5,scale*(a==='plus'?1.25:.8)))
+   scale=a==='fit'?bounds.fit:a==='native'?bounds.original:Math.max(bounds.minimum,Math.min(Math.max(5,bounds.original),scale*(a==='plus'?1.25:.8)))
    resize(a==='fit')
   }
  }
