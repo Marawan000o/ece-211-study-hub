@@ -1762,6 +1762,8 @@ html.dark #gatebtn:hover:enabled:not(.loading),body.dark #gatebtn:hover:enabled:
 .solPick label{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0;flex:1 1 auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 10px;overflow-wrap:anywhere}
 .solPick input{width:16px;height:16px;min-height:0;margin:0;flex:none;accent-color:var(--blue)}
 .solPick label:has(:checked){color:var(--blue);border-color:var(--blue);background:var(--tint)}
+.solGrid [data-verdict=pass]>:is(b,legend)::before{content:'✓ ';color:var(--good)}
+.solGrid [data-verdict=fail]>:is(b,legend)::before{content:'✕ ';color:var(--bad)}
 .solGrid [data-verdict=pass]{border-color:var(--good);background:var(--mint)}
 .solGrid [data-verdict=fail]{border-color:var(--bad);background:var(--rose)}
 .solActions{justify-content:space-between;scroll-margin-top:100px}
@@ -1772,6 +1774,11 @@ html.dark #gatebtn:hover:enabled:not(.loading),body.dark #gatebtn:hover:enabled:
 .solResponse>div,.solTrap{margin-top:13px;padding:10px 14px;line-height:1.95;font-size:calc(14px * var(--scale));border-radius:11px;overflow-wrap:anywhere}
 .solResponse strong,.solTrap strong{font-weight:900}
 .solResponse bdi,.solTrap bdi,.solSteps p bdi{font-family:Arial,sans-serif}
+.solPartial{background:var(--tint);color:var(--blue)}
+.solPartial strong{display:flex;gap:2px 14px;flex-wrap:wrap;align-items:center}
+.solPartial strong span{white-space:nowrap}
+.solPartial .passed{color:var(--good)}
+.solPartial .missed{color:var(--bad)}
 .solYes{background:var(--mint);color:var(--good)}
 .solNo{background:var(--rose);color:var(--bad)}
 .solWarn,.solTrap{background:var(--cream);color:var(--gold)}
@@ -2084,7 +2091,7 @@ const {lectures,bank}={"lectures":[{"name":"أساسيات الدوائر وال
 const bankMap=new Map(bank.map(q=>[q.id,q]))
 const byId=id=>bankMap.get(id)
 const key='circuits.ece211.course.v1'
-let s={answers:{},flags:{},ink:{},notes:{},sheets:{},positions:{},id:bank[0].id,dark:false,size:100,mode:'focus',lecture:0,order:[]}
+let s={answers:{},partial:{},flags:{},ink:{},notes:{},sheets:{},positions:{},id:bank[0].id,dark:false,size:100,mode:'focus',lecture:0,order:[]}
 try{const raw=JSON.parse(localStorage.getItem(key)||'{}');if(raw&&typeof raw==='object')Object.assign(s,raw)}catch{}
 const SAFE_SVG_D=/^[MLHVCSQTAZmlhvcsqtaz0-9.,+\-\s]+$/
 const SAFE_HEX=/^#[0-9a-fA-F]{3,8}$/
@@ -2108,6 +2115,13 @@ function sanitizeState(){
   cleanAns[k]={...v,result:res,at:Number(v.at)||Date.now()}
  }
  s.answers=cleanAns
+ // Keep unfinished attempts out of ratings, completion, and the mistakes filter.
+ const partial={}
+ for(const {id} of bank){
+  const row=s.partial?.[id]
+  if(!cleanAns[id]&&Array.isArray(row)&&row.length&&row.every(v=>typeof v==='string'))partial[id]=row
+ }
+ s.partial=partial
  const rawFlg=s.flags&&typeof s.flags==='object'&&!Array.isArray(s.flags)?s.flags:{}
  const cleanFlg={}
  for(const [k,v] of Object.entries(rawFlg)){if(v)cleanFlg[k]=true}
@@ -2179,6 +2193,7 @@ window.addEventListener('storage',e=>{
   const incoming=JSON.parse(e.newValue)
   if(!incoming||typeof incoming!=='object')return
   const curLec=s.lecture,curId=s.id,curMode=s.mode
+  s.partial=incoming.partial||{}
   for(const k of ['answers','flags','ink','notes','sheets','positions','last','dark','size','order']){
    if(k in incoming)s[k]=incoming[k]
   }
@@ -2463,7 +2478,7 @@ function roundedQuantity(num,f,sign=1){
  return f.round2&&Math.abs(num-sign*Number(f.value.toPrecision(2)))<1e-10
 }
 function evaluatePart(item,f,raw,attempt){
- if(!String(raw??'').trim())return {error:'كمّل الجزء ده عشان نصحّح السؤال.'}
+ if(!String(raw??'').trim())return {error:'اكتب إجابة للجزء ده.'}
  if(f.choices){
   let reason=f.hint||item.trap
   if(item.i===35&&['a','b','c'].includes(raw)){
@@ -2478,7 +2493,8 @@ function evaluatePart(item,f,raw,attempt){
  const near=x=>closeQuantity(num,x)
  const rounded={ok:true,note:'تقريب مضبوط لرقمين معنويين. احتفظ بالقيمة الكاملة في الخطوات اللي بعدها.'}
  if(item.i===40&&f.label!=='R'&&attempt){
-  const source=readQuantity(attempt[1],'V').num
+  // With vₛ still blank, the other submitted values establish the sign.
+  const source=[1,2,3].map(i=>readQuantity(attempt[i],item.fields[i].unit).num).find(Number.isFinite)
   const sign=source<0?-1:1
   if(near(sign*f.value))return {ok:true}
   if(roundedQuantity(num,f,sign))return rounded
@@ -2491,16 +2507,17 @@ function evaluatePart(item,f,raw,attempt){
   // Lecture 4, slide 9 explicitly identifies I₃ with clockwise I_B, opposite to the branch arrow.
   if(item.i===73&&f===item.fields[2]&&(near(-f.value)||roundedQuantity(num,f,-1))&&item.fields.slice(0,2).every((part,k)=>{
    const v=readQuantity(attempt[k],part.unit).num
-   return closeQuantity(v,part.value)||roundedQuantity(v,part)
+   return !Number.isFinite(v)||closeQuantity(v,part.value)||roundedQuantity(v,part)
   }))return {ok:true,note:'ده مرجع Loop في سلايد 9. التيار التالت سالب ناحية اليمين، يعني موجب ناحية A حسب سهم الخانة.'}
-  const reversed=item.fields.slice(0,3).every((part,k)=>readQuantity(attempt[k],part.unit).num<0)
-  if(reversed&&(near(-f.value)||roundedQuantity(num,f,-1)))return {ok:true,note:f===item.fields[0]?'إشارات التيارات الثلاثة متّسقة مع الأسهم الوردية. الشرح بيستخدم الاتجاه العكسي.':''}
+  const currents=item.fields.slice(0,3).map((part,k)=>readQuantity(attempt[k],part.unit).num)
+  const reversed=currents.every(v=>!Number.isFinite(v)||v<0)
+  if(reversed&&(near(-f.value)||roundedQuantity(num,f,-1)))return {ok:true,note:f===item.fields[0]&&currents.every(Number.isFinite)?'إشارات التيارات الثلاثة متّسقة مع الأسهم الوردية. الشرح بيستخدم الاتجاه العكسي.':''}
  }
  // The two Sheet 5 solutions interchange the upper and lower mesh numbers.
  if(item.i===98&&attempt&&(f.label==='i₂'||f.label==='i₃')){
   const upper=readQuantity(attempt[2],'A').num,lower=readQuantity(attempt[1],'A').num
   const fits=(v,k)=>closeQuantity(v,item.fields[k].value)||roundedQuantity(v,item.fields[k])
-  if(fits(upper,1)&&fits(lower,2)){
+  if((!Number.isFinite(upper)||fits(upper,1))&&(!Number.isFinite(lower)||fits(lower,2))){
    return {ok:true,note:f.label==='i₂'?'إجابتك مطابقة لترقيم الشيت اللي بيبدأ بالحلقة السفلية بعد الشمال. الرسم في الشرح بيبدأ بالعلوية بعد الشمال.':''}
   }
  }
@@ -2521,6 +2538,7 @@ function evaluatePart(item,f,raw,attempt){
  // The slide rounds 16/13 to 1.2 kΩ midway. Keep the derived current tied to that resistance.
  if(item.i===68&&attempt&&f.unit==='mA'){
   const r=readQuantity(attempt[0],'kΩ').num
+  if(!Number.isFinite(r)&&num>0&&Math.abs(30/num-2.2*2/4.2)<=.00063)return {ok:true,note:'مقبول بتقريب السلايد. لما تكتب المقاومة هنتأكد إن القيمتين متّسقتين.'}
   if(Math.abs(r-2.2*2/4.2)<=.00063&&Math.abs(num-30/r)<=.0051)return {ok:true,note:'التيار متّسق مع المقاومة بعد تقريب السلايد. احتفظ بالكسر الأصلي للحصول على 28.448 mA.'}
  }
  if(item.i===68&&f.unit==='kΩ'&&Math.abs(num-2.2*2/4.2)<=.00063)return {ok:true,note:'دي قيمة السلايد بعد التقريب. الاحتفاظ بالكسور بيدي 1.05455 kΩ.'}
@@ -2749,37 +2767,53 @@ function answerBox(id,f,j,value){
  if(f.choices)return `<fieldset class="solPick" data-part="${j}"><legend dir="ltr">${lab}</legend><div>${f.choices.map(opt=>`<label><input type="radio" name="${name}" data-response="${j}" value="${escHtml(opt)}" ${value===opt?'checked':''}><span>${paperMath(opt)}</span></label>`).join('')}</div></fieldset>`
  return `<label class="solEntry" data-part="${j}"><b>${lab}</b><input type="text" dir="ltr" autocomplete="off" spellcheck="false" aria-label="${escHtml(f.label)} ${f.unit}" maxlength="44" data-response="${j}" value="${escHtml(value)}" placeholder="…"><span>${f.unit}</span></label>`
 }
+function gradeParts(item,values){
+ return item.fields.map((f,i)=>String(values[i]??'').trim()
+  ?evaluatePart(item,f,values[i],values)
+  :{skipped:true})
+}
 function practice(q){
  const id=q.id,item=worked[id]
  if(!item)return ''
- const draft=pendingWork.get(id),saved=s.answers[id]?.attempt
- const checked=!draft&&Array.isArray(saved)&&saved.length===item.fields.length
+ const draft=pendingWork.get(id),saved=s.answers[id]?.attempt||s.partial[id]
+ const checked=Array.isArray(saved)&&saved.length===item.fields.length
  const values=draft||(checked?saved:[])
  const view=workedView.get(id)
- const results=checked?item.fields.map((f,i)=>evaluatePart(item,f,values[i],values)):null
+ const results=checked?gradeParts(item,saved):null
  return `<div class="solWrap" dir="rtl">
  <div class="solTry">
- <div class="solLead"><strong>جرّب إجابتك</strong><small>${item.fields.every(f=>f.choices)?(item.fields.length===1?'اختار إجابة واحدة':'اختار الإجابة لكل جزء'):'اكتب الرقم بوحدة الخانة أو اكتب وحدتك معاه. ينفع كسر أو صيغة علمية. قرّب في الآخر.'}</small></div>
+ <div class="solLead"><strong>جرّب إجابتك</strong><small>${item.fields.every(f=>f.choices)?(item.fields.length===1?'اختار إجابة واحدة':'اختار إجابات الأجزاء اللي حلّيتها'):'اكتب الرقم بوحدة الخانة أو اكتب وحدتك معاه. ينفع كسر أو صيغة علمية. قرّب في الآخر.'}</small></div>
  ${item.i===37?'<small>رتّب التيارات من الشمال لليمين، الصف العلوي ثم السفلي. اكتب قدرة المقاومة الواحدة.</small>':item.i===13?'<small>للحساب افترض إن المقصود <bdi>60 W</bdi>.</small>':item.i===56?'<small>اعتبر الاتجاه لتحت موجب.</small>':item.i===40?'<small>اكتب مجموعة واحدة من القيم بإشارات متّسقة.</small>':''}
  ${item.guide?'<div class="solGuide">'+workText(item.guide)+'</div>':''}
  <div class="solGrid" dir="ltr">${item.fields.map((f,j)=>answerBox(id,f,j,values[j]||'')).join('')}</div>
+ ${item.fields.length>1?'<small>صحّح اللي حلّيته بس. الفاضي مش هيتحسب غلط.</small>':''}
  </div>
  <div class="solActions">${btn('grade','صحّح إجابتي','tick','primary')}<div>${btn('solution-exam','حل الامتحان','file','',`aria-pressed="${view==='exam'}" aria-controls="steps-${id}"`)}${btn('solution-deep','شرح بالخطوات','list','',`aria-pressed="${view==='deep'}" aria-controls="steps-${id}"`)}</div></div>
- <div class="solResponse" role="status" aria-live="polite">${results?whyAnswer(item,results):!draft&&status(q)==='bad'?'<div class="solWarn">راجع في حلّك &nbsp; '+workText(item.trap)+'</div>':''}</div>
- <div class="solView" id="steps-${id}">${stepContent(item,view)}</div></div>`.replace(/data-part="(\d+)"/g,(match,j)=>results?match+' data-verdict="'+(results[j].ok?'pass':'fail')+'"':match)
+ <div class="solResponse" role="status" aria-live="polite">${!draft&&results?whyAnswer(item,results):!draft&&status(q)==='bad'?'<div class="solWarn">راجع في حلّك &nbsp; '+workText(item.trap)+'</div>':''}</div>
+ <div class="solView" id="steps-${id}">${stepContent(item,view)}</div></div>`.replace(/data-part="(\d+)"/g,(match,j)=>
+  typeof results?.[j]?.ok==='boolean'&&values[j]===saved[j]?match+' data-verdict="'+(results[j].ok?'pass':'fail')+'"':match)
 }
 function whyAnswer(item,results){
- const invalid=results.some(r=>r.error),count=results.filter(r=>r.ok).length
- const success=count===results.length
- let msg=invalid?'راجع الإدخال قبل التصحيح':success?'إجابة صحيحة':count?'صح في '+count+' من '+results.length+' أجزاء':'الإجابة محتاجة مراجعة'
+ const total=results.length,graded=results.filter(r=>typeof r.ok==='boolean').length
+ const count=results.filter(r=>r.ok).length,missing=results.filter(r=>r.skipped).length
+ const success=count===total,partial=graded<total
+ let msg=success?'إجابة صحيحة':count?'صح في '+count+' من '+total+' أجزاء':'الإجابة محتاجة مراجعة'
+ if(!graded)msg=missing===total?(total===1?'اكتب إجابتك أو اختارها الأول.':'جاوب على جزء واحد على الأقل عشان نصحّحه.'):'راجع الإدخال قبل التصحيح'
+ else if(partial){
+  msg='<span>اتصحّح '+graded+' من '+total+'</span>'
+  if(count)msg+='<span class="passed">✓ صح '+count+'</span>'
+  if(graded>count)msg+='<span class="missed">✕ غلط '+(graded-count)+'</span>'
+  if(missing)msg+='<span>متبقي '+missing+'</span>'
+  if(total>graded+missing)msg+='<span>راجع الإدخال في '+(total-graded-missing)+'</span>'
+ }
  let lines=[]
  results.forEach((r,j)=>{
   const f=item.fields[j]
-  const reason=invalid?r.error:r.note||(!r.ok&&r.reason)
+  const reason=r.error||r.note||(r.ok===false&&r.reason)
   if(reason)lines.push(`<div><bdi dir="ltr">${paperMath(f.label,true)}</bdi> · ${workText(reason)}</div>`)
  })
  if(success)lines.push('<div class="solCheckEq" dir="ltr">'+paperMath(item.steps.at(-1)[0])+'</div><div>'+workText(item.steps.at(-1)[1])+'</div>')
- return `<div class="${invalid?'solWarn':success?'solYes':'solNo'}"><strong>${msg}</strong>${lines.join('')}</div>`
+ return `<div class="${!graded?'solWarn':partial?'solPartial':success?'solYes':'solNo'}"><strong>${msg}</strong>${lines.join('')}</div>`
 }
 function handlePractice(q,a,v,button){
  const id=q.id,item=worked[id]
@@ -2799,15 +2833,15 @@ function handlePractice(q,a,v,button){
  if(a!=='grade')return false
  const panel=art(q).querySelector('.solWrap')
  const values=currentWork(panel,item)
- const results=item.fields.map((f,i)=>evaluatePart(item,f,values[i],values))
- if(results.some(r=>r.error)){
+ const results=gradeParts(item,values)
+ if(!results.some(r=>typeof r.ok==='boolean')){
   panel.querySelector('.solResponse').innerHTML=whyAnswer(item,results)
-  const first=results.findIndex(r=>r.error)
+  const first=Math.max(0,results.findIndex(r=>r.error))
   panel.querySelector('[data-response="'+first+'"]').focus()
   return true
  }
- pendingWork.delete(id)
- mark(id,results.every(r=>r.ok)?'good':'bad',values)
+ const incomplete=results.some(r=>r.skipped||r.error)
+ mark(id,incomplete?'left':results.every(r=>r.ok)?'good':'bad',values)
  const response=art(q)?.querySelector('.solResponse')
  if(response){
   animate(response,[{opacity:.1,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],200)
@@ -2838,7 +2872,7 @@ function card(q){
  ${noteOpen?`<div class="noteArea"><div class="between"><span>ملاحظتك الشخصية (تُحفظ تلقائياً على جهازك)</span><span class="noteStatus">تم الحفظ ✓</span></div><textarea data-note="${id}" placeholder="اكتب فكرة الحل، تنبيه لنفسك، أو سبب الغلط عشان تفتكره في المراجعة...">${escHtml(noteVal)}</textarea></div>`:''}
  ${noteVal?`<div class="printNote"><strong>ملاحظتي:</strong>${escHtml(noteVal)}</div>`:''}
  ${practice(q)}
- <div class="rating"><span>تقييمي لنفسي</span>${btn('mark-good','حلّيت صح','tick','selfGood','aria-pressed="'+(st==='good')+'" title="اختصار (1)"')}${btn('mark-bad','غلطت','x','selfBad','aria-pressed="'+(st==='bad')+'" title="اختصار (2)"')}${st!=='left'?btn('retry','إلغاء','reset','retry'):''}</div>
+ <div class="rating"><span>تقييمي لنفسي</span>${btn('mark-good','حلّيت صح','tick','selfGood','aria-pressed="'+(st==='good')+'" title="اختصار (1)"')}${btn('mark-bad','غلطت','x','selfBad','aria-pressed="'+(st==='bad')+'" title="اختصار (2)"')}${st!=='left'||s.partial[id]?btn('retry','إلغاء','reset','retry'):''}</div>
  </article>`
 }
 function celebrate(){
@@ -2866,8 +2900,10 @@ function mark(id,result,attempt=null){
  const qObj=byId(id);if(!qObj)return
  const all=pool(),wasComplete=all.every(q=>status(q)!=='left')
  const before=status(qObj),target=!attempt&&before===result?'left':result
- if(!attempt) pendingWork.delete(id)
- if(target==='left') workedView.delete(id)
+ pendingWork.delete(id)
+ if(target==='left'&&attempt)s.partial[id]=attempt
+ else delete s.partial[id]
+ if(target==='left'&&!attempt)workedView.delete(id)
  if(target==='left')delete s.answers[id]
  else s.answers[id]={result:target,at:Date.now(),...(attempt?{attempt}:{})}
  sticky=id;s.id=id
@@ -3370,7 +3406,7 @@ app.addEventListener('input',e=>{
  const id=box.closest('article').id
  const panel=box.closest('.solWrap')
  pendingWork.set(id,currentWork(panel,worked[id]))
- panel.querySelectorAll('[data-verdict]').forEach(el=>el.removeAttribute('data-verdict'))
+ box.closest('[data-part]').removeAttribute('data-verdict')
  panel.querySelector('.solResponse').replaceChildren()
 })
 app.addEventListener('keydown',e=>{
@@ -4734,12 +4770,13 @@ function openToolsModal(){
     const incoming=parsed?.state||parsed
     if(!incoming||typeof incoming!=='object'||!incoming.answers||Array.isArray(incoming.answers))throw new Error('bad')
     const curLec=s.lecture
+    s.partial=incoming.partial||{}
     for(const k of ['answers','flags','ink','notes','sheets','positions','last','dark','size','mode','uniqueVersion']){
      if(k in incoming)s[k]=incoming[k]
     }
     s.lecture=curLec
     sanitizeState();migrateProgress();restoreAcceptedAnswers();syncThemeMeta()
-    openNotes.clear();clear();save()
+    pendingWork.clear();openNotes.clear();clear();save()
     closeOverlay();route()
     if(storageError)showToast('تم الاستيراد مؤقتاً لكن مساحة تخزين المتصفح ممتلئة','bad')
     else showToast('تم استيراد بياناتك بنجاح ✓','good')
@@ -4748,12 +4785,15 @@ function openToolsModal(){
   fr.readAsText(f)
  }
  bd.querySelector('#t-reset').onclick=()=>{
-  const removedAns={}
-  pool().forEach(q=>{if(s.answers[q.id])removedAns[q.id]=JSON.parse(JSON.stringify(s.answers[q.id]))})
-  openConfirm('تصفير تقييمات '+lecTxt,'متأكد إنك عايز تصفّر تقييمات (صح/غلط) في '+lecTxt+'؟ رسوماتك وملاحظاتك هتفضل موجودة.','تصفير التقييمات',()=>{
-   Object.keys(removedAns).forEach(qid=>{delete s.answers[qid];pendingWork.delete(qid);workedView.delete(qid)})
+  const removedAns={},removedParts={}
+  pool().forEach(({id})=>{
+   if(s.answers[id])removedAns[id]=s.answers[id]
+   if(s.partial[id])removedParts[id]=s.partial[id]
+  })
+  openConfirm('تصفير تقييمات '+lecTxt,'متأكد إنك عايز تصفّر التقييمات والمحاولات الجزئية في '+lecTxt+'؟ رسوماتك وملاحظاتك هتفضل موجودة.','تصفير التقييمات',()=>{
+   Object.keys({...removedAns,...removedParts}).forEach(qid=>{delete s.answers[qid];delete s.partial[qid];pendingWork.delete(qid);workedView.delete(qid)})
    sticky=null;save();render()
-   showToast('تم تصفير التقييمات','',{label:'تراجع',fn:()=>{Object.assign(s.answers,removedAns);restoreAcceptedAnswers();save();render()}})
+   showToast('تم تصفير التقييمات','',{label:'تراجع',fn:()=>{Object.assign(s.answers,removedAns);Object.assign(s.partial,removedParts);restoreAcceptedAnswers();save();render()}})
   },()=>openToolsModal())
  }
 }
