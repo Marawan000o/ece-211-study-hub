@@ -875,7 +875,7 @@ aside .tools.actions{margin-top:0}
   border-color:color-mix(in srgb,var(--blue) 32%,var(--card));
  }
  .mobileHud .track{margin-top:0;height:5px}
- article{scroll-margin-top:calc(var(--navH) + 66px)}
+ article{scroll-margin-top:60px}
 }
 @media(max-width:420px){
  .mobileHud{padding:7px 8px 6px;gap:5px}
@@ -1824,71 +1824,207 @@ dialog.diagramOverlay{max-width:96vw;width:fit-content;padding:10px;border:1px s
 @media print{.solFig button{display:block!important}.solFig img{max-height:170px}.solFig figcaption{display:none}}
 
 
+/* Screen-only performance boost (#bank 141 cards) & mobile 150% scale mblock guard */
+@media screen{
+ #app:not(.landing) article{content-visibility:auto;contain-intrinsic-size:auto 460px}
+}
+@media(max-width:540px){
+ .mblock{
+  font-size:clamp(13px,calc(15.5px * min(var(--scale,1),1.16)),18.5px);
+  padding:9px 10px;
+  scrollbar-width:thin;
+ }
+ .mrows{column-gap:12px}
+}
+/* Formula Guide deep-link highlight pulse */
+@keyframes fCardPulse{
+ 0%{box-shadow:0 0 0 0 rgba(37,99,235,.55);border-color:var(--blue)}
+ 60%{box-shadow:0 0 0 8px rgba(37,99,235,0);border-color:var(--blue)}
+ 100%{box-shadow:none}
+}
+.fCard.is-spotlight{animation:fCardPulse 1.3s ease}
+
 /* ==========================================================================
-   MASTER AUTHORITATIVE @media print (Overrides all dark-mode & screen rules)
+   MASTER AUTHORITATIVE @media print (100% Theme-Faithful: Dark PDF & Light PDF)
    ========================================================================== */
 @media print{
- html,html.dark,body,body.dark,html.dark body{
-  background:#ffffff!important;
-  background-color:#ffffff!important;
-  color:#0f2142!important;
-  color-scheme:light!important;
+ /* Fix #2: Always unlock overflow even if Salawat Gate or a modal was open */
+ html,html.dark,html.gate-locked,html:has(#salawat-gate),
+ body,body.dark,body.modal-open,body.open,body:has(#salawat-gate){
+  overflow:visible!important;
+  height:auto!important;
+  min-height:0!important;
+  print-color-adjust:exact!important;
+  -webkit-print-color-adjust:exact!important;
  }
- body.dark article .board[data-board="blank"],
- body.dark article .board[data-board="blank"] .circuit{
-  background:#ffffff!important;
-  background-color:#ffffff!important;
-  border-color:#d4dfee!important;
- }
- body.dark article .board[data-board="blank"] .ink path[stroke="#0f172a"]{stroke:#0f172a!important}
- article{
+ /* True serif italics in PDF (Skia drops Cambria Math faux-italics) */
+ .mvar,.mblock,.mfrac,.mint{font-family:'Times New Roman',Georgia,'Cambria Math',serif!important}
+ .mvar i,.mblock i,.mfrac i,.mint i{font-family:'Times New Roman',Georgia,serif!important;font-style:italic!important}
+ /* Fix #5: Keep normal question cards atomic (zero Q10 split), let tall expanded solutions flow cleanly without empty tail slice! */
+ article:not(:has(.solSteps)){
   display:inline-block!important;
   width:100%!important;
   vertical-align:top!important;
-  background:#ffffff!important;
-  color:#0f2142!important;
-  border:1.25px solid #c4d3e6!important;
   break-inside:avoid!important;
   page-break-inside:avoid!important;
   -webkit-column-break-inside:avoid!important;
  }
- article.is-good,article.is-bad{
-  border:1.25px solid #c4d3e6!important;
-  border-right:1.25px solid #c4d3e6!important;
+ article:has(.solSteps){
+  display:block!important;
+  width:100%!important;
+  break-inside:auto!important;
+  page-break-inside:auto!important;
  }
  article .caption{break-after:avoid!important;page-break-after:avoid!important}
- article .q{break-after:auto!important;page-break-after:auto!important}
- /* True serif italics in PDF (Skia drops Cambria Math faux-italics) */
- .mvar,.mblock,.mfrac,.mint{font-family:'Times New Roman',Georgia,'Cambria Math',serif!important}
- .mvar i,.mblock i,.mfrac i,.mint i{font-family:'Times New Roman',Georgia,serif!important;font-style:italic!important}
- /* Clean print layout for #lectures, #home, #quiz/8 (even from Dark Mode) */
+ article:not(:has(.solSteps)) .q{break-after:auto!important;page-break-after:auto!important}
+ article:has(.solSteps) .q{break-after:avoid!important;page-break-after:avoid!important}
+ .solSteps li,.solTrap,.solFig,.solHeading{break-inside:avoid!important;page-break-inside:avoid!important}
+ .solHeading{break-after:avoid!important;page-break-after:avoid!important}
+ /* Clean print layout for #lectures, #home, #quiz/8 */
  .pageLinks,.resume,.quick{display:none!important}
  .routes,.routes.syllabus{display:block!important}
  .route,.syllabus .route,.reviewLink{
   display:inline-block!important;
   width:100%!important;
-  background:#ffffff!important;
-  color:#0f2142!important;
-  border:1.25px solid #c4d3e6!important;
   box-shadow:none!important;
   margin:0 0 10px 0!important;
   padding:12px 15px!important;
   break-inside:avoid!important;
   page-break-inside:avoid!important;
  }
- .route h2,.route h2 a,.route .courseName,.reviewLink b{color:#0f2142!important}
- .route p,.route .arName,.route small,.reviewLink small,.lprogress{color:#475c7d!important}
- .route .pills a,.route .pills span{
-  background:#eef3fc!important;
-  color:#1e3a5f!important;
-  border:1px solid #c5d4e8!important;
- }
- .route .startLecture,.route .questionCount,.route .indexLabel{color:#1c4bd3!important;background:#eef3fc!important;border:1px solid #c5d4e8!important;box-shadow:none!important}
- .route .tag{background:#10203d!important;color:#ffffff!important}
- .welcome{background:#f3f7fe!important;color:#0f2142!important;border:1.5px solid #bfd0e6!important;box-shadow:none!important;break-inside:avoid!important}
- .welcome h1,.welcome p,.welcome .code{color:#0f2142!important}
  .welcome .diagram{display:none!important}
- .welcome .totals span{background:#ffffff!important;color:#102445!important;border:1px solid #c5d4e8!important}
+
+ /* ---------- LIGHT MODE PDF (100% Pure Light Paper) ---------- */
+ html:not(.dark),body:not(.dark){
+  background:#ffffff!important;
+  background-color:#ffffff!important;
+  color:#0f2142!important;
+  color-scheme:light!important;
+ }
+ body:not(.dark) article{background:#ffffff!important;color:#0f2142!important;border:1.25px solid #c4d3e6!important}
+ body:not(.dark) article.is-good,body:not(.dark) article.is-bad{border:1.25px solid #c4d3e6!important;border-right:1.25px solid #c4d3e6!important}
+ body:not(.dark) .route,body:not(.dark) .syllabus .route,body:not(.dark) .reviewLink{
+  background:#ffffff!important;color:#0f2142!important;border:1.25px solid #c4d3e6!important;
+ }
+ body:not(.dark) .route h2,body:not(.dark) .route h2 a,body:not(.dark) .route .courseName,body:not(.dark) .reviewLink b{color:#0f2142!important}
+ body:not(.dark) .route p,body:not(.dark) .route .arName,body:not(.dark) .route small,body:not(.dark) .reviewLink small,body:not(.dark) .lprogress{color:#475c7d!important}
+ body:not(.dark) .route .pills a,body:not(.dark) .route .pills span{background:#eef3fc!important;color:#1e3a5f!important;border:1px solid #c5d4e8!important}
+ body:not(.dark) .route .startLecture,body:not(.dark) .route .questionCount,body:not(.dark) .route .indexLabel{color:#1c4bd3!important;background:#eef3fc!important;border:1px solid #c5d4e8!important;box-shadow:none!important}
+ body:not(.dark) .route .tag{background:#10203d!important;color:#ffffff!important}
+ body:not(.dark) .welcome{background:#f3f7fe!important;color:#0f2142!important;border:1.5px solid #bfd0e6!important;box-shadow:none!important;break-inside:avoid!important}
+ body:not(.dark) .welcome h1,body:not(.dark) .welcome p,body:not(.dark) .welcome .code{color:#0f2142!important}
+ body:not(.dark) .welcome .totals span{background:#ffffff!important;color:#102445!important;border:1px solid #c5d4e8!important}
+
+ /* ---------- DARK MODE PDF (100% Cohesive Edge-to-Edge Dark Mode!) ---------- */
+ html.dark,body.dark,html.dark body{
+  --bg:#091323!important;
+  --halo:#091323!important;
+  --card:#121f37!important;
+  --frost:#121f37!important;
+  --soft:#0d192d!important;
+  --ink:#ecf3ff!important;
+  --sub:#a9bedc!important;
+  --line:#2b4162!important;
+  --tint:#1b355e!important;
+  --blue:#93c5fd!important;
+  --good:#55e0b1!important;
+  --mint:#10392f!important;
+  --bad:#fca5a5!important;
+  --rose:#492135!important;
+  --gold:#fcd34d!important;
+  --cream:#3a2a0e!important;
+  --iris:#c4b5fd!important;
+  --lilac:#251e4a!important;
+  background:#091323!important;
+  background-color:#091323!important;
+  color:#ecf3ff!important;
+  color-scheme:dark!important;
+ }
+ /* Full-bleed repeating dark backdrop across every printed A4 page */
+ body.dark::before{
+  content:"";
+  position:fixed;
+  inset:-30mm;
+  background:#091323!important;
+  z-index:-1;
+  pointer-events:none;
+ }
+ body.dark .hero{
+  background:#10203e!important;
+  color:#f1f5f9!important;
+  border:1.5px solid #2d466d!important;
+  border-right:5px solid #3b82f6!important;
+ }
+ body.dark .hero small{color:#93c5fd!important}
+ body.dark .hero h1,body.dark .hero .quizName{color:#f8fafc!important}
+ body.dark .hero span{color:#cbd5e1!important}
+ body.dark .printMeta{
+  background:#101e36!important;
+  border:1px solid #2d456b!important;
+  color:#cbd5e1!important;
+ }
+ body.dark .printMeta span{
+  background:#162948!important;
+  border:1px solid #304b75!important;
+  color:#e2e8f0!important;
+ }
+ body.dark .printMeta span.pm-count{background:#2563eb!important;border-color:#3b82f6!important;color:#ffffff!important}
+ body.dark .printMeta span.pm-accent{background:#1c3561!important;border-color:#3b63a8!important;color:#bfdbfe!important}
+ body.dark article{
+  background:#121f37!important;
+  color:#ecf3ff!important;
+  border:1.25px solid #2b4266!important;
+ }
+ body.dark article.is-good,body.dark article.is-bad{
+  border:1.25px solid #2b4266!important;
+  border-right:1.25px solid #2b4266!important;
+ }
+ body.dark article .tag:first-child{background:#2563eb!important;color:#ffffff!important}
+ body.dark article .tag.topic{background:#1b355e!important;color:#bfdbfe!important;border:1px solid #32558a!important}
+ body.dark article .source{background:#0d192d!important;border:1px solid #2b4266!important;color:#cbd5e1!important}
+ body.dark .printFlag{background:#3a2a0e!important;color:#fde68a!important;border:1px solid #b45309!important}
+ body.dark article .also{color:#94a3b8!important}
+ body.dark article .q{color:#f1f5f9!important}
+ body.dark article .notice{background:#3a2a0e!important;color:#fde68a!important;border:1px solid #b45309!important}
+ body.dark article .mblock{background:#0b1629!important;border:1px solid #2f476b!important;color:#f1f5f9!important}
+ body.dark article .mbrace{color:#e2e8f0!important}
+ body.dark article .board{background:#0e1a2f!important;border:1px solid #2b4266!important}
+ body.dark article .board[data-board="blank"],
+ body.dark article .board[data-board="blank"] .circuit{
+  background:#0f1d34!important;
+  background-color:#0f1d34!important;
+  border-color:#2b4162!important;
+ }
+ body.dark article .board[data-board="blank"] .ink path[stroke="#0f172a"]{stroke:#e2e8f0!important}
+ body.dark article .numbers{color:#cbd5e1!important}
+ body.dark article .numbers>span{background:#0d192d!important;border:1px solid #2b4266!important;color:#e2e8f0!important}
+ body.dark .printNote{background:#1e1b4b!important;border:1px solid #4338ca!important;color:#e0e7ff!important}
+ body.dark .printNote strong{color:#a5b4fc!important}
+ /* Dark Mode expanded solutions inside PDF */
+ body.dark .solWrap{background:transparent!important;color:#ecf3ff!important}
+ body.dark .solSteps{background:transparent!important;color:#ecf3ff!important}
+ body.dark .solHeading{color:#93c5fd!important;border-bottom-color:#2b4266!important}
+ body.dark .solHeading small{background:#1b355e!important;color:#bfdbfe!important;border-color:#32558a!important}
+ body.dark .solSteps li{border-bottom-color:#2b4266!important}
+ body.dark .solNum{background:#1d4ed8!important;color:#ffffff!important;border-color:#3b82f6!important}
+ body.dark .solEq{color:#f8fafc!important}
+ body.dark .solSteps p{color:#cbd5e1!important}
+ body.dark .solTrap{background:#3a2a0e!important;color:#fde68a!important;border:1px solid #b45309!important}
+ body.dark .solTrap strong{color:#fcd34d!important}
+ /* Dark Mode #lectures, #home, #quiz/8 PDF */
+ body.dark .route,body.dark .syllabus .route,body.dark .reviewLink{
+  background:#121f37!important;color:#ecf3ff!important;border:1.25px solid #2b4266!important;
+ }
+ body.dark .route h2,body.dark .route h2 a,body.dark .route .courseName,body.dark .reviewLink b{color:#f8fafc!important}
+ body.dark .route p,body.dark .route .arName,body.dark .route small,body.dark .reviewLink small,body.dark .lprogress{color:#a9bedc!important}
+ body.dark .route .pills a,body.dark .route .pills span{background:#1a2d4d!important;color:#bfdbfe!important;border:1px solid #2e4a73!important}
+ body.dark .route .startLecture,body.dark .route .questionCount,body.dark .route .indexLabel{color:#93c5fd!important;background:#1b355e!important;border:1px solid #32558a!important;box-shadow:none!important}
+ body.dark .route .tag{background:#2563eb!important;color:#ffffff!important}
+ body.dark .reviewLink .refPage{background:#1b355e!important;color:#93c5fd!important;border-color:#32558a!important}
+ body.dark .welcome{background:#10203e!important;color:#f1f5f9!important;border:1.5px solid #2d466d!important;box-shadow:none!important;break-inside:avoid!important}
+ body.dark .welcome h1,body.dark .welcome p,body.dark .welcome .code{color:#f8fafc!important}
+ body.dark .welcome .totals span{background:#162948!important;color:#e2e8f0!important;border:1px solid #304b75!important}
+ body.dark .printFoot{color:#94a3b8!important;border-top-color:#2b4266!important}
 }
 </style></head>
 <body><div id="glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="reading"></div><div id="salawat-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title"><div class="gate-card"><div class="gate-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M33.5 5.5A19 19 0 1 0 42.5 33 15.5 15.5 0 0 1 33.5 5.5Z" fill="#fff"/><path d="M36.5 8.5l1.7 3.9 4.2.4-3.2 2.8 1 4.1-3.7-2.2-3.6 2.2 1-4.1-3.2-2.8 4.2-.4 1.6-3.9Z" fill="#fbbf24"/></svg></div><p class="gate-site">ECE 211 STUDY HUB</p><p class="gate-title" id="gate-title">اللهم صلِّ وسلِّم وبارك<br>على نبينا محمد ﷺ</p><button type="button" id="gatebtn" autofocus><span class="gatefill" aria-hidden="true"></span><span class="gatelabel"><span class="gatespinner" aria-hidden="true"></span>صلي على النبي</span></button><p class="gate-by">by Marawan Badawey</p></div></div><script>(function(){var g=document.getElementById("salawat-gate"),b=document.getElementById("gatebtn");if(!g||!b)return;document.documentElement.classList.add("gate-locked");var f=b.querySelector(".gatefill"),go=false;function onGateKey(e){if(!go&&(e.key==="Enter"||e.key===" ")){e.preventDefault();b.click()}}document.addEventListener("keydown",onGateKey);b.addEventListener("click",function(){if(go)return;go=true;document.removeEventListener("keydown",onGateKey);window.__eceSalawatClicked=true;if(typeof window.__eceOnSalawat==="function")try{window.__eceOnSalawat()}catch(e){}b.classList.add("loading");f.style.transition="transform 1500ms cubic-bezier(.22,1,.36,1)";requestAnimationFrame(function(){f.style.transform="scaleX(1)"});setTimeout(function(){window.__eceGateDismissed=true;g.classList.add("gate-leaving");document.documentElement.classList.remove("gate-locked");var a=document.getElementById("app");if(a)a.removeAttribute("inert");var rb=document.querySelector("body>.alwaysBack");if(rb)rb.removeAttribute("inert");setTimeout(function(){g.remove()},480);},1500);});})()</script><div id="app" inert></div><dialog id="draw" aria-label="مساحة الرسم والتكبير"></dialog><div id="toast-stack" aria-live="polite"></div>
@@ -1969,25 +2105,59 @@ function sanitizeState(){
  if(typeof s.lecture!=='number'||isNaN(s.lecture)||(s.lecture!==-1&&(!lectures[s.lecture]||lectures[s.lecture].review)))s.lecture=0
 }
 sanitizeState()
+let printPageStyle=null
 function syncThemeMeta(){
  document.documentElement.classList.toggle('dark',s.dark)
  document.body.classList.toggle('dark',s.dark)
  const m=document.querySelector('meta[name="theme-color"]')
  if(m)m.setAttribute('content',s.dark?'#091323':'#e3ebf6')
+ if(!printPageStyle){
+  printPageStyle=document.createElement('style')
+  printPageStyle.id='print-page-theme'
+  document.head.appendChild(printPageStyle)
+ }
+ printPageStyle.textContent=s.dark
+  ?'@media print{@page{size:A4 portrait;margin:11mm 10mm 13mm 10mm;background:#091323}}'
+  :'@media print{@page{size:A4 portrait;margin:11mm 10mm 13mm 10mm;background:#ffffff}}'
 }
 syncThemeMeta()
-let filter='',source='',topic='',query='',open=false,visible=[],cursor=0,sticky=null,storageError=false,saveTimer=null
+let filter='',source='',topic='',query='',open=false,visible=[],cursor=0,sticky=null,storageError=false,saveTimer=null,suppressSave=false
 const openNotes=new Set()
+const lastClearedInk=new Map()
 function save(){
  clearTimeout(saveTimer);saveTimer=null
+ if(suppressSave)return
  remember()
- try{localStorage.setItem(key,JSON.stringify(s));storageError=false}catch{storageError=true}
+ const wasErr=storageError
+ try{localStorage.setItem(key,JSON.stringify(s));storageError=false}catch{
+  storageError=true
+  if(!wasErr&&typeof showToast==='function')showToast('تنبيه: مساحة تخزين المتصفح ممتلئة — صدّر نسخة احتياطية من «بياناتي»','bad')
+ }
 }
 function saveSoon(){
+ if(suppressSave)return
  clearTimeout(saveTimer)
  saveTimer=setTimeout(save,350)
 }
 window.addEventListener('visibilitychange',()=>{if(document.hidden&&saveTimer)save()})
+window.addEventListener('pagehide',()=>{if(saveTimer)save()})
+window.addEventListener('beforeunload',()=>{if(saveTimer)save()})
+window.addEventListener('storage',e=>{
+ if(e.key!==key||!e.newValue)return
+ try{
+  const incoming=JSON.parse(e.newValue)
+  if(!incoming||typeof incoming!=='object')return
+  const curLec=s.lecture,curId=s.id,curMode=s.mode
+  for(const k of ['answers','flags','ink','notes','sheets','positions','last','dark','size','order']){
+   if(k in incoming)s[k]=incoming[k]
+  }
+  s.lecture=curLec;s.id=curId;s.mode=curMode
+  sanitizeState();restoreAcceptedAnswers();syncThemeMeta()
+  suppressSave=true
+  if(page==='quiz')render(s.id);else showMenu()
+  suppressSave=false
+ }catch{}
+})
 const activeMethod=q=>q.methods?.find(m=>m.key===s.sheets[q.id])||q.methods?.[0]
 const inkKey=q=>activeMethod(q)?.key||q.id
 function migrateProgress(){
@@ -2484,7 +2654,7 @@ function card(q){
  ${flag?'<span class="printFlag">🚩 معلّم</span>':''}<div class="cardTools">${btn('copy','','link','iconPill','title="نسخ رابط السؤال" aria-label="نسخ رابط السؤال"')}${btn('note','<span>'+(noteVal?'ملاحظتي':'ملاحظة')+'</span>','note','iconPill'+(noteVal?' hasNote':''),'aria-expanded="'+noteOpen+'" title="ملاحظتك الشخصية على السؤال (N)"')}${btn('flag',flagText(flag),'','flag '+(flag?'active':''),'aria-pressed="'+!!flag+'" title="للمراجعة (F)"')}</div></div>
  ${others.length?'<small class="also" dir="ltr">'+formatMath(others.join(' / '))+'</small>':''}
  <h2 class="q" dir="ltr">${formatMath(q.text)}</h2>
- ${q.note?'<div class="notice">'+q.note+'</div>':''}
+ ${q.note?'<div class="notice">'+formatMath(q.note)+'</div>':''}
  ${methodPicker(q)}<div class="board" data-board="${boardKind}"><div class="buttons">${btn('zoom','Zoom','zoom','','title="تكبير" aria-label="تكبير"')}${btn('draw',q.img?'Draw':'مساحة للحل','pen')}</div>${circuit(q)}</div>${valuesFor(q)}
  ${noteOpen?`<div class="noteArea"><div class="between"><span>ملاحظتك الشخصية (تُحفظ تلقائياً على جهازك)</span><span class="noteStatus">تم الحفظ ✓</span></div><textarea data-note="${id}" placeholder="اكتب فكرة الحل، تنبيه لنفسك، أو سبب الغلط عشان تفتكره في المراجعة...">${escHtml(noteVal)}</textarea></div>`:''}
  ${noteVal?`<div class="printNote"><strong>ملاحظتي:</strong>${escHtml(noteVal)}</div>`:''}
@@ -2696,7 +2866,8 @@ function reviewPage(){
 
 function sourceOptions(all){
  const refs=[...new Set(all.flatMap(q=>q.sources))].sort()
- const current=s.lecture>=0&&srcFor(s.lecture).every(r=>refs.includes(r))?[['pair',s.lecture===8?'Lecture 9 & Sheet 8':'Lecture & Sheet '+(s.lecture+1)]]:[]
+ const hasOther=all.some(q=>!isOwn(q,s.lecture))
+ const current=s.lecture>=0&&hasOther&&srcFor(s.lecture).every(r=>refs.includes(r))?[['pair',s.lecture===8?'Lecture 9 & Sheet 8':'Lecture & Sheet '+(s.lecture+1)]]:[]
  const groups=['محاضرة','شيت'].every(t=>all.some(q=>q.source===t))?[['محاضرة','Lectures'],['شيت','Sheets']]:[]
  return [['','All sources'],...current,...groups,...refs.map(t=>[t,t])]
 }
@@ -2742,7 +2913,8 @@ function closeOverlay(){
 function backStep(){
  if(document.getElementById('salawat-gate'))return
  if(closeOverlay())return
- if(dialog.open){dialog.close();return}
+ const openDlg=document.querySelector('dialog[open]')
+ if(openDlg){openDlg.close();return}
  if(open){open=false;document.body.classList.remove('open');return}
  if(history.state?.hasPrevious){history.back();return}
  if(page==='quiz'||page==='review'){location.replace('#lectures');return}
@@ -2909,7 +3081,7 @@ function route(){
  const [,view,arg,type,part]=location.hash.match(/^#([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?(?:\/([^/]+))?$/)||[]
  const n=view==='bank'?-1:view==='quiz'?Number(arg)-1:NaN
  const quiz=view==='bank'||available.some(l=>l.n===n&&!l.review)
- if(dialog.open)dialog.close()
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close())
  observer.disconnect();document.querySelector('.outgoing')?.remove()
  visible=[];open=false;clear()
  page=quiz?'quiz':lectures[n]?.review?'review':view==='lectures'?'lectures':'home'
@@ -3007,6 +3179,7 @@ function go(id){
  if(!list().some(q=>q.id===id))clear()
  s.id=id;open=false
  changeList(s.mode==='all'?'go':back?'prev':'next',last)
+ if(s.mode==='focus')recordView()
 }
 app.addEventListener('click',e=>{
  const caption=e.target.closest('.solFig figcaption')
@@ -3059,12 +3232,12 @@ if(a==='top')return scrollTo({top:0,behavior:motion()})
 if(a==='flag')return toggleFlag(id)
 if(a==='clearflags'){
  const scopeTxt=s.lecture===-1?'كل المحاضرات':'المحاضرة دي'
- const prevFlags={...s.flags}
+ const removedIds=pool().filter(q=>s.flags[q.id]).map(q=>q.id)
  openConfirm('مسح علامات المراجعة','تمسح كل الفلاجات من '+scopeTxt+'؟ تقييماتك وملاحظاتك ورسوماتك هتفضل محفوظة.','مسح الفلاجات',()=>{
-  pool().forEach(q=>delete s.flags[q.id])
+  removedIds.forEach(qid=>delete s.flags[qid])
   if(filter==='flag')filter=''
   sticky=null;open=false;render()
-  showToast('تم مسح علامات المراجعة','',{label:'تراجع',fn:()=>{s.flags=prevFlags;save();render()}})
+  showToast('تم مسح علامات المراجعة','',{label:'تراجع',fn:()=>{removedIds.forEach(qid=>{s.flags[qid]=true});save();render()}})
  })
  return
 }
@@ -3113,11 +3286,11 @@ if(a==='up'||a==='down'||a==='normal'){
  if(label)label.textContent=s.size+'%'
  save();requestAnimationFrame(readPosition);return
 }
-if(a==='focus'||a==='all'){if(s.mode===a)return;s.mode=a;return changeList(a==='all'?'go':'prev')}
-if(a==='filter'){if(!v)clear();else filter=filter===v?'':v;sticky=null;s.id='';open=false;return changeList('filters')}
+if(a==='focus'||a==='all'){if(s.mode===a)return;sticky=null;s.mode=a;return changeList(a==='all'?'go':'prev')}
+if(a==='filter'){if(!v)clear();else{filter=filter===v?'':v;if(filter==='time')s.order=[]}sticky=null;s.id='';open=false;return changeList('filters')}
 if(a==='mix'){
 if(s.order.length)s.order=[]
-else{const arr=pool().map(q=>q.id);for(let j=arr.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[arr[k],arr[j]]=[arr[j],arr[k]]}s.order=arr}
+else{if(filter==='time')filter='';const arr=pool().map(q=>q.id);for(let j=arr.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[arr[k],arr[j]]=[arr[j],arr[k]]}s.order=arr}
 s.id='';open=false;sticky=null;return changeList('filters')}
 
 if(a==='print'){triggerPrint();return}
@@ -3135,7 +3308,7 @@ function editor(q,zoom){
  const k=inkKey(q),hasImg=!!(activeMethod(q)?.img||q.img)
  const boardKind=!q.img?'blank':(q.id==='S1p3q1'||q.id==='S8p1sQ1'||q.id==='L9p21sVoltagepulse'||q.id==='L9p22sCurrentpulse')?'graph':q.id==='S1p3q3'?'figure':'circuit'
  dialog.dataset.blank=boardKind==='blank'?'1':'0'
- let lines=s.ink[k]?s.ink[k].slice():[],redoStack=[],clearedSnap=null
+ let lines=s.ink[k]?s.ink[k].slice():[],redoStack=[],clearedSnap=lastClearedInk.get(k)||null
  let scale=1,active=null,pan=zoom,drag=null,lastPt=null
  function syncInk(){if(lines.length)s.ink[k]=lines;else delete s.ink[k]}
  const swHtml=PEN_COLORS.map((p,i)=>{const lbl=(i===3&&boardKind==='blank'&&s.dark)?'أبيض (الوضع الداكن) / كحلي':p.n;return `<button type="button" data-a="col-${i}" class="swatch${p.hl?' hl':''}${drawColor===p.c&&drawHl===p.hl?' active':''}" style="background:${p.c}" title="${lbl}" aria-label="${lbl}"></button>`}).join('')
@@ -3207,7 +3380,7 @@ function editor(q,zoom){
   scale=Math.max(bounds.minimum,Math.min(5,scale*(e.deltaY<0?1.15:.87)))
   resize(false)
  }
- const onWinResize=()=>{bounds=calcBounds()}
+ const onWinResize=()=>{bounds=calcBounds();scale=Math.max(bounds.minimum,Math.min(5,scale));resize(false)}
  window.addEventListener('resize',onWinResize)
  dialog.onclick=e=>{
   if(e.target===dialog){
@@ -3237,7 +3410,7 @@ function editor(q,zoom){
   }
   if(a==='pan'){pan=!pan;svg.classList.toggle('panning',pan);btnEl.innerHTML=pan?icon('pen')+'ارسم':icon('zoom')+'تحريك';return}
   if(a==='undo'){
-   if(clearedSnap){lines=clearedSnap;clearedSnap=null}
+   if(clearedSnap){lines=clearedSnap;clearedSnap=null;lastClearedInk.delete(k)}
    else if(lines.length){redoStack.push(lines.pop())}
    syncInk();ink.innerHTML=strokes(q);save();return
   }
@@ -3247,7 +3420,7 @@ function editor(q,zoom){
   }
   if(a==='erase'){
    if(!lines.length)return
-   clearedSnap=lines.slice();lines=[];redoStack.length=0
+   clearedSnap=lines.slice();lastClearedInk.set(k,clearedSnap);lines=[];redoStack.length=0
    syncInk();ink.innerHTML=strokes(q);save()
    showToast('تم مسح الرسم (اضغط تراجع للاسترجاع)')
    return
@@ -3290,13 +3463,14 @@ app.addEventListener('input',e=>{
   if(e.isComposing)return
   clearTimeout(searchTimer)
   const val=inp.value,pos=inp.selectionStart??val.length
+  const waitMs=(s.mode==='all'&&pool().length>40)?260:140
   searchTimer=setTimeout(()=>{
    if(page!=='quiz')return
    query=val;sticky=null;s.id=''
    render()
    const nextInp=app.querySelector('input[data-search="inline"]')
    if(nextInp){nextInp.focus();try{nextInp.setSelectionRange(pos,pos)}catch{}}
-  },140)
+  },waitMs)
   return
  }
  if(inp.dataset.note){
@@ -3365,14 +3539,15 @@ function mountOverlay(modalHtml,modalCls=''){
 }
 
 // Themed Confirm Dialog (Replaces browser confirm())
-function openConfirm(title,body,okLabel,onOk){
+function openConfirm(title,body,okLabel,onOk,onCancel=null){
  const bd=mountOverlay(
   `<div class="uxHead"><h3>${escHtml(title)}</h3><button type="button" data-close-ux aria-label="إغلاق">${icon('x')}</button></div>`+
   `<div class="uxBody"><p style="margin:0;font-size:14px;line-height:1.7;color:var(--sub)">${escHtml(body)}</p></div>`+
-  `<div class="uxFoot"><span></span><div class="row"><button type="button" data-close-ux id="ux-cancel">إلغاء</button><button type="button" class="selfBad" id="ux-ok">${escHtml(okLabel)}</button></div></div>`,
+  `<div class="uxFoot"><span></span><div class="row"><button type="button" id="ux-cancel">إلغاء</button><button type="button" class="selfBad" id="ux-ok">${escHtml(okLabel)}</button></div></div>`,
   'narrowModal'
  )
  bd.querySelector('#ux-ok').onclick=()=>{closeOverlay();onOk()}
+ bd.querySelector('#ux-cancel').onclick=()=>{closeOverlay();if(onCancel)onCancel()}
  bd.querySelector('#ux-cancel')?.focus()
 }
 
@@ -3430,21 +3605,19 @@ function openCmdPalette(){
    if(typeof FORMULA_TABS!=='undefined'){
     const fHits=[]
     for(const tb of FORMULA_TABS){
-     for(const c of (tb.cards||[])){
+     (tb.cards||[]).forEach((c,ci)=>{
+      if(fHits.length>=4)return
       const hay=normSearch((c.t||'')+' '+(c.sub||'')+' '+(tb.label||''))
-      if(qnTerm.split(' ').every(tok=>hay.includes(tok))){
-       fHits.push({tb,c})
-       if(fHits.length>=4)break
-      }
-     }
+      if(qnTerm.split(' ').every(tok=>hay.includes(tok)))fHits.push({tb,c,ci})
+     })
      if(fHits.length>=4)break
     }
-    fHits.forEach(({tb,c})=>{
+    fHits.forEach(({tb,c,ci})=>{
      out.push({
       group:'مرجع القوانين السريع',
       title:(c.t||'').replace(/\[\[(?:m|en):([^\]]+)\]\]/g,'$1'),
       sub:`<span class="cmdBadge">قانون</span><span class="cmdBadge" dir="ltr">${escHtml(c.sub||'')}</span>`,
-      run:()=>{closeOverlay();openFormulas(tb.id)}
+      run:()=>{closeOverlay();openFormulas(tb.id,ci)}
      })
     })
    }
@@ -4259,7 +4432,7 @@ function renderTiles(tiles,cols=''){
  if(!tiles||!tiles.length)return ''
  return `<div class="eqGrid ${cols}">${tiles.map(tl=>`<div class="eqTile${tl.accent?' accent':''}"><span class="eqTag">${fmtRichMath(tl.tag)}</span><div class="eqMath" dir="ltr">${tl.math.map(line=>`<div class="eqLine">${fmtEqLine(line)}</div>`).join('')}</div>${tl.sub?`<div class="eqSub">${fmtRichMath(tl.sub)}</div>`:''}</div>`).join('')}</div>`
 }
-function openFormulas(targetTab){
+function openFormulas(targetTab,targetCardIdx=null){
  stopWalkAuto()
  const lecDefault=s.lecture>=0?(s.lecture<=1?'f1':s.lecture<=4?'f2':s.lecture<=6?'f3':'f4'):activeFormulaTab
  activeFormulaTab=(targetTab&&FORMULA_TABS.some(t=>t.id===targetTab))?targetTab:lecDefault;walkIdx=0
@@ -4325,6 +4498,7 @@ function openFormulas(targetTab){
    else{
     walkAuto=setInterval(()=>{
      if(!document.body.contains(bd)){stopWalkAuto();return}
+     if(document.hidden)return
      walkIdx=(walkIdx+1)%steps.length
      drawWalk(steps)
     },2600)
@@ -4333,6 +4507,15 @@ function openFormulas(targetTab){
   }
  }
  drawTab()
+ if(typeof targetCardIdx==='number'){
+  const tgt=gridEl.children[targetCardIdx]
+  if(tgt){
+   requestAnimationFrame(()=>{
+    tgt.scrollIntoView({behavior:motion(),block:'center'})
+    tgt.classList.add('is-spotlight')
+   })
+  }
+ }
 }
 
 // Progress Backup / Restore & Lecture Reset Modal
@@ -4386,12 +4569,13 @@ function openToolsModal(){
   fr.readAsText(f)
  }
  bd.querySelector('#t-reset').onclick=()=>{
-  const prevAns=JSON.parse(JSON.stringify(s.answers))
+  const removedAns={}
+  pool().forEach(q=>{if(s.answers[q.id])removedAns[q.id]=JSON.parse(JSON.stringify(s.answers[q.id]))})
   openConfirm('تصفير تقييمات '+lecTxt,'متأكد إنك عايز تصفّر تقييمات (صح/غلط) في '+lecTxt+'؟ رسوماتك وملاحظاتك هتفضل موجودة.','تصفير التقييمات',()=>{
-   pool().forEach(q=>{delete s.answers[q.id];pendingWork.delete(q.id);workedView.delete(q.id)})
+   Object.keys(removedAns).forEach(qid=>{delete s.answers[qid];pendingWork.delete(qid);workedView.delete(qid)})
    sticky=null;save();render()
-   showToast('تم تصفير التقييمات','',{label:'تراجع',fn:()=>{s.answers=prevAns;restoreAcceptedAnswers();save();render()}})
-  })
+   showToast('تم تصفير التقييمات','',{label:'تراجع',fn:()=>{Object.assign(s.answers,removedAns);restoreAcceptedAnswers();save();render()}})
+  },()=>openToolsModal())
  }
 }
 
@@ -4419,16 +4603,18 @@ function openShortcutsModal(){
 // Global + Quiz Keyboard Shortcuts
 document.onkeydown=e=>{
  if(document.getElementById('salawat-gate'))return
- if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();return openCmdPalette()}
+ if((e.ctrlKey||e.metaKey)&&(e.code==='KeyK'||e.key.toLowerCase()==='k')){e.preventDefault();return openCmdPalette()}
+ if((e.ctrlKey||e.metaKey)&&(e.code==='KeyP'||e.key.toLowerCase()==='p')&&page==='quiz'&&!document.querySelector('dialog[open],.uxBackdrop')){e.preventDefault();return triggerPrint()}
  if(e.altKey||e.ctrlKey||e.metaKey)return
  if(e.key==='Escape'){
   if(closeOverlay()){e.preventDefault();return}
   if(open){open=false;document.body.classList.remove('open');return}
  }
- if(dialog.open||document.querySelector('.uxBackdrop'))return
- if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
- if(e.key==='/'){e.preventDefault();return openCmdPalette()}
- if(e.key==='?'){e.preventDefault();return openShortcutsModal()}
+ if(['l','L','م'].includes(e.key)&&!e.repeat&&document.querySelector('.guideModal')){e.preventDefault();return closeOverlay()}
+ if(document.querySelector('dialog[open],.uxBackdrop'))return
+ if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.target.isContentEditable)return
+ if(e.key==='/'||e.key==='ظ'){e.preventDefault();return openCmdPalette()}
+ if(e.key==='?'||e.key==='؟'){e.preventDefault();return openShortcutsModal()}
  if(['l','L','م'].includes(e.key)&&!e.repeat){e.preventDefault();return openFormulas()}
  if(page==='quiz'&&!open&&visible.length&&s.id){
   const curQ=byId(s.id)
@@ -4449,7 +4635,10 @@ document.onkeydown=e=>{
   }
  }
 }
-window.addEventListener('resize',readPosition)
+window.addEventListener('resize',()=>{
+ if(open&&innerWidth>850){open=false;document.body.classList.remove('open')}
+ readPosition()
+})
 window.addEventListener('scroll',()=>{
  readPosition()
  if(s.mode!=='all'||!visible.length)return
@@ -4476,14 +4665,16 @@ function printSummary(items){
 }
 let printRestore=null
 function enterPrintView(){
- if(page!=='quiz'||printRestore)return
  closeOverlay()
+ if(page!=='quiz'||printRestore)return
  printRestore={mode:s.mode,id:s.id,y:scrollY,sticky}
  sticky=null
  open=false
  document.body.classList.remove('open')
  s.mode='all'
+ suppressSave=true
  render()
+ suppressSave=false
 }
 function leavePrintView(){
  if(!printRestore)return
@@ -4492,7 +4683,9 @@ function leavePrintView(){
  s.mode=prev.mode
  s.id=prev.id
  sticky=prev.sticky
+ suppressSave=true
  render()
+ suppressSave=false
  scrollTo({top:prev.y,behavior:'instant'})
 }
 function preloadPrintImages(){
@@ -4510,6 +4703,7 @@ function triggerPrint(){
  const currentItems=list()
  sticky=prevSticky
  if(!currentItems.length){showToast('مفيش أسئلة مطابقة للفلتر الحالي عشان تطبعها','bad');return}
+ if(s.dark)showToast('تلميح: فعّل Background graphics في نافذة الطباعة لظهور الـ PDF بالوضع الداكن')
  enterPrintView()
  preloadPrintImages().then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
   window.print()
