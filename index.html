@@ -1352,164 +1352,211 @@ article.is-bad{border-right:4px solid var(--red)!important}
 .cmdSt.bad{color:var(--bad);background:transparent!important}
 .cmdEmpty{padding:28px 16px;text-align:center;color:var(--sub);font-size:13.5px}
 
-/* Formula Reference Sheet Tabs & Cards */
-.fTabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.fTab{
- min-height:34px;padding:5px 12px;border-radius:10px;font-size:12.5px;font-weight:800;
- background:var(--soft);border:1px solid var(--line);color:var(--sub);
-}
-.fTab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-.fGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.fCard{
- padding:12px 14px;border-radius:14px;
- background:var(--soft);border:1px solid var(--line);
- display:flex;flex-direction:column;gap:6px;
-}
-.fCard h4{margin:0;font-size:13.5px;font-weight:900;color:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:6px}
-.fCard h4 small{font-size:10.5px;font-weight:800;color:var(--sub);font-family:Arial}
-.fEq{
- font-family:'Cambria Math','STIX Two Math','Times New Roman',Georgia,serif;
- font-size:15px;line-height:1.55;direction:ltr;text-align:left;
- padding:7px 10px;border-radius:9px;background:var(--card);border:1px solid var(--line);
- color:var(--ink);overflow-x:auto;
-}
-.fNote{font-size:12px;color:var(--sub);line-height:1.5}
-@media(max-width:680px){.fGrid{grid-template-columns:1fr}}
-
-/* Illustrated ECE211 Formula & Practical Methods Guide (V5 — Spacious Textbook Tiles) */
-.mpfrac{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .12em}
-.mparen{
- font-family:'Cambria Math','STIX Two Math',Georgia,serif;
- font-size:2.05em;line-height:.82;font-weight:300;
- transform:scaleY(1.06);color:var(--sub);padding:0 1px;
-}
-.mpfrac .mfrac{margin:0 1px}
-
+/* Illustrated ECE211 Formula & Practical Methods Guide (V6 — Textbook Math & Crisp Separation) */
 .uxBackdrop{padding:clamp(10px,4vh,48px) 10px 18px}
-.uxModal.guideModal{width:min(960px,100%);max-height:min(89dvh,860px);min-width:0}
-.uxModal.guideModal .uxBody{padding:16px 18px 20px;min-width:0}
-.fTabs{gap:7px;margin-bottom:16px}
-.fTab{min-height:36px;padding:6px 13px;font-size:12.5px}
+.uxModal.guideModal{width:min(980px,100%);max-height:min(90dvh,880px);min-width:0}
+.uxModal.guideModal .uxBody{padding:18px 20px 22px;min-width:0}
 
-/* Full-width breathable topic cards (zero 4-column crushing!) */
-.fStack{display:flex;flex-direction:column;gap:16px;min-width:0}
+/* Navigation Tabs */
+.fTabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.fTab{
+ min-height:36px;padding:6px 12px;border-radius:11px;font-size:12px;font-weight:800;
+ background:var(--soft);border:1px solid var(--line);color:var(--sub);
+ display:inline-flex;align-items:center;gap:5px;
+}
+.fTab:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line));color:var(--ink)}
+.fTab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fTab .echip{color:inherit;font-weight:800}
+
+/* Breathable Full-Width Topic Cards */
+.fStack{display:flex;flex-direction:column;gap:20px;min-width:0}
 .fCard{
- padding:16px 18px;border-radius:16px;
+ padding:18px 20px;border-radius:17px;
  background:var(--soft);border:1px solid var(--line);
- display:flex;flex-direction:column;gap:12px;
+ display:flex;flex-direction:column;gap:15px;
  min-width:0;max-width:100%;
 }
 .fCard h4{
- margin:0;font-size:15px;font-weight:900;color:var(--blue);
- display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+ margin:0;font-size:15.5px;font-weight:900;color:var(--blue);
+ display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
 .fCard h4 small{
- font:800 11px/1.2 Arial;padding:3px 9px;border-radius:999px;
+ font:800 11px/1.25 Arial,sans-serif;padding:4px 10px;border-radius:999px;
  background:var(--card);border:1px solid var(--line);color:var(--sub);
 }
 
 /* Crisp SVG Diagram Frame */
 .fDiagram{
- background:var(--card);border:1px solid var(--line);border-radius:13px;
- padding:12px 14px;display:flex;align-items:center;justify-content:center;
+ background:var(--card);border:1px solid var(--line);border-radius:14px;
+ padding:14px 16px;display:flex;align-items:center;justify-content:center;
  direction:ltr;overflow:hidden;min-width:0;
 }
-.fDiagram svg{width:100%;max-width:640px;height:auto;display:block;color:var(--ink)}
+.fDiagram svg{width:100%;max-width:650px;height:auto;display:block;color:var(--ink)}
 
-/* Spacious Formula Tiles Grid (Horizontal & Vertical Separation!) */
+/* Spacious Formula Tiles Grid — Wide Horizontal & Vertical Breathing Room */
 .eqGrid{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
- gap:13px 15px;
+ grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));
+ gap:16px 18px;
  min-width:0;
 }
 .eqGrid.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .eqGrid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .eqTile{
- display:flex;flex-direction:column;justify-content:center;gap:8px;
- padding:13px 16px;border-radius:13px;
+ display:flex;flex-direction:column;justify-content:space-between;gap:11px;
+ padding:15px 18px;border-radius:14px;
  background:var(--card);border:1px solid var(--line);
  min-width:0;max-width:100%;
  transition:border-color .16s ease,box-shadow .16s ease;
 }
-.eqTile:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.eqTile:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 4px 14px color-mix(in srgb,var(--blue) 7%,transparent)}
 .eqTile.accent{
  background:color-mix(in srgb,var(--tint) 42%,var(--card));
- border-color:color-mix(in srgb,var(--blue) 32%,var(--line));
+ border-color:color-mix(in srgb,var(--blue) 34%,var(--line));
 }
 .eqTag{
- font:800 11.5px/1.35 Cairo,Arial,sans-serif;
+ font:800 12px/1.45 Cairo,Arial,sans-serif;
  color:var(--blue);direction:rtl;text-align:right;
 }
 .eqMath{
  font-family:'Cambria Math','STIX Two Math','Times New Roman',Georgia,serif;
- font-size:16.5px;font-weight:500;line-height:1.65;
+ font-size:17px;font-weight:500;line-height:1.65;
  color:var(--ink);direction:ltr;text-align:center;
- overflow-x:auto;padding:3px 0;
- display:flex;flex-direction:column;align-items:center;gap:11px;
+ overflow-x:auto;padding:4px 0;
+ display:flex;flex-direction:column;align-items:stretch;gap:15px;
+ flex:1 1 auto;justify-content:center;
 }
-.eqLine{white-space:nowrap;display:block;text-align:center;line-height:1.5}
-.eqGap{display:inline-block;width:28px;text-align:center;color:var(--sub);opacity:.55;font-weight:700;user-select:none}
+.eqLine{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+ gap:12px 26px;text-align:center;line-height:1.55;
+}
+.eqLine+.eqLine{
+ padding-top:13px;
+ border-top:1px dashed color-mix(in srgb,var(--line) 85%,transparent);
+}
+.eqTerm{display:inline-block;white-space:nowrap;vertical-align:middle}
+.eqSep{
+ width:1px;height:26px;background:color-mix(in srgb,var(--line) 95%,transparent);
+ flex:none;align-self:center;
+}
 .eqSub{
- font:600 11.5px/1.45 Cairo,Arial,sans-serif;
+ font:600 12px/1.55 Cairo,Arial,sans-serif;
  color:var(--sub);direction:rtl;text-align:right;
- border-top:1px dashed var(--line);padding-top:5px;margin-top:1px;
+ border-top:1px dashed var(--line);padding-top:7px;margin-top:2px;
 }
+
+/* Textbook-Grade Fraction, Stretchy Vector Parens, Integral & Sub/Sup inside Guide Modal */
+.guideModal .mfrac{
+ display:inline-flex;flex-direction:column;align-items:stretch;
+ vertical-align:middle;line-height:1.18;margin:0 .22em;font-size:.95em;
+}
+.guideModal .mnum{
+ display:block;width:100%;border-bottom:1.45px solid currentColor;
+ padding:0 .34em 2.5px;text-align:center;white-space:nowrap;
+}
+.guideModal .mden{
+ display:block;width:100%;padding:2.5px .34em 0;
+ text-align:center;white-space:nowrap;
+}
+.guideModal .mpfrac{
+ display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .16em;gap:1px;
+}
+.guideModal .mpfrac .mfrac{margin:0 2px}
+.guideModal .mpSvg{
+ width:8px;height:auto;align-self:stretch;flex:none;color:var(--ink);overflow:visible;
+}
+.guideModal .mpExp{
+ align-self:flex-start;font-size:.72em;line-height:1;font-style:normal;margin-inline-start:1px;margin-top:-2px;
+}
+.guideModal .mint{
+ display:inline-flex;align-items:center;gap:4px;vertical-align:middle;white-space:nowrap;margin:0 .1em;
+}
+.guideModal .mint-op{
+ display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin-inline-end:2px;
+}
+.guideModal .mint-sym{font-size:2.05em;line-height:.88;font-weight:400}
+.guideModal .mint-hi,.guideModal .mint-lo{font-size:.66em;line-height:1.05;font-style:normal}
+.guideModal .mint-hi{margin-bottom:2px;transform:translateX(5px)}
+.guideModal .mint-lo{margin-top:3px;transform:translateX(-3px)}
+.guideModal .mint-body{font-size:1.02em;padding-inline-start:2px}
+.guideModal .fmvar{font-style:italic;padding-inline-end:.05em}
+.guideModal .fmunit{font-style:normal;font-family:'Cambria Math','Times New Roman',Georgia,serif;font-weight:500}
+.guideModal .fmop{padding:0 .18em;font-style:normal}
+.guideModal .fmsym{display:inline-block;white-space:nowrap}
+.guideModal .fmsym sub,.guideModal .fmsym sup{
+ font-size:72%;line-height:0;position:relative;vertical-align:baseline;
+}
+.guideModal .fmsym sub{bottom:-.24em;padding-inline-end:.05em}
+.guideModal .fmsym sub.mrm{font-style:normal;font-size:68%}
+.guideModal .fmsym sup{top:-.46em;padding-inline-start:.09em}
+.guideModal .fmss{
+ display:inline-flex;flex-direction:column;vertical-align:middle;
+ font-size:67%;line-height:1.02;margin-inline-start:1px;text-align:left;
+}
+.guideModal .fmss .fmsup{font-style:normal;margin-bottom:1px}
+.guideModal .fmss .fmsub{font-style:normal}
+.guideModal .fmss .fmsub.it{font-style:italic}
+
+/* Clean RTL-Safe Inline Math & English Term Chips */
 .mchip{
  display:inline-block;direction:ltr;unicode-bidi:isolate;
  font-family:'Cambria Math','STIX Two Math','Times New Roman',Georgia,serif;
- font-weight:500;font-size:1.05em;padding:0 3px;
+ font-weight:500;font-size:1.06em;padding:0 2px;
+}
+.echip{
+ display:inline-block;direction:ltr;unicode-bidi:isolate;
+ font-family:Cairo,Arial,sans-serif;font-weight:800;padding:0 1px;
 }
 
 /* Numbered Practical Steps & Callout Boxes */
-.fSteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;min-width:0}
+.fSteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;min-width:0}
 .fSteps li{
- display:flex;align-items:flex-start;gap:10px;
- font-size:13px;line-height:1.65;color:var(--ink);font-weight:600;
- padding:9px 12px;border-radius:11px;background:var(--card);border:1px solid var(--line);
+ display:flex;align-items:flex-start;gap:11px;
+ font-size:13.2px;line-height:1.72;color:var(--ink);font-weight:600;
+ padding:10px 13px;border-radius:12px;background:var(--card);border:1px solid var(--line);
  min-width:0;
 }
 .fSteps li>span{min-width:0;flex:1;overflow-wrap:anywhere}
 .fSteps li b.sNum{
- flex:none;width:22px;height:22px;border-radius:50%;
+ flex:none;width:23px;height:23px;border-radius:50%;
  display:inline-flex;align-items:center;justify-content:center;
  font:900 11.5px/1 Arial;background:var(--blue);color:#fff;margin-top:2px;
 }
-.fNote{font-size:12.5px;line-height:1.65;color:var(--sub);font-weight:600;padding:0 2px}
+.fNote{font-size:12.8px;line-height:1.7;color:var(--sub);font-weight:600;padding:0 3px}
 .fWarn{
- font-size:12.5px;line-height:1.65;font-weight:700;
- padding:10px 13px;border-radius:11px;
+ font-size:12.8px;line-height:1.7;font-weight:700;
+ padding:11px 14px;border-radius:12px;
  background:var(--cream);color:var(--gold);
  border:1px solid color-mix(in srgb,var(--gold) 38%,var(--card));
 }
 .fTip{
- font-size:12.5px;line-height:1.65;font-weight:700;
- padding:10px 13px;border-radius:11px;
+ font-size:12.8px;line-height:1.7;font-weight:700;
+ padding:11px 14px;border-radius:12px;
  background:var(--mint);color:var(--good);
  border:1px solid color-mix(in srgb,var(--good) 36%,var(--card));
 }
 
 /* Interactive Visual Walkthrough Player (Thévenin Step-by-Step) */
 .walkBox{
- border-radius:16px;padding:15px 17px;margin-bottom:16px;
+ border-radius:17px;padding:16px 18px;margin-bottom:20px;
  background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 7%,var(--soft)),var(--soft) 55%);
  border:1.5px solid color-mix(in srgb,var(--blue) 30%,var(--line));
  min-width:0;max-width:100%;
 }
-.walkTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+.walkTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .walkTop h4{margin:0;font-size:15px;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .walkBadge{font-size:11px;font-weight:900;padding:3px 10px;border-radius:999px;background:var(--blue);color:#fff}
 .walkControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.walkControls button{min-height:32px;padding:4px 11px;font-size:12px;font-weight:800;border-radius:9px}
-.walkStepsBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.walkControls button{min-height:33px;padding:4px 12px;font-size:12px;font-weight:800;border-radius:9px}
+.walkStepsBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:13px}
 .walkDot{
- min-height:36px;padding:5px 10px;border-radius:10px;
+ min-height:38px;padding:6px 10px;border-radius:10px;
  font-size:12px;font-weight:800;background:var(--card);border:1px solid var(--line);
- color:var(--sub);justify-content:flex-start;gap:7px;white-space:normal;text-align:right;line-height:1.3;
+ color:var(--sub);justify-content:flex-start;gap:7px;white-space:normal;text-align:right;line-height:1.35;
  min-width:0;
 }
 .walkDot>.wNum{
- flex:none;width:20px;height:20px;border-radius:50%;
+ flex:none;width:21px;height:21px;border-radius:50%;
  display:inline-flex;align-items:center;justify-content:center;
  font:900 11px/1 Arial;background:var(--soft);border:1px solid var(--line);color:var(--sub);
 }
@@ -1519,25 +1566,27 @@ article.is-bad{border-right:4px solid var(--red)!important}
 }
 .walkDot.active>.wNum{background:var(--blue);border-color:var(--blue);color:#fff}
 .walkStage{
- display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px;align-items:center;
- padding:14px 15px;border-radius:13px;background:var(--card);border:1px solid var(--line);
+ display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:16px;align-items:center;
+ padding:15px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);
  animation:chipFade .22s ease;min-width:0;
 }
 .walkStage .fDiagram{border:0;padding:4px;background:transparent}
-.walkDesc{display:flex;flex-direction:column;gap:9px;min-width:0}
-.walkDesc h5{margin:0;font-size:14.5px;font-weight:900;color:var(--blue);line-height:1.45}
-.walkDesc p{margin:0;font-size:13px;line-height:1.68;color:var(--ink);font-weight:600}
+.walkDesc{display:flex;flex-direction:column;gap:11px;min-width:0}
+.walkDesc h5{margin:0;font-size:14.8px;font-weight:900;color:var(--blue);line-height:1.5}
+.walkDesc p{margin:0;font-size:13.2px;line-height:1.72;color:var(--ink);font-weight:600}
 .svgPulse{stroke-dasharray:6 5;animation:svgDash 1.4s linear infinite}
 @keyframes svgDash{to{stroke-dashoffset:-22}}
 
-@media(max-width:740px){
+@media(max-width:760px){
  .uxModal.guideModal .uxBody{padding:12px 12px 16px}
- .fCard{padding:12px 12px;gap:10px}
- .eqGrid.cols2,.eqGrid.cols3{grid-template-columns:minmax(0,1fr)}
+ .fStack{gap:15px}
+ .fCard{padding:13px 13px;gap:12px}
+ .eqGrid,.eqGrid.cols2,.eqGrid.cols3{grid-template-columns:minmax(0,1fr);gap:12px}
  .walkStepsBar{grid-template-columns:repeat(2,minmax(0,1fr))}
- .walkStage{grid-template-columns:minmax(0,1fr);padding:11px}
- .eqMath{font-size:15px}
- .eqLine{white-space:normal;flex-wrap:wrap}
+ .walkStage{grid-template-columns:minmax(0,1fr);padding:12px}
+ .eqMath{font-size:15.5px;gap:12px}
+ .eqLine{gap:10px 18px}
+ .eqSep{display:none}
 }
 
 /* Progress Manager & Shortcuts Grid */
@@ -3174,433 +3223,497 @@ function openCmdPalette(){
  inp.focus()
 }
 
-// Illustrated ECE211 Formula & Practical Methods Guide V5 (100% Verified from Lectures 1–9 — Zero Question Solutions)
+// Illustrated ECE211 Formula & Practical Methods Guide V6 (100% Verified from Lectures 1–9)
 const GUIDE_SVGS={
- series:`<svg viewBox="0 0 440 124" fill="none">
+ series:`<svg viewBox="0 0 460 136" fill="none">
   <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M54 45V28h56l5-8 8 16 8-16 8 16 8-16 5 8h42l5-8 8 16 8-16 8 16 8-16 5 8h42l5-8 8 16 8-16 8 16 8-16 5 8h38v66H54V75"/>
-   <circle cx="54" cy="60" r="15" fill="var(--soft)"/><path d="M49 54h10m-5-5v10m-5 8h10"/>
+   <path d="M56 50V32h56l5-8 8 16 8-16 8 16 8-16 5 8h44l5-8 8 16 8-16 8 16 8-16 5 8h44l5-8 8 16 8-16 8 16 8-16 5 8h40v68H56V82"/>
+   <circle cx="56" cy="66" r="16" fill="var(--soft)"/><path d="M51 60h10m-5-5v10m-5 8h10"/>
   </g>
-  <path d="M80 15h28l-6-4m6 4-6 4" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M76 20h26" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="106,20 98,16 98,24" fill="var(--blue)"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">
-   <text x="24" y="64">V<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
-   <text x="92" y="11" fill="var(--blue)">I</text>
-   <text x="134" y="56">R<tspan dy="3" font-size="8.5" font-style="normal">1</tspan></text>
-   <text x="224" y="56">R<tspan dy="3" font-size="8.5" font-style="normal">2</tspan></text>
-   <text x="314" y="56">R<tspan dy="3" font-size="8.5" font-style="normal">3</tspan></text>
+   <text x="24" y="70">V<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
+   <text x="89" y="13" fill="var(--blue)">I</text>
+   <text x="136" y="61">R<tspan dy="3" font-size="8.5" font-style="normal">1</tspan></text>
+   <text x="228" y="61">R<tspan dy="3" font-size="8.5" font-style="normal">2</tspan></text>
+   <text x="320" y="61">R<tspan dy="3" font-size="8.5" font-style="normal">3</tspan></text>
+   <text x="136" y="17" font-size="12" fill="var(--sub)"><tspan font-style="normal">+ </tspan>V<tspan dy="2.5" font-size="8" font-style="normal">1</tspan><tspan dy="-2.5" font-style="normal"> −</tspan></text>
+   <text x="228" y="17" font-size="12" fill="var(--sub)"><tspan font-style="normal">+ </tspan>V<tspan dy="2.5" font-size="8" font-style="normal">2</tspan><tspan dy="-2.5" font-style="normal"> −</tspan></text>
+   <text x="320" y="17" font-size="12" fill="var(--sub)"><tspan font-style="normal">+ </tspan>V<tspan dy="2.5" font-size="8" font-style="normal">3</tspan><tspan dy="-2.5" font-style="normal"> −</tspan></text>
   </g>
-  <g font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--sub)" text-anchor="middle">
-   <text x="134" y="14">+ V₁ −</text><text x="224" y="14">+ V₂ −</text><text x="314" y="14">+ V₃ −</text>
-   <text x="226" y="114" fill="var(--blue)">Same current I everywhere  ·  V<tspan dy="2.5" font-size="8">x</tspan><tspan dy="-2.5"> = (R</tspan><tspan dy="2.5" font-size="8">x</tspan><tspan dy="-2.5"> / R</tspan><tspan dy="2.5" font-size="8">T</tspan><tspan dy="-2.5">) V</tspan><tspan dy="2.5" font-size="8">S</tspan></text>
-  </g>
+  <text x="234" y="124" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="var(--blue)" text-anchor="middle">Same current I everywhere  |  V<tspan dy="2.5" font-size="8">x</tspan><tspan dy="-2.5"> = (R</tspan><tspan dy="2.5" font-size="8">x</tspan><tspan dy="-2.5"> / R</tspan><tspan dy="2.5" font-size="8">T</tspan><tspan dy="-2.5">) · V</tspan><tspan dy="2.5" font-size="8">S</tspan></text>
  </svg>`,
 
- parallel:`<svg viewBox="0 0 456 134" fill="none">
+ parallel:`<svg viewBox="0 0 472 146" fill="none">
   <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M54 45V24h336v82H54V77"/>
-   <circle cx="54" cy="61" r="16" fill="var(--soft)"/><path d="M54 70V52m-5 5 5-5 5 5" stroke="var(--blue)"/>
-   <path d="M166 24v16l7 4-14 7 14 7-14 7 14 7-7 4v30"/>
-   <path d="M274 24v16l7 4-14 7 14 7-14 7 14 7-7 4v30"/>
-   <path d="M390 24v16l7 4-14 7 14 7-14 7 14 7-7 4v30" stroke-dasharray="4 3" opacity=".75"/>
+   <path d="M56 54V34h352v82H56V86"/>
+   <circle cx="56" cy="70" r="16" fill="var(--soft)"/>
+   <path d="M56 79V61" stroke="var(--blue)"/><polygon points="56,57 51.5,64 60.5,64" fill="var(--blue)"/>
+   <path d="M164 34v16l7 4-14 7 14 7-14 7 14 7-7 4v30"/>
+   <path d="M266 34v16l7 4-14 7 14 7-14 7 14 7-7 4v30"/>
+   <path d="M408 34v16l7 4-14 7 14 7-14 7 14 7-7 4v30" stroke-dasharray="4 3" opacity=".8"/>
   </g>
-  <g fill="currentColor"><circle cx="166" cy="24" r="3.2"/><circle cx="166" cy="106" r="3.2"/><circle cx="274" cy="24" r="3.2"/><circle cx="274" cy="106" r="3.2"/></g>
-  <path d="M92 15h34l-6-4m6 4-6 4" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M148 38v22l-4-5m4 5 4-5M256 38v22l-4-5m4 5 4-5M370 38v22l-4-5m4 5 4-5" stroke="var(--good)" stroke-width="2" stroke-linecap="round"/>
+  <g fill="currentColor">
+   <circle cx="164" cy="34" r="3.3"/><circle cx="164" cy="116" r="3.3"/>
+   <circle cx="266" cy="34" r="3.3"/><circle cx="266" cy="116" r="3.3"/>
+  </g>
+  <g fill="var(--sub)" opacity=".85">
+   <circle cx="326" cy="75" r="2.4"/><circle cx="340" cy="75" r="2.4"/><circle cx="354" cy="75" r="2.4"/>
+  </g>
+  <path d="M90 24h32" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="127,24 119,20 119,28" fill="var(--blue)"/>
+  <g stroke="var(--good)" stroke-width="2" stroke-linecap="round">
+   <path d="M145 48v20"/><path d="M247 48v20"/><path d="M388 48v20"/>
+  </g>
+  <g fill="var(--good)">
+   <polygon points="145,73 141,65 149,65"/><polygon points="247,73 243,65 251,65"/><polygon points="388,73 384,65 392,65"/>
+  </g>
   <g font-family="Georgia,serif" font-style="italic" font-size="13.5" font-weight="700" fill="currentColor">
-   <text x="16" y="65">I<tspan dy="3" font-size="8.5" font-style="normal">T</tspan></text>
-   <text x="100" y="11" fill="var(--blue)">I<tspan dy="3" font-size="8.5" font-style="normal">T</tspan></text>
-   <text x="180" y="67">R<tspan dy="3" font-size="8.5" font-style="normal">1</tspan></text>
-   <text x="288" y="67">R<tspan dy="3" font-size="8.5" font-style="normal">2</tspan></text>
-   <text x="406" y="67" opacity=".85">R<tspan dy="3" font-size="8.5" font-style="normal">n</tspan></text>
-   <text x="128" y="55" fill="var(--good)">I<tspan dy="3" font-size="8.5" font-style="normal">1</tspan></text>
-   <text x="236" y="55" fill="var(--good)">I<tspan dy="3" font-size="8.5" font-style="normal">2</tspan></text>
-   <text x="348" y="55" fill="var(--good)" opacity=".85">I<tspan dy="3" font-size="8.5" font-style="normal">n</tspan></text>
+   <text x="16" y="74">I<tspan dy="3" font-size="8.5" font-style="normal">T</tspan></text>
+   <text x="106" y="14" fill="var(--blue)" text-anchor="middle">I<tspan dy="2.5" font-size="8.5" font-style="normal">T</tspan></text>
+   <text x="179" y="78">R<tspan dy="3" font-size="8.5" font-style="normal">1</tspan></text>
+   <text x="281" y="78">R<tspan dy="3" font-size="8.5" font-style="normal">2</tspan></text>
+   <text x="424" y="78" opacity=".88">R<tspan dy="3" font-size="8.5" font-style="normal">n</tspan></text>
+   <text x="124" y="65" fill="var(--good)">I<tspan dy="3" font-size="8.5" font-style="normal">1</tspan></text>
+   <text x="226" y="65" fill="var(--good)">I<tspan dy="3" font-size="8.5" font-style="normal">2</tspan></text>
+   <text x="366" y="65" fill="var(--good)" opacity=".88">I<tspan dy="3" font-size="8.5" font-style="normal">n</tspan></text>
   </g>
-  <text x="228" y="126" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--blue)" text-anchor="middle">Same voltage V across all branches  ·  Total current I<tspan dy="2.5" font-size="8">T</tspan><tspan dy="-2.5"> splits inversely with R</tspan></text>
+  <text x="236" y="137" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="var(--blue)" text-anchor="middle">Same voltage V across all branches  |  I<tspan dy="2.5" font-size="8">T</tspan><tspan dy="-2.5"> splits inversely with R</tspan></text>
  </svg>`,
 
- kvlKcl:`<svg viewBox="0 0 470 134" fill="none">
+ kvlKcl:`<svg viewBox="0 0 492 146" fill="none">
   <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M44 50V26h44l4-7 7 14 7-14 7 14 7-14 4 7h46v22l7 4-14 7 14 7-14 7 7 4v25H44V78"/>
-   <circle cx="44" cy="64" r="14" fill="var(--soft)"/><path d="M40 59h8m-4-4v8m-4 7h8"/>
+   <path d="M46 53V28h44l4-7 7 14 7-14 7 14 7-14 4 7h46v22l7 4-14 7 14 7-14 7 7 4v25H46V83"/>
+   <circle cx="46" cy="68" r="15" fill="var(--soft)"/><path d="M41 62h10m-5-5v10m-5 8h10"/>
   </g>
-  <path d="M84 54a24 22 0 1 1 36 22" stroke="var(--blue)" stroke-width="2.2" class="svgPulse"/>
-  <path d="M117 70l4 7-8 1" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M94.0 55.4 A22.0 22.0 0 1 1 96.4 83.6" stroke="var(--blue)" stroke-width="2.2" class="svgPulse"/>
+  <polygon points="95.0,82.1 103.4,85.1 98.0,90.5" fill="var(--blue)"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">
-   <text x="16" y="68">V<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
-   <text x="108" y="15">+ V<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan><tspan dy="-2.5"> −</tspan></text>
-   <text x="196" y="68">V<tspan dy="3" font-size="8.5" font-style="normal">2</tspan></text>
-   <text x="108" y="68" fill="var(--blue)" font-style="normal" font-size="11.5">KVL</text>
-   <text x="110" y="126" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="11">−V<tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> + V</tspan><tspan dy="2.5" font-size="8">1</tspan><tspan dy="-2.5"> + V</tspan><tspan dy="2.5" font-size="8">2</tspan><tspan dy="-2.5"> = 0</tspan></text>
+   <text x="16" y="72">V<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
+   <text x="112" y="15"><tspan font-style="normal" fill="var(--sub)">+ </tspan>V<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan><tspan dy="-2.5" font-style="normal" fill="var(--sub)"> −</tspan></text>
+   <text x="197" y="48" font-style="normal" font-size="13" fill="var(--sub)">+</text>
+   <text x="204" y="72">V<tspan dy="3" font-size="8.5" font-style="normal">2</tspan></text>
+   <text x="197" y="96" font-style="normal" font-size="13" fill="var(--sub)">−</text>
+   <text x="112" y="72" fill="var(--blue)" font-style="normal" font-size="11.5">KVL</text>
+   <text x="114" y="134" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="11">−V<tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> + V</tspan><tspan dy="2.5" font-size="8">1</tspan><tspan dy="-2.5"> + V</tspan><tspan dy="2.5" font-size="8">2</tspan><tspan dy="-2.5"> = 0</tspan></text>
   </g>
-  <line x1="238" y1="14" x2="238" y2="124" stroke="var(--line)" stroke-dasharray="4 4"/>
+  <line x1="242" y1="14" x2="242" y2="132" stroke="var(--line)" stroke-dasharray="4 4"/>
   <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-   <path d="M270 38l64 26M270 92l64-28M334 64h78M334 64l64-32"/>
+   <path d="M276 36l80 32M276 100l80-32M356 68h84M356 68l78-34"/>
   </g>
-  <path d="M290 46l14 6m-7-7 7 7-9 1" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M290 83l14-6m-9-1 9 1-7 7" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M362 50l16-8m-9-1 9 1-5 7" stroke="var(--bad)" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M370 64h18m-6-4 6 4-6 4" stroke="var(--bad)" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="334" cy="64" r="6" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/>
+  <polygon points="324.0,55.2 314.1,55.8 317.2,48.0" fill="var(--good)"/>
+  <polygon points="324.0,80.8 317.2,88.0 314.1,80.2" fill="var(--good)"/>
+  <polygon points="401.2,48.3 394.7,55.7 391.3,48.0" fill="var(--bad)"/>
+  <polygon points="408.1,68.0 399.1,72.2 399.1,63.8" fill="var(--bad)"/>
+  <circle cx="356" cy="68" r="6" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="12.5" font-weight="700">
-   <text x="278" y="34" fill="var(--good)">I<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan><tspan dy="-2.5" font-style="normal" font-size="10.5"> in</tspan></text>
-   <text x="278" y="106" fill="var(--good)">I<tspan dy="2.5" font-size="8.5" font-style="normal">2</tspan><tspan dy="-2.5" font-style="normal" font-size="10.5"> in</tspan></text>
-   <text x="394" y="29" fill="var(--bad)">I<tspan dy="2.5" font-size="8.5" font-style="normal">3</tspan><tspan dy="-2.5" font-style="normal" font-size="10.5"> out</tspan></text>
-   <text x="414" y="68" fill="var(--bad)">I<tspan dy="2.5" font-size="8.5" font-style="normal">4</tspan><tspan dy="-2.5" font-style="normal" font-size="10.5"> out</tspan></text>
-   <text x="352" y="126" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="11" text-anchor="middle">KCL: I<tspan dy="2.5" font-size="8">1</tspan><tspan dy="-2.5"> + I</tspan><tspan dy="2.5" font-size="8">2</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" font-size="8">3</tspan><tspan dy="-2.5"> + I</tspan><tspan dy="2.5" font-size="8">4</tspan></text>
+   <text x="282" y="29" fill="var(--good)">I<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan><tspan dy="-2.5" font-style="normal" font-size="10.5"> in</tspan></text>
+   <text x="282" y="114" fill="var(--good)">I<tspan dy="2.5" font-size="8.5" font-style="normal">2</tspan><tspan dy="-2.5" font-style="normal" font-size="10.5"> in</tspan></text>
+   <text x="414" y="27" fill="var(--bad)">I<tspan dy="2.5" font-size="8.5" font-style="normal">3</tspan><tspan dy="-2.5" font-style="normal" font-size="10.5"> out</tspan></text>
+   <text x="444" y="72" fill="var(--bad)">I<tspan dy="2.5" font-size="8.5" font-style="normal">4</tspan><tspan dy="-2.5" font-style="normal" font-size="10.5"> out</tspan></text>
+   <text x="366" y="134" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="11" text-anchor="middle">KCL:  I<tspan dy="2.5" font-size="8">1</tspan><tspan dy="-2.5"> + I</tspan><tspan dy="2.5" font-size="8">2</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" font-size="8">3</tspan><tspan dy="-2.5"> + I</tspan><tspan dy="2.5" font-size="8">4</tspan></text>
   </g>
  </svg>`,
 
- srcTrans:`<svg viewBox="0 0 468 128" fill="none">
-  <rect x="8" y="10" width="186" height="106" rx="11" fill="var(--soft)" stroke="var(--line)"/>
+ srcTrans:`<svg viewBox="0 0 492 140" fill="none">
+  <rect x="8" y="8" width="194" height="122" rx="12" fill="var(--soft)" stroke="var(--line)"/>
   <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M50 47V28h28l4-7 7 14 7-14 7 14 7-14 4 7h64M50 77v23h128"/>
-   <circle cx="50" cy="62" r="15" fill="var(--card)"/><path d="M45 56h10m-5-5v10m-5 8h10"/>
+   <path d="M52 54V36h26l4-7 7 14 7-14 7 14 7-14 4 7h60M52 84v20h122"/>
+   <circle cx="52" cy="69" r="15" fill="var(--card)"/><path d="M47 63h10m-5-5v10m-5 8h10"/>
   </g>
-  <circle cx="178" cy="28" r="3.5" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
-  <circle cx="178" cy="100" r="3.5" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
+  <circle cx="174" cy="36" r="3.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
+  <circle cx="174" cy="104" r="3.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">
-   <text x="22" y="66">V<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
-   <text x="96" y="52">R<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
-   <text x="178" y="21" fill="var(--blue)" font-style="normal" font-size="11">A</text><text x="178" y="113" fill="var(--blue)" font-style="normal" font-size="11">B</text>
+   <text x="23" y="73">V<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
+   <text x="96" y="60">R<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
+   <text x="174" y="25" fill="var(--blue)" font-style="normal" font-size="11">A (+)</text>
+   <text x="174" y="121" fill="var(--blue)" font-style="normal" font-size="11">B (−)</text>
   </g>
   <g stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round">
-   <path d="M206 54h56m-7-5 7 5-7 5"/><path d="M262 74h-56m7-5-7 5 7 5"/>
+   <path d="M214 60h58"/><path d="M278 80h-58"/>
+  </g>
+  <g fill="var(--blue)">
+   <polygon points="278,60 270,55.5 270,64.5"/><polygon points="214,80 222,75.5 222,84.5"/>
   </g>
   <g font-family="Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--blue)" text-anchor="middle">
-   <text x="234" y="44">I<tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> = V</tspan><tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> / R</tspan><tspan dy="2.5" font-size="8">S</tspan></text>
-   <text x="234" y="92">V<tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> · R</tspan><tspan dy="2.5" font-size="8">S</tspan></text>
+   <text x="246" y="49">I<tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> = V</tspan><tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> / R</tspan><tspan dy="2.5" font-size="8">S</tspan></text>
+   <text x="246" y="99">V<tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> · R</tspan><tspan dy="2.5" font-size="8">S</tspan></text>
   </g>
-  <rect x="274" y="10" width="186" height="106" rx="11" fill="var(--soft)" stroke="var(--line)"/>
+  <rect x="290" y="8" width="194" height="122" rx="12" fill="var(--soft)" stroke="var(--line)"/>
   <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M316 47V28h126M316 77v23h126"/>
-   <circle cx="316" cy="62" r="15" fill="var(--card)"/><path d="M316 71V53m-5 5 5-5 5 5" stroke="var(--blue)"/>
-   <path d="M374 28v14l7 4-14 7 14 7-14 7 14 7-7 4v22"/>
+   <path d="M332 54V36h124M332 84v20h124"/>
+   <circle cx="332" cy="69" r="15" fill="var(--card)"/>
+   <path d="M332 78V61" stroke="var(--blue)"/><polygon points="332,57 327.5,64 336.5,64" fill="var(--blue)"/>
+   <path d="M390 36v14l7 4-14 7 14 7-14 7 14 7-7 4v18"/>
   </g>
-  <circle cx="442" cy="28" r="3.5" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
-  <circle cx="442" cy="100" r="3.5" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
+  <circle cx="456" cy="36" r="3.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
+  <circle cx="456" cy="104" r="3.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">
-   <text x="289" y="66">I<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
-   <text x="396" y="67">R<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
-   <text x="442" y="21" fill="var(--blue)" font-style="normal" font-size="11">A</text><text x="442" y="113" fill="var(--blue)" font-style="normal" font-size="11">B</text>
+   <text x="305" y="73">I<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
+   <text x="412" y="74">R<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
+   <text x="456" y="25" fill="var(--blue)" font-style="normal" font-size="11">A (+)</text>
+   <text x="456" y="121" fill="var(--blue)" font-style="normal" font-size="11">B (−)</text>
   </g>
  </svg>`,
 
- superpos:`<svg viewBox="0 0 468 118" fill="none">
-  <rect x="8" y="8" width="144" height="102" rx="10" fill="var(--soft)" stroke="var(--line)"/>
+ superpos:`<svg viewBox="0 0 480 128" fill="none">
+  <rect x="8" y="8" width="148" height="112" rx="11" fill="var(--soft)" stroke="var(--line)"/>
   <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
-   <path d="M40 30v15M40 71v15"/><circle cx="40" cy="58" r="13" fill="var(--card)"/><path d="M36 54h8m-4-4v8m-4 6h8"/>
-   <path d="M62 58h24m-5-4 5 4-5 4" stroke="var(--bad)"/>
-   <path d="M114 30v56" stroke="var(--bad)" stroke-width="2.8"/>
-   <circle cx="114" cy="42" r="3" fill="var(--bad)"/><circle cx="114" cy="74" r="3" fill="var(--bad)"/>
+   <path d="M40 34v15M40 75v15"/><circle cx="40" cy="62" r="13" fill="var(--card)"/><path d="M36 58h8m-4-4v8m-4 6h8"/>
+   <path d="M62 62h24" stroke="var(--bad)"/><polygon points="90,62 82,58 82,66" fill="var(--bad)"/>
+   <path d="M118 34v56" stroke="var(--bad)" stroke-width="2.8"/>
+   <circle cx="118" cy="46" r="3.2" fill="var(--bad)"/><circle cx="118" cy="78" r="3.2" fill="var(--bad)"/>
   </g>
-  <text x="80" y="22" font-family="Arial" font-size="10.5" font-weight="800" fill="var(--bad)" text-anchor="middle">Kill Voltage → SHORT</text>
-  <text x="80" y="102" font-family="Arial" font-size="10" font-weight="700" fill="var(--sub)" text-anchor="middle">0 V (Short Wire)</text>
+  <text x="82" y="24" font-family="Arial" font-size="10.5" font-weight="800" fill="var(--bad)" text-anchor="middle">Kill Voltage → SHORT</text>
+  <text x="82" y="109" font-family="Arial" font-size="10" font-weight="700" fill="var(--sub)" text-anchor="middle">0 V (Short Wire)</text>
 
-  <rect x="162" y="8" width="144" height="102" rx="10" fill="var(--soft)" stroke="var(--line)"/>
+  <rect x="166" y="8" width="148" height="112" rx="11" fill="var(--soft)" stroke="var(--line)"/>
   <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
-   <path d="M194 30v15M194 71v15"/><circle cx="194" cy="58" r="13" fill="var(--card)"/><path d="M194 65V51m-4 4 4-4 4 4"/>
-   <path d="M216 58h24m-5-4 5 4-5 4" stroke="var(--iris)"/>
-   <path d="M268 30v14M268 72v14" stroke="var(--iris)" stroke-width="2.6"/>
-   <circle cx="268" cy="46" r="3.5" fill="var(--card)" stroke="var(--iris)" stroke-width="2"/>
-   <circle cx="268" cy="70" r="3.5" fill="var(--card)" stroke="var(--iris)" stroke-width="2"/>
+   <path d="M198 34v15M198 75v15"/><circle cx="198" cy="62" r="13" fill="var(--card)"/>
+   <path d="M198 69V56"/><polygon points="198,52 194,58 202,58" fill="currentColor"/>
+   <path d="M220 62h24" stroke="var(--iris)"/><polygon points="248,62 240,58 240,66" fill="var(--iris)"/>
+   <path d="M276 34v14M276 76v14" stroke="var(--iris)" stroke-width="2.6"/>
+   <circle cx="276" cy="50" r="3.6" fill="var(--card)" stroke="var(--iris)" stroke-width="2"/>
+   <circle cx="276" cy="74" r="3.6" fill="var(--card)" stroke="var(--iris)" stroke-width="2"/>
   </g>
-  <text x="234" y="22" font-family="Arial" font-size="10.5" font-weight="800" fill="var(--iris)" text-anchor="middle">Kill Current → OPEN</text>
-  <text x="234" y="102" font-family="Arial" font-size="10" font-weight="700" fill="var(--sub)" text-anchor="middle">0 A (Open Gap)</text>
+  <text x="240" y="24" font-family="Arial" font-size="10.5" font-weight="800" fill="var(--iris)" text-anchor="middle">Kill Current → OPEN</text>
+  <text x="240" y="109" font-family="Arial" font-size="10" font-weight="700" fill="var(--sub)" text-anchor="middle">0 A (Open Gap)</text>
 
-  <rect x="316" y="8" width="144" height="102" rx="10" fill="var(--cream)" stroke="var(--gold)"/>
-  <polygon points="388,36 406,56 388,76 370,56" fill="var(--card)" stroke="var(--gold)" stroke-width="2.2"/>
-  <text x="388" y="60" font-family="Georgia,serif" font-style="italic" font-size="11.5" font-weight="700" fill="var(--gold)" text-anchor="middle">k·v<tspan dy="2.5" font-size="8" font-style="normal">x</tspan></text>
-  <text x="388" y="23" font-family="Arial" font-size="10.5" font-weight="800" fill="var(--gold)" text-anchor="middle">Dependent Source</text>
-  <text x="388" y="100" font-family="Arial" font-size="10.5" font-weight="800" fill="var(--gold)" text-anchor="middle">ALWAYS STAYS ON</text>
+  <rect x="324" y="8" width="148" height="112" rx="11" fill="var(--cream)" stroke="var(--gold)"/>
+  <path d="M398 31v11M398 82v11" stroke="var(--gold)" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="398,42 420,62 398,82 376,62" fill="var(--card)" stroke="var(--gold)" stroke-width="2.2"/>
+  <text x="398" y="66" font-family="Georgia,serif" font-style="italic" font-size="12" font-weight="700" fill="var(--gold)" text-anchor="middle">k·v<tspan dy="2.5" font-size="8" font-style="normal">x</tspan></text>
+  <text x="398" y="24" font-family="Arial" font-size="10.5" font-weight="800" fill="var(--gold)" text-anchor="middle">Dependent Source</text>
+  <text x="398" y="109" font-family="Arial" font-size="10.5" font-weight="800" fill="var(--gold)" text-anchor="middle">ALWAYS STAYS ON</text>
  </svg>`,
 
- meshNodal:`<svg viewBox="0 0 468 136" fill="none">
+ meshNodal:`<svg viewBox="0 0 518 152" fill="none">
   <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M28 50V26h30.5l4-6 6 12 6-12 6 12 6-12 4 6h61l4-6 6 12 6-12 6 12 6-12 4 6h30.5v24M28 76v28h186V76"/>
-   <circle cx="28" cy="63" r="13" fill="var(--card)"/><path d="M24 58h8m-4-4v8m-4 6h8"/>
-   <circle cx="214" cy="63" r="13" fill="var(--card)"/><path d="M210 58h8m-4-4v8m-4 6h8"/>
-   <path d="M121 26v16l6 4-12 6 12 6-12 6 12 6-6 4v30"/>
+   <path d="M42 59V34h25l4-6 6 12 6-12 6 12 6-12 4 6h56l4-6 6 12 6-12 6 12 6-12 4 6h25v25M42 85v27h176V85"/>
+   <circle cx="42" cy="72" r="13" fill="var(--card)"/><path d="M38 67h8m-4-4v8m-4 6h8"/>
+   <circle cx="218" cy="72" r="13" fill="var(--card)"/><path d="M214 67h8m-4-4v8m-4 6h8"/>
+   <path d="M130 34v17l6 4-12 6 12 6-12 6 12 6-6 4v29"/>
   </g>
-  <path d="M58 56a22 22 0 1 1 32 18" stroke="var(--blue)" stroke-width="2.2" class="svgPulse"/>
-  <path d="M150 56a22 22 0 1 1 32 18" stroke="var(--iris)" stroke-width="2.2" class="svgPulse"/>
+  <path d="M70.4 61.1 A19.0 19.0 0 1 1 72.6 85.4" stroke="var(--blue)" stroke-width="2.2" class="svgPulse"/>
+  <polygon points="71.2,84.0 78.6,86.7 73.8,91.5" fill="var(--blue)"/>
+  <path d="M158.4 61.1 A19.0 19.0 0 1 1 160.6 85.4" stroke="var(--iris)" stroke-width="2.2" class="svgPulse"/>
+  <polygon points="159.2,84.0 166.6,86.7 161.8,91.5" fill="var(--iris)"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="12.5" font-weight="700" text-anchor="middle">
-   <text x="74" y="15" fill="currentColor">R<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan></text>
-   <text x="168" y="15" fill="currentColor">R<tspan dy="2.5" font-size="8.5" font-style="normal">3</tspan></text>
-   <text x="137" y="66" fill="currentColor">R<tspan dy="2.5" font-size="8.5" font-style="normal">2</tspan></text>
-   <text x="74" y="69" fill="var(--blue)">I<tspan dy="2.5" font-size="8.5" font-style="normal">A</tspan></text>
-   <text x="166" y="69" fill="var(--iris)">I<tspan dy="2.5" font-size="8.5" font-style="normal">B</tspan></text>
-   <text x="121" y="126" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="10.5">Mesh: I<tspan dy="2.5" font-size="8">R2</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" font-size="8">A</tspan><tspan dy="-2.5"> − I</tspan><tspan dy="2.5" font-size="8">B</tspan></text>
+   <text x="15" y="76" fill="currentColor">V<tspan dy="2.5" font-size="8" font-style="normal">S1</tspan></text>
+   <text x="245" y="76" fill="currentColor">V<tspan dy="2.5" font-size="8" font-style="normal">S2</tspan></text>
+   <text x="86" y="21" fill="currentColor">R<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan></text>
+   <text x="174" y="21" fill="currentColor">R<tspan dy="2.5" font-size="8.5" font-style="normal">3</tspan></text>
+   <text x="145" y="50" fill="currentColor">R<tspan dy="2.5" font-size="8.5" font-style="normal">2</tspan></text>
+   <text x="86" y="76" fill="var(--blue)">I<tspan dy="2.5" font-size="8.5" font-style="normal">A</tspan></text>
+   <text x="174" y="76" fill="var(--iris)">I<tspan dy="2.5" font-size="8.5" font-style="normal">B</tspan></text>
+   <text x="130" y="138" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="10.5">Mesh (CW):  I<tspan dy="2.5" font-size="8">R2</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" font-size="8">A</tspan><tspan dy="-2.5"> − I</tspan><tspan dy="2.5" font-size="8">B</tspan></text>
   </g>
-  <line x1="240" y1="10" x2="240" y2="126" stroke="var(--line)" stroke-dasharray="4 4"/>
+  <line x1="264" y1="12" x2="264" y2="140" stroke="var(--line)" stroke-dasharray="4 4"/>
   <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M264 53V28h28l4-6 6 12 6-12 6 12 6-12 4 6h56l4-6 6 12 6-12 6 12 6-12 4 6h28v25M264 77v25h176V77"/>
-   <circle cx="264" cy="65" r="12" fill="var(--card)"/><path d="M260 61h8m-4-4v8m-4 5h8"/>
-   <circle cx="440" cy="65" r="12" fill="var(--card)"/><path d="M436 61h8m-4-4v8m-4 5h8"/>
-   <path d="M352 28v16l6 4-12 6 12 6-12 6 12 6-6 4v26"/>
-   <path d="M352 102v9m-12 0h24m-18 5h12m-8 5h4" stroke="var(--good)"/>
+   <path d="M300 60V36h22l4-6 6 12 6-12 6 12 6-12 4 6h72l4-6 6 12 6-12 6 12 6-12 4 6h22v24M300 84v26h180V84"/>
+   <circle cx="300" cy="72" r="12" fill="var(--card)"/><path d="M296 68h8m-4-4v8m-4 5h8"/>
+   <circle cx="480" cy="72" r="12" fill="var(--card)"/><path d="M476 68h8m-4-4v8m-4 5h8"/>
+   <path d="M390 36v18l6 4-12 6 12 6-12 6 12 6-6 4v24"/>
+   <path d="M390 110v9m-12 0h24m-18 5h12m-8 5h4" stroke="var(--good)"/>
   </g>
-  <circle cx="352" cy="28" r="5.5" fill="var(--bad)" stroke="var(--card)" stroke-width="2"/>
+  <g fill="var(--blue)">
+   <polygon points="365,36 372,32.5 372,39.5"/><polygon points="415,36 408,32.5 408,39.5"/><polygon points="390,51 386.5,44 393.5,44"/>
+  </g>
+  <circle cx="390" cy="36" r="5.5" fill="var(--bad)" stroke="var(--card)" stroke-width="2"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="12.5" font-weight="700" text-anchor="middle">
-   <text x="352" y="17" fill="var(--bad)">Node V<tspan dy="2.5" font-size="8.5" font-style="normal">A</tspan></text>
-   <text x="308" y="17" fill="currentColor">R<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan></text>
-   <text x="396" y="17" fill="currentColor">R<tspan dy="2.5" font-size="8.5" font-style="normal">3</tspan></text>
-   <text x="368" y="68" fill="currentColor">R<tspan dy="2.5" font-size="8.5" font-style="normal">2</tspan></text>
-   <text x="408" y="121" fill="var(--good)" font-family="Arial" font-style="normal" font-size="10.5">Ref = 0 V</text>
+   <text x="275" y="76" fill="currentColor">V<tspan dy="2.5" font-size="8" font-style="normal">S1</tspan></text>
+   <text x="504" y="76" fill="currentColor">V<tspan dy="2.5" font-size="8" font-style="normal">S2</tspan></text>
+   <text x="390" y="18" fill="var(--bad)">Node V<tspan dy="2.5" font-size="8.5" font-style="normal">A</tspan></text>
+   <text x="338" y="23" fill="currentColor">R<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan></text>
+   <text x="442" y="23" fill="currentColor">R<tspan dy="2.5" font-size="8.5" font-style="normal">3</tspan></text>
+   <text x="408" y="76" fill="currentColor">R<tspan dy="2.5" font-size="8.5" font-style="normal">2</tspan></text>
+   <text x="442" y="133" fill="var(--good)" font-family="Arial" font-style="normal" font-size="10.5">Ref = 0 V</text>
   </g>
  </svg>`,
 
- thStep1:`<svg viewBox="0 0 368 154" fill="none">
-  <rect x="12" y="10" width="222" height="114" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+ thStep1:`<svg viewBox="0 0 384 156" fill="none">
+  <rect x="12" y="12" width="224" height="114" rx="12" fill="var(--soft)" stroke="var(--line)"/>
   <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M52 56V36h24l4-6 6 12 6-12 6 12 6-12 4 6h64l4-6 6 12 6-12 6 12 6-12 4 6h42M52 84v26h202"/>
-   <circle cx="52" cy="70" r="14" fill="var(--card)"/><path d="M47 65h10m-5-5v10m-5 7h10"/>
-   <path d="M136 36v16l6 4-12 6 12 6-12 6 12 6-6 4v26"/>
+   <path d="M52 58V38h24l4-6 6 12 6-12 6 12 6-12 4 6h64l4-6 6 12 6-12 6 12 6-12 4 6h42M52 86v26h204"/>
+   <circle cx="52" cy="72" r="14" fill="var(--card)"/><path d="M47 67h10m-5-5v10m-5 7h10"/>
+   <path d="M136 38v16l6 4-12 6 12 6-12 6 12 6-6 4v26"/>
   </g>
-  <circle cx="254" cy="36" r="4" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
-  <circle cx="254" cy="110" r="4" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
+  <circle cx="256" cy="38" r="4.2" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
+  <circle cx="256" cy="112" r="4.2" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
   <g stroke="var(--bad)" stroke-width="2.1" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M260 36h58v16l6 4-12 6 12 6-12 6 12 6-6 4v26h-58"/>
+   <path d="M262 38h60v16l6 4-12 6 12 6-12 6 12 6-6 4v26h-60"/>
   </g>
-  <path d="M276 28l12 16M288 28l-12 16" stroke="var(--bad)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M278 30l12 16M290 30l-12 16M278 104l12 16M290 104l-12 16" stroke="var(--bad)" stroke-width="2.2" stroke-linecap="round"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">
-   <text x="26" y="74">V<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
-   <text x="94" y="23">R<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan></text>
-   <text x="153" y="74">R<tspan dy="2.5" font-size="8.5" font-style="normal">2</tspan></text>
-   <text x="192" y="23">R<tspan dy="2.5" font-size="8.5" font-style="normal">3</tspan></text>
-   <text x="254" y="24" fill="var(--blue)" font-style="normal">A</text><text x="254" y="128" fill="var(--blue)" font-style="normal">B</text>
-   <text x="342" y="74" fill="var(--bad)">R<tspan dy="2.5" font-size="8.5" font-style="normal">L</tspan></text>
-   <text x="308" y="142" fill="var(--bad)" font-family="Arial" font-style="normal" font-size="10.5">Detach Load</text>
+   <text x="26" y="76">V<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
+   <text x="94" y="25">R<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan></text>
+   <text x="154" y="76">R<tspan dy="2.5" font-size="8.5" font-style="normal">2</tspan></text>
+   <text x="192" y="25">R<tspan dy="2.5" font-size="8.5" font-style="normal">3</tspan></text>
+   <text x="256" y="25" fill="var(--blue)" font-style="normal">A</text><text x="256" y="131" fill="var(--blue)" font-style="normal">B</text>
+   <text x="348" y="76" fill="var(--bad)">R<tspan dy="2.5" font-size="8.5" font-style="normal">L</tspan></text>
+   <text x="320" y="146" fill="var(--bad)" font-family="Arial" font-style="normal" font-size="10.5">Detach R<tspan dy="2" font-size="8">L</tspan></text>
   </g>
  </svg>`,
 
- thStep2:`<svg viewBox="0 0 368 154" fill="none">
-  <rect x="12" y="10" width="222" height="114" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+ thStep2:`<svg viewBox="0 0 384 156" fill="none">
+  <rect x="12" y="12" width="224" height="114" rx="12" fill="var(--soft)" stroke="var(--line)"/>
   <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M52 56V36h24l4-6 6 12 6-12 6 12 6-12 4 6h64l4-6 6 12 6-12 6 12 6-12 4 6h42M52 84v26h202"/>
-   <circle cx="52" cy="70" r="14" fill="var(--card)"/><path d="M47 65h10m-5-5v10m-5 7h10"/>
-   <path d="M136 36v16l6 4-12 6 12 6-12 6 12 6-6 4v26"/>
+   <path d="M52 58V38h24l4-6 6 12 6-12 6 12 6-12 4 6h64l4-6 6 12 6-12 6 12 6-12 4 6h42M52 86v26h204"/>
+   <circle cx="52" cy="72" r="14" fill="var(--card)"/><path d="M47 67h10m-5-5v10m-5 7h10"/>
+   <path d="M136 38v16l6 4-12 6 12 6-12 6 12 6-6 4v26"/>
   </g>
-  <path d="M254 36h52v22M254 110h52V88" stroke="var(--blue)" stroke-width="2.1" class="svgPulse"/>
-  <circle cx="306" cy="73" r="17" fill="var(--tint)" stroke="var(--blue)" stroke-width="2.2"/>
-  <circle cx="254" cy="36" r="4" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
-  <circle cx="254" cy="110" r="4" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
+  <path d="M256 38h54v20M256 112h54V92" stroke="var(--blue)" stroke-width="2.1" class="svgPulse"/>
+  <circle cx="310" cy="75" r="18" fill="var(--tint)" stroke="var(--blue)" stroke-width="2.2"/>
+  <circle cx="256" cy="38" r="4.2" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
+  <circle cx="256" cy="112" r="4.2" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">
-   <text x="26" y="74">V<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
-   <text x="94" y="23">R<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan></text>
-   <text x="153" y="74">R<tspan dy="2.5" font-size="8.5" font-style="normal">2</tspan></text>
-   <text x="192" y="23">R<tspan dy="2.5" font-size="8.5" font-style="normal">3</tspan></text>
-   <text x="192" y="56" fill="var(--good)" font-family="Arial" font-style="normal" font-size="10">I=0 → 0 V</text>
-   <text x="254" y="24" fill="var(--blue)" font-style="normal">A (+)</text><text x="254" y="128" fill="var(--blue)" font-style="normal">B (−)</text>
-   <text x="306" y="77" fill="var(--blue)" font-size="12">V<tspan dy="3" font-size="8" font-style="normal">TH</tspan></text>
-   <text x="306" y="143" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="10.5">Open Circuit</text>
+   <text x="26" y="76">V<tspan dy="3" font-size="8.5" font-style="normal">S</tspan></text>
+   <text x="94" y="25">R<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan></text>
+   <text x="154" y="76">R<tspan dy="2.5" font-size="8.5" font-style="normal">2</tspan></text>
+   <text x="192" y="25">R<tspan dy="2.5" font-size="8.5" font-style="normal">3</tspan></text>
+   <text x="192" y="58" fill="var(--good)" font-family="Arial" font-style="normal" font-size="10">I = 0 → 0 V</text>
+   <text x="256" y="25" fill="var(--blue)" font-style="normal">A (+)</text><text x="256" y="131" fill="var(--blue)" font-style="normal">B (−)</text>
+   <text x="310" y="79" fill="var(--blue)" font-size="12.5">V<tspan dy="3" font-size="8" font-style="normal">TH</tspan></text>
+   <text x="310" y="146" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="10.5">Open Circuit (V<tspan dy="2" font-size="8">oc</tspan><tspan dy="-2">)</tspan></text>
   </g>
  </svg>`,
 
- thStep3:`<svg viewBox="0 0 368 156" fill="none">
-  <rect x="12" y="10" width="222" height="112" rx="12" fill="var(--soft)" stroke="var(--line)"/>
+ thStep3:`<svg viewBox="0 0 384 158" fill="none">
+  <rect x="12" y="12" width="224" height="114" rx="12" fill="var(--soft)" stroke="var(--line)"/>
   <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M52 36h24l4-6 6 12 6-12 6 12 6-12 4 6h64l4-6 6 12 6-12 6 12 6-12 4 6h42M52 108h202"/>
-   <path d="M52 36v72" stroke="var(--bad)" stroke-width="3"/>
-   <path d="M136 36v15l6 4-12 6 12 6-12 6 12 6-6 4v25"/>
+   <path d="M52 38h24l4-6 6 12 6-12 6 12 6-12 4 6h64l4-6 6 12 6-12 6 12 6-12 4 6h42M52 110h204"/>
+   <path d="M52 38v72" stroke="var(--bad)" stroke-width="3"/>
+   <path d="M136 38v15l6 4-12 6 12 6-12 6 12 6-6 4v25"/>
   </g>
-  <path d="M254 36h52v22M254 108h52V86" stroke="var(--iris)" stroke-width="2.1" class="svgPulse"/>
-  <circle cx="306" cy="72" r="16" fill="var(--lilac)" stroke="var(--iris)" stroke-width="2.2"/>
-  <circle cx="254" cy="36" r="4" fill="var(--card)" stroke="var(--iris)" stroke-width="2.2"/>
-  <circle cx="254" cy="108" r="4" fill="var(--card)" stroke="var(--iris)" stroke-width="2.2"/>
+  <path d="M256 38h54v20M256 110h54V90" stroke="var(--iris)" stroke-width="2.1" class="svgPulse"/>
+  <circle cx="310" cy="74" r="17" fill="var(--lilac)" stroke="var(--iris)" stroke-width="2.2"/>
+  <circle cx="256" cy="38" r="4.2" fill="var(--card)" stroke="var(--iris)" stroke-width="2.2"/>
+  <circle cx="256" cy="110" r="4.2" fill="var(--card)" stroke="var(--iris)" stroke-width="2.2"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">
-   <text x="52" y="142" fill="var(--bad)" font-family="Arial" font-style="normal" font-size="10.5">V<tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> → Short</tspan></text>
-   <text x="94" y="23">R<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan></text>
-   <text x="153" y="74">R<tspan dy="2.5" font-size="8.5" font-style="normal">2</tspan></text>
-   <text x="192" y="23">R<tspan dy="2.5" font-size="8.5" font-style="normal">3</tspan></text>
-   <text x="254" y="24" fill="var(--iris)" font-style="normal">A</text><text x="254" y="126" fill="var(--iris)" font-style="normal">B</text>
-   <text x="306" y="77" fill="var(--iris)" font-style="normal" font-size="14">Ω</text>
-   <text x="292" y="144" fill="var(--iris)" font-family="Arial" font-style="normal" font-size="10.5">R<tspan dy="2.5" font-size="8">TH</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" font-size="8">3</tspan><tspan dy="-2.5"> + R</tspan><tspan dy="2.5" font-size="8">1</tspan><tspan dy="-2.5">∥R</tspan><tspan dy="2.5" font-size="8">2</tspan></text>
+   <text x="58" y="146" fill="var(--bad)" font-family="Arial" font-style="normal" font-size="10.5">V<tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> → Short</tspan></text>
+   <text x="94" y="25">R<tspan dy="2.5" font-size="8.5" font-style="normal">1</tspan></text>
+   <text x="154" y="76">R<tspan dy="2.5" font-size="8.5" font-style="normal">2</tspan></text>
+   <text x="192" y="25">R<tspan dy="2.5" font-size="8.5" font-style="normal">3</tspan></text>
+   <text x="256" y="25" fill="var(--iris)" font-style="normal">A</text><text x="256" y="129" fill="var(--iris)" font-style="normal">B</text>
+   <text x="310" y="79" fill="var(--iris)" font-style="normal" font-size="14.5">Ω</text>
+   <text x="300" y="146" fill="var(--iris)" font-family="Arial" font-style="normal" font-size="10.5">R<tspan dy="2.5" font-size="8">TH</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" font-size="8">3</tspan><tspan dy="-2.5"> + (R</tspan><tspan dy="2.5" font-size="8">1</tspan><tspan dy="-2.5"> ∥ R</tspan><tspan dy="2.5" font-size="8">2</tspan><tspan dy="-2.5">)</tspan></text>
   </g>
  </svg>`,
 
- thStep4:`<svg viewBox="0 0 368 148" fill="none">
-  <rect x="14" y="10" width="208" height="108" rx="12" fill="var(--tint)" stroke="var(--blue)" stroke-dasharray="5 4"/>
+ thStep4:`<svg viewBox="0 0 388 158" fill="none">
+  <rect x="14" y="12" width="208" height="114" rx="12" fill="var(--tint)" stroke="var(--blue)" stroke-dasharray="5 4"/>
   <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M78 54V38h38l5-7 7 14 7-14 7 14 7-14 5 7h68M78 84v24h144"/>
-   <circle cx="78" cy="69" r="15" fill="var(--card)"/><path d="M73 63h10m-5-5v10m-5 8h10"/>
-   <path d="M222 38h74v18l7 4-14 7 14 7-14 7 14 7-7 4v16h-74" stroke="var(--good)"/>
+   <path d="M78 58V40h38l5-7 7 14 7-14 7 14 7-14 5 7h68M78 88v24h144"/>
+   <circle cx="78" cy="73" r="15" fill="var(--card)"/><path d="M73 67h10m-5-5v10m-5 8h10"/>
+   <path d="M222 40h94v18l7 4-14 7 14 7-14 7 14 7-7 4v18h-94" stroke="var(--good)"/>
   </g>
-  <circle cx="222" cy="38" r="4.2" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
-  <circle cx="222" cy="108" r="4.2" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
+  <path d="M250 30h30" stroke="var(--good)" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="285,30 277,26 277,34" fill="var(--good)"/>
+  <circle cx="222" cy="40" r="4.2" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
+  <circle cx="222" cy="112" r="4.2" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">
-   <text x="41" y="73" fill="var(--blue)">V<tspan dy="3" font-size="8.5" font-style="normal">TH</tspan></text>
-   <text x="151" y="26" fill="var(--blue)">R<tspan dy="3" font-size="8.5" font-style="normal">TH</tspan></text>
-   <text x="236" y="34" fill="var(--blue)" font-style="normal" font-size="11.5">A</text><text x="236" y="114" fill="var(--blue)" font-style="normal" font-size="11.5">B</text>
-   <text x="320" y="74" fill="var(--good)">R<tspan dy="3" font-size="8.5" font-style="normal">L</tspan></text>
-   <text x="184" y="138" fill="var(--good)" font-family="Arial" font-style="normal" font-size="11">I<tspan dy="2.5" font-size="8">L</tspan><tspan dy="-2.5"> = V</tspan><tspan dy="2.5" font-size="8">TH</tspan><tspan dy="-2.5"> / (R</tspan><tspan dy="2.5" font-size="8">TH</tspan><tspan dy="-2.5"> + R</tspan><tspan dy="2.5" font-size="8">L</tspan><tspan dy="-2.5">)</tspan></text>
+   <text x="41" y="77" fill="var(--blue)">V<tspan dy="3" font-size="8.5" font-style="normal">TH</tspan></text>
+   <text x="150" y="28" fill="var(--blue)">R<tspan dy="3" font-size="8.5" font-style="normal">TH</tspan></text>
+   <text x="222" y="27" fill="var(--blue)" font-style="normal" font-size="11.5">A</text>
+   <text x="222" y="131" fill="var(--blue)" font-style="normal" font-size="11.5">B</text>
+   <text x="267" y="22" fill="var(--good)" font-size="12">I<tspan dy="2.5" font-size="8.5" font-style="normal">L</tspan></text>
+   <text x="292" y="56" fill="var(--good)" font-style="normal" font-size="12">+</text>
+   <text x="288" y="79" fill="var(--good)" font-size="12">V<tspan dy="2.5" font-size="8" font-style="normal">L</tspan></text>
+   <text x="292" y="102" fill="var(--good)" font-style="normal" font-size="12">−</text>
+   <text x="342" y="79" fill="var(--good)">R<tspan dy="3" font-size="8.5" font-style="normal">L</tspan></text>
+   <text x="194" y="148" fill="var(--good)" font-family="Arial" font-style="normal" font-size="11">I<tspan dy="2.5" font-size="8">L</tspan><tspan dy="-2.5"> = V</tspan><tspan dy="2.5" font-size="8">TH</tspan><tspan dy="-2.5"> / (R</tspan><tspan dy="2.5" font-size="8">TH</tspan><tspan dy="-2.5"> + R</tspan><tspan dy="2.5" font-size="8">L</tspan><tspan dy="-2.5">)   |   V</tspan><tspan dy="2.5" font-size="8">L</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" font-size="8">L</tspan><tspan dy="-2.5">·R</tspan><tspan dy="2.5" font-size="8">L</tspan></text>
   </g>
  </svg>`,
 
- norton:`<svg viewBox="0 0 454 138" fill="none">
-  <rect x="8" y="10" width="182" height="104" rx="11" fill="var(--soft)" stroke="var(--line)"/>
+ norton:`<svg viewBox="0 0 498 148" fill="none">
+  <rect x="8" y="10" width="176" height="114" rx="12" fill="var(--soft)" stroke="var(--line)"/>
   <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M50 50V32h118M50 80v22h118"/>
-   <circle cx="50" cy="65" r="15" fill="var(--card)"/><path d="M50 74V56m-5 5 5-5 5 5" stroke="var(--blue)"/>
-   <path d="M114 32v15l6 4-12 6 12 6-12 6 12 6-6 4v23"/>
+   <path d="M52 54V36h118M52 84v20h118"/>
+   <circle cx="52" cy="69" r="15" fill="var(--card)"/>
+   <path d="M52 78V61" stroke="var(--blue)"/><polygon points="52,57 47.5,64 56.5,64" fill="var(--blue)"/>
+   <path d="M114 36v14l6 4-12 6 12 6-12 6 12 6-6 4v22"/>
   </g>
-  <circle cx="168" cy="32" r="3.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
-  <circle cx="168" cy="102" r="3.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
-  <path d="M168 36v62" stroke="var(--bad)" stroke-width="2.6" class="svgPulse"/>
-  <path d="M168 56v18m-4-5 4 5 4-5" stroke="var(--bad)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M170 36h32v68h-32" stroke="var(--bad)" stroke-width="2.3" class="svgPulse"/>
+  <polygon points="202,77 197.5,68 206.5,68" fill="var(--bad)"/>
+  <circle cx="170" cy="36" r="3.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
+  <circle cx="170" cy="104" r="3.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="12.5" font-weight="700" text-anchor="middle">
-   <text x="23" y="69" fill="var(--blue)">I<tspan dy="3" font-size="8.5" font-style="normal">N</tspan></text>
-   <text x="135" y="69" fill="currentColor">R<tspan dy="3" font-size="8.5" font-style="normal">N</tspan></text>
-   <text x="99" y="130" fill="var(--bad)" font-family="Arial" font-style="normal" font-size="10.5">Step 1: Short A–B → I<tspan dy="2.5" font-size="8">N</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" font-size="8">sc</tspan></text>
+   <text x="24" y="73" fill="var(--blue)">I<tspan dy="3" font-size="8.5" font-style="normal">N</tspan></text>
+   <text x="136" y="73" fill="currentColor">R<tspan dy="3" font-size="8.5" font-style="normal">N</tspan></text>
+   <text x="170" y="25" fill="var(--blue)" font-style="normal" font-size="11">A</text>
+   <text x="170" y="119" fill="var(--blue)" font-style="normal" font-size="11">B</text>
+   <text x="218" y="74" fill="var(--bad)" font-size="12">I<tspan dy="2.5" font-size="8" font-style="normal">sc</tspan></text>
+   <text x="108" y="139" fill="var(--bad)" font-family="Arial" font-style="normal" font-size="10.5">Step 1: Short A–B → I<tspan dy="2.5" font-size="8">N</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" font-size="8">sc</tspan></text>
   </g>
   <g stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round">
-   <path d="M204 56h42m-6-4 6 4-6 4"/><path d="M246 74h-42m6-4-6 4 6 4"/>
+   <path d="M238 60h44"/><path d="M288 78h-44"/>
   </g>
-  <rect x="260" y="10" width="186" height="104" rx="11" fill="var(--tint)" stroke="var(--blue)" stroke-dasharray="4 3"/>
+  <g fill="var(--blue)">
+   <polygon points="288,60 280,55.5 280,64.5"/><polygon points="238,78 246,73.5 246,82.5"/>
+  </g>
+  <rect x="298" y="10" width="192" height="114" rx="12" fill="var(--tint)" stroke="var(--blue)" stroke-dasharray="4 3"/>
   <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M312 52V36h26l4-6 6 12 6-12 6 12 6-12 4 6h48M312 82v20h106"/>
-   <circle cx="312" cy="67" r="15" fill="var(--card)"/><path d="M307 62h10m-5-5v10m-5 7h10"/>
+   <path d="M350 54V36h26l4-6 6 12 6-12 6 12 6-12 4 6h54M350 84v20h112"/>
+   <circle cx="350" cy="69" r="15" fill="var(--card)"/><path d="M345 63h10m-5-5v10m-5 8h10"/>
   </g>
-  <circle cx="418" cy="36" r="3.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
-  <circle cx="418" cy="102" r="3.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
+  <circle cx="462" cy="36" r="3.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
+  <circle cx="462" cy="104" r="3.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="12.5" font-weight="700" text-anchor="middle">
-   <text x="279" y="71" fill="var(--blue)">V<tspan dy="3" font-size="8.5" font-style="normal">TH</tspan></text>
-   <text x="360" y="25" fill="var(--blue)">R<tspan dy="3" font-size="8.5" font-style="normal">TH</tspan></text>
-   <text x="353" y="130" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="10.5">V<tspan dy="2.5" font-size="8">TH</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" font-size="8">N</tspan><tspan dy="-2.5">·R</tspan><tspan dy="2.5" font-size="8">N</tspan><tspan dy="-2.5">  ·  R</tspan><tspan dy="2.5" font-size="8">N</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" font-size="8">TH</tspan></text>
+   <text x="319" y="73" fill="var(--blue)">V<tspan dy="3" font-size="8.5" font-style="normal">TH</tspan></text>
+   <text x="396" y="25" fill="var(--blue)">R<tspan dy="3" font-size="8.5" font-style="normal">TH</tspan></text>
+   <text x="462" y="25" fill="var(--blue)" font-style="normal" font-size="11">A</text>
+   <text x="462" y="119" fill="var(--blue)" font-style="normal" font-size="11">B</text>
+   <text x="394" y="139" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="10.5">V<tspan dy="2.5" font-size="8">TH</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" font-size="8">N</tspan><tspan dy="-2.5">·R</tspan><tspan dy="2.5" font-size="8">N</tspan><tspan dy="-2.5">   |   R</tspan><tspan dy="2.5" font-size="8">TH</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" font-size="8">N</tspan></text>
   </g>
  </svg>`,
 
- maxPower:`<svg viewBox="0 0 410 132" fill="none">
-  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-   <path d="M64 104V22m-4 6 4-6 4 6M64 104h296m-6-4 6 4-6 4"/>
+ maxPower:`<svg viewBox="0 0 420 138" fill="none">
+  <g stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+   <path d="M68 106V22M68 106h304"/>
   </g>
-  <path d="M64 104 C102 104, 138 32, 182 32 C230 32, 272 86, 352 99" stroke="var(--blue)" stroke-width="3" fill="none"/>
-  <line x1="182" y1="32" x2="182" y2="104" stroke="var(--good)" stroke-width="2" stroke-dasharray="4 4"/>
-  <line x1="64" y1="32" x2="182" y2="32" stroke="var(--good)" stroke-width="1.8" stroke-dasharray="4 4"/>
-  <circle cx="182" cy="32" r="5" fill="var(--good)" stroke="var(--card)" stroke-width="2"/>
+  <polygon points="68,16 64,25 72,25" fill="currentColor"/>
+  <polygon points="378,106 369,102 369,110" fill="currentColor"/>
+  <path d="M68 106 C106 106, 142 34, 186 34 C236 34, 278 88, 358 101" stroke="var(--blue)" stroke-width="3" fill="none"/>
+  <line x1="186" y1="34" x2="186" y2="106" stroke="var(--good)" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="68" y1="34" x2="186" y2="34" stroke="var(--good)" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <circle cx="186" cy="34" r="5" fill="var(--good)" stroke="var(--card)" stroke-width="2"/>
   <g font-family="Georgia,serif" font-style="italic" font-size="13" font-weight="700" fill="currentColor">
-   <text x="36" y="24">P<tspan dy="3" font-size="8.5" font-style="normal">L</tspan></text>
-   <text x="372" y="108">R<tspan dy="3" font-size="8.5" font-style="normal">L</tspan></text>
-   <text x="14" y="38" fill="var(--good)">P<tspan dy="3" font-size="8.5" font-style="normal">max</tspan></text>
-   <text x="182" y="122" fill="var(--good)" text-anchor="middle">R<tspan dy="3" font-size="8.5" font-style="normal">L</tspan><tspan dy="-3"> = R</tspan><tspan dy="3" font-size="8.5" font-style="normal">TH</tspan></text>
-   <text x="282" y="46" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="11" text-anchor="middle">Peak at R<tspan dy="2.5" font-size="8">L</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" font-size="8">TH</tspan></text>
+   <text x="40" y="24">P<tspan dy="3" font-size="8.5" font-style="normal">L</tspan></text>
+   <text x="386" y="110">R<tspan dy="3" font-size="8.5" font-style="normal">L</tspan></text>
+   <text x="16" y="40" fill="var(--good)">P<tspan dy="3" font-size="8.5" font-style="normal">max</tspan></text>
+   <text x="186" y="126" fill="var(--good)" text-anchor="middle">R<tspan dy="3" font-size="8.5" font-style="normal">L</tspan><tspan dy="-3"> = R</tspan><tspan dy="3" font-size="8.5" font-style="normal">TH</tspan></text>
+   <text x="292" y="48" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="11" text-anchor="middle">Peak at R<tspan dy="2.5" font-size="8">L</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" font-size="8">TH</tspan></text>
   </g>
  </svg>`,
 
- deltaWye:`<svg viewBox="0 0 390 148" fill="none">
+ deltaWye:`<svg viewBox="0 0 420 202" fill="none">
   <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M76 28h238L195 126Z" opacity=".9"/>
+   <path d="M74.0 36.0 184.0 36.0 188.3 42.5 197.0 29.5 205.7 29.5 214.3 42.5 223.0 42.5 231.7 29.5 236.0 36.0 346.0 36.0"/><path d="M74.0 36.0 124.5 87.2 122.7 94.7 137.9 91.5 143.7 97.5 140.3 112.5 146.1 118.5 161.3 115.3 159.5 122.8 210.0 174.0"/><path d="M346.0 36.0 295.5 87.2 288.0 85.6 291.4 100.7 285.6 106.6 270.4 103.4 264.6 109.3 268.0 124.4 260.5 122.8 210.0 174.0"/>
   </g>
-  <g stroke="var(--good)" stroke-width="2.4" stroke-linecap="round">
-   <path d="M195 66L76 28M195 66L314 28M195 66v60"/>
+  <g stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M210.0 88.0 163.5 70.2 162.0 63.4 150.7 71.5 143.5 68.8 140.5 55.2 133.3 52.5 122.0 60.6 120.5 53.8 74.0 36.0"/><path d="M210.0 88.0 256.5 70.2 262.2 74.3 265.2 60.7 272.3 58.0 283.7 66.0 290.8 63.3 293.8 49.7 299.5 53.8 346.0 36.0"/><path d="M210.0 88.0 210.0 112.0 204.5 115.2 215.5 121.5 215.5 127.8 204.5 134.2 204.5 140.5 215.5 146.8 210.0 150.0 210.0 174.0"/>
   </g>
-  <circle cx="76" cy="28" r="4.5" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
-  <circle cx="314" cy="28" r="4.5" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
-  <circle cx="195" cy="126" r="4.5" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
-  <circle cx="195" cy="66" r="5" fill="var(--good)" stroke="var(--card)" stroke-width="2"/>
-  <g font-family="Georgia,serif" font-style="italic" font-size="13.5" font-weight="700" text-anchor="middle">
-   <text x="195" y="18" fill="currentColor">R<tspan dy="3" font-size="9" font-style="normal">C</tspan><tspan dy="-3" font-style="normal"> (Δ)</tspan></text>
-   <text x="116" y="88" fill="currentColor">R<tspan dy="3" font-size="9" font-style="normal">A</tspan></text>
-   <text x="274" y="88" fill="currentColor">R<tspan dy="3" font-size="9" font-style="normal">B</tspan></text>
-   <text x="136" y="42" fill="var(--good)">R<tspan dy="3" font-size="8.5" font-style="normal">1</tspan></text>
-   <text x="254" y="42" fill="var(--good)">R<tspan dy="3" font-size="8.5" font-style="normal">2</tspan></text>
-   <text x="213" y="96" fill="var(--good)">R<tspan dy="3" font-size="8.5" font-style="normal">3</tspan></text>
+  <circle cx="74" cy="36" r="4.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
+  <circle cx="346" cy="36" r="4.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
+  <circle cx="210" cy="174" r="4.8" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
+  <circle cx="210" cy="88" r="5.2" fill="var(--good)" stroke="var(--card)" stroke-width="2"/>
+  <g font-family="Georgia,serif" font-style="italic" font-size="14" font-weight="700" text-anchor="middle">
+   <text x="210" y="19" fill="currentColor">R<tspan dy="3" font-size="9" font-style="normal">C</tspan></text>
+   <text x="114" y="122" fill="currentColor">R<tspan dy="3" font-size="9" font-style="normal">A</tspan></text>
+   <text x="306" y="122" fill="currentColor">R<tspan dy="3" font-size="9" font-style="normal">B</tspan></text>
+   <text x="154" y="94" fill="var(--good)">R<tspan dy="3" font-size="9" font-style="normal">1</tspan></text>
+   <text x="266" y="94" fill="var(--good)">R<tspan dy="3" font-size="9" font-style="normal">2</tspan></text>
+   <text x="234" y="136" fill="var(--good)">R<tspan dy="3" font-size="9" font-style="normal">3</tspan></text>
   </g>
-  <text x="195" y="143" font-family="Arial" font-size="10.5" font-weight="700" fill="var(--sub)" text-anchor="middle">Δ (outer: R<tspan dy="2.5" font-size="8">A</tspan><tspan dy="-2.5">, R</tspan><tspan dy="2.5" font-size="8">B</tspan><tspan dy="-2.5">, R</tspan><tspan dy="2.5" font-size="8">C</tspan><tspan dy="-2.5">) ↔ Y (inner: R</tspan><tspan dy="2.5" font-size="8">1</tspan><tspan dy="-2.5">, R</tspan><tspan dy="2.5" font-size="8">2</tspan><tspan dy="-2.5">, R</tspan><tspan dy="2.5" font-size="8">3</tspan><tspan dy="-2.5">)</tspan></text>
+  <text x="210" y="195" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="var(--sub)" text-anchor="middle">Outer Δ (R<tspan dy="2.5" font-size="8">A</tspan><tspan dy="-2.5">, R</tspan><tspan dy="2.5" font-size="8">B</tspan><tspan dy="-2.5">, R</tspan><tspan dy="2.5" font-size="8">C</tspan><tspan dy="-2.5">)   ↔   Inner Y (R</tspan><tspan dy="2.5" font-size="8">1</tspan><tspan dy="-2.5">, R</tspan><tspan dy="2.5" font-size="8">2</tspan><tspan dy="-2.5">, R</tspan><tspan dy="2.5" font-size="8">3</tspan><tspan dy="-2.5">)</tspan></text>
  </svg>`,
 
- capInd:`<svg viewBox="0 0 468 128" fill="none">
-  <rect x="8" y="8" width="218" height="112" rx="11" fill="var(--soft)" stroke="var(--line)"/>
+ capInd:`<svg viewBox="0 0 476 132" fill="none">
+  <rect x="8" y="8" width="222" height="116" rx="12" fill="var(--soft)" stroke="var(--line)"/>
   <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-   <path d="M52 50h54M122 50h54"/><path d="M106 32v36M122 32v36" stroke="var(--blue)" stroke-width="3"/>
+   <path d="M54 52h56M126 52h56"/><path d="M110 34v36M126 34v36" stroke="var(--blue)" stroke-width="3.2"/>
   </g>
-  <path d="M60 40h24l-5-4m5 4-5 4" stroke="var(--good)" stroke-width="2" stroke-linecap="round"/>
-  <g font-family="Georgia,serif" font-style="italic" font-size="13" font-weight="700" text-anchor="middle">
-   <text x="114" y="23" fill="var(--blue)">C</text>
-   <text x="72" y="33" fill="var(--good)">i(t)</text>
-   <text x="88" y="86" fill="currentColor" font-style="normal" font-size="12">+</text>
-   <text x="114" y="87" fill="currentColor">v(t)</text>
-   <text x="140" y="86" fill="currentColor" font-style="normal" font-size="12">−</text>
-   <text x="117" y="110" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="10.5">DC Steady State → OPEN (i = 0)</text>
+  <path d="M62 40h24" stroke="var(--good)" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="90,40 82,36 82,44" fill="var(--good)"/>
+  <g font-family="Georgia,serif" font-style="italic" font-size="13.5" font-weight="700" text-anchor="middle">
+   <text x="118" y="25" fill="var(--blue)">C</text>
+   <text x="74" y="32" fill="var(--good)">i(t)</text>
+   <text x="90" y="88" fill="currentColor" font-style="normal" font-size="12.5">+</text>
+   <text x="118" y="89" fill="currentColor">v(t)</text>
+   <text x="146" y="88" fill="currentColor" font-style="normal" font-size="12.5">−</text>
+   <text x="119" y="113" fill="var(--blue)" font-family="Arial" font-style="normal" font-size="10.5">DC Steady State → OPEN (i = 0)</text>
   </g>
 
-  <rect x="242" y="8" width="218" height="112" rx="11" fill="var(--soft)" stroke="var(--line)"/>
+  <rect x="246" y="8" width="222" height="116" rx="12" fill="var(--soft)" stroke="var(--line)"/>
   <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M280 50h32c0-14 14-14 14 0 0-14 14-14 14 0 0-14 14-14 14 0 0-14 14-14 14 0h34" stroke="var(--iris)"/>
+   <path d="M286 52h32c0-14 14-14 14 0 0-14 14-14 14 0 0-14 14-14 14 0 0-14 14-14 14 0h34" stroke="var(--iris)"/>
   </g>
-  <path d="M286 40h22l-5-4m5 4-5 4" stroke="var(--good)" stroke-width="2" stroke-linecap="round"/>
-  <g font-family="Georgia,serif" font-style="italic" font-size="13" font-weight="700" text-anchor="middle">
-   <text x="344" y="25" fill="var(--iris)">L</text>
-   <text x="296" y="33" fill="var(--good)">i(t)</text>
-   <text x="314" y="86" fill="currentColor" font-style="normal" font-size="12">+</text>
-   <text x="344" y="87" fill="currentColor">v(t)</text>
-   <text x="374" y="86" fill="currentColor" font-style="normal" font-size="12">−</text>
-   <text x="351" y="110" fill="var(--iris)" font-family="Arial" font-style="normal" font-size="10.5">DC Steady State → SHORT (v = 0)</text>
+  <path d="M290 40h22" stroke="var(--good)" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="316,40 308,36 308,44" fill="var(--good)"/>
+  <g font-family="Georgia,serif" font-style="italic" font-size="13.5" font-weight="700" text-anchor="middle">
+   <text x="348" y="25" fill="var(--iris)">L</text>
+   <text x="301" y="32" fill="var(--good)">i(t)</text>
+   <text x="318" y="88" fill="currentColor" font-style="normal" font-size="12.5">+</text>
+   <text x="348" y="89" fill="currentColor">v(t)</text>
+   <text x="378" y="88" fill="currentColor" font-style="normal" font-size="12.5">−</text>
+   <text x="357" y="113" fill="var(--iris)" font-family="Arial" font-style="normal" font-size="10.5">DC Steady State → SHORT (v = 0)</text>
   </g>
  </svg>`,
 
- waveformGuide:`<svg viewBox="0 0 468 134" fill="none">
-  <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".75">
-   <path d="M36 96V18m-3 5 3-5 3 5M36 96h168m-5-3 5 3-5 3"/>
-   <path d="M268 62V18m-3 5 3-5 3 5M268 62h176m-5-3 5 3-5 3M268 62v40"/>
+ waveformGuide:`<svg viewBox="0 0 500 148" fill="none">
+  <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".78">
+   <path d="M40 102V20M40 102h168"/>
+   <path d="M294 66V20M294 66h176M294 66v44"/>
   </g>
-  <path d="M36 96 L92 32 L148 32 L188 96" stroke="var(--blue)" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
-  <text x="64" y="54" font-family="Arial" font-size="10" font-weight="800" fill="var(--good)" transform="rotate(-48 64 54)">+slope</text>
-  <text x="120" y="25" font-family="Arial" font-size="10" font-weight="800" fill="var(--sub)" text-anchor="middle">slope = 0</text>
-  <text x="172" y="56" font-family="Arial" font-size="10" font-weight="800" fill="var(--bad)" transform="rotate(56 172 56)">−slope</text>
-  <text x="116" y="120" font-family="Arial" font-size="11" font-weight="800" fill="var(--blue)" text-anchor="middle">Input v(t) [or i(t)]</text>
+  <g fill="currentColor" opacity=".78">
+   <polygon points="40,15 36.5,23 43.5,23"/><polygon points="213,102 205,98.5 205,105.5"/>
+   <polygon points="294,15 290.5,23 297.5,23"/><polygon points="475,66 467,62.5 467,69.5"/>
+  </g>
+  <path d="M40 102 L100 38 L146 38 L186 102" stroke="var(--blue)" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+  <text x="80" y="51" font-family="Arial" font-size="9.8" font-weight="800" fill="var(--good)" text-anchor="end">+slope</text>
+  <text x="123" y="30" font-family="Arial" font-size="10" font-weight="800" fill="var(--sub)" text-anchor="middle">slope = 0</text>
+  <text x="172" y="62" font-family="Arial" font-size="9.8" font-weight="800" fill="var(--bad)" text-anchor="start">−slope</text>
+  <text x="211" y="115" font-family="Georgia,serif" font-style="italic" font-size="11.5" font-weight="700" fill="var(--sub)">t</text>
+  <text x="122" y="132" font-family="Arial" font-size="11" font-weight="800" fill="var(--blue)" text-anchor="middle">v(t)  [or i(t)]</text>
 
-  <path d="M216 58h36m-6-4 6 4-6 4" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"/>
-  <text x="234" y="48" font-family="Arial" font-size="9.5" font-weight="800" fill="var(--blue)" text-anchor="middle">C·dv/dt</text>
+  <path d="M222 54h52" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="279,54 271,50 271,58" fill="var(--blue)"/>
+  <text x="250" y="45" font-family="Arial" font-size="9.5" font-weight="800" fill="var(--blue)" text-anchor="middle">d/dt (Slope)</text>
 
-  <path d="M268 62 V32 H324 V62 H380 V92 H420 V62" stroke="var(--good)" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
-  <rect x="269" y="33" width="54" height="28" fill="var(--good)" opacity=".14"/>
-  <rect x="381" y="63" width="38" height="28" fill="var(--bad)" opacity=".14"/>
-  <text x="296" y="50" font-family="Arial" font-size="10" font-weight="800" fill="var(--good)" text-anchor="middle">+const</text>
-  <text x="352" y="54" font-family="Arial" font-size="10" font-weight="800" fill="var(--sub)" text-anchor="middle">0</text>
-  <text x="400" y="81" font-family="Arial" font-size="10" font-weight="800" fill="var(--bad)" text-anchor="middle">−const</text>
-  <text x="352" y="120" font-family="Arial" font-size="11" font-weight="800" fill="var(--good)" text-anchor="middle">Derivative = Slope · Integral = Area</text>
+  <path d="M279 78h-52" stroke="var(--iris)" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="222,78 230,74 230,82" fill="var(--iris)"/>
+  <text x="250" y="93" font-family="Arial" font-size="9.5" font-weight="800" fill="var(--iris)" text-anchor="middle">∫ dt (Area)</text>
+
+  <rect x="295" y="37" width="53" height="28" fill="var(--good)" opacity=".15"/>
+  <rect x="403" y="67" width="40" height="28" fill="var(--bad)" opacity=".15"/>
+  <path d="M294 66 V36 H348 V66 H402 V96 H444 V66" stroke="var(--good)" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+  <text x="321" y="54" font-family="Arial" font-size="10" font-weight="800" fill="var(--good)" text-anchor="middle">+const</text>
+  <text x="375" y="56" font-family="Arial" font-size="10" font-weight="800" fill="var(--sub)" text-anchor="middle">0</text>
+  <text x="423" y="85" font-family="Arial" font-size="10" font-weight="800" fill="var(--bad)" text-anchor="middle">−const</text>
+  <text x="476" y="79" font-family="Georgia,serif" font-style="italic" font-size="11.5" font-weight="700" fill="var(--sub)">t</text>
+  <text x="382" y="132" font-family="Arial" font-size="11" font-weight="800" fill="var(--good)" text-anchor="middle">i(t) = C·dv/dt  [or v(t) = L·di/dt]</text>
  </svg>`
 }
 
 const THEVENIN_WALK=[
  {
   label:'فصل الحمل',
-  title:'الخطوة 1: افصل مقاومة الحمل R_L وحدّد الطرفين A و B',
+  title:'الخطوة 1: افصل مقاومة الحمل [[m:R_L]] وحدّد الطرفين [[en:A]] و [[en:B]]',
   svg:'thStep1',
   tiles:[
-   {tag:'الإجراء المطلوب',math:['Remove R_L between terminals A & B']}
+   {tag:'الإجراء العملي قبل الحساب',math:['[[u:Open terminals A & B]][[sep]]R_L [[u:removed]]']}
   ],
-  desc:'شيل مقاومة الحمل [[ltr:R_L]] مؤقتاً من الدائرة وسمّي مكانها طرفين مفتوحين [[ltr:A, B]]. هدفنا نختصر باقي الدائرة كلها لمصدر جهد واحد [[ltr:V_TH]] على التوالي مع مقاومة واحدة [[ltr:R_TH]].'
+  desc:'شيل مقاومة الحمل [[m:R_L]] مؤقتاً من الدائرة وسمّي مكانها طرفين مفتوحين [[en:A, B]]. هدفنا نختصر باقي الدائرة كلها لمصدر جهد واحد [[m:V_TH]] على التوالي مع مقاومة واحدة [[m:R_TH]].'
  },
  {
-  label:'حساب V_TH',
-  title:'الخطوة 2: احسب جهد الدائرة المفتوحة V_TH بين A و B',
+  label:'حساب [[m:V_TH]]',
+  title:'الخطوة 2: احسب جهد الدائرة المفتوحة [[m:V_TH]] بين [[en:A]] و [[en:B]]',
   svg:'thStep2',
   tiles:[
-   {tag:'جهد ثيفينن (بدون حمل)',math:['V_TH = V_oc = V_AB']}
+   {tag:'جهد ثيفينن (بدون حمل)',math:['V_TH = V_oc = V_AB'],sub:'في الرسمة المقابلة لأن [[m:I_R3 = 0]] يكون [[m:V_TH = V_R2]].'}
   ],
-  desc:'سيب الطرفين [[ltr:A, B]] مفتوحين (التيار الخارج = صفر، فأي مقاومة توالي مع الطرف المفتوح زي [[ltr:R_3]] جهدها = صفر). احسب الجهد بين [[ltr:A]] و [[ltr:B]] بـ Voltage Divider أو Nodal أو Mesh أو Superposition.'
+  desc:'سيب الطرفين [[en:A, B]] مفتوحين (التيار الخارج = صفر، فأي مقاومة توالي مع الطرف المفتوح زي [[m:R_3]] جهدها = صفر). احسب الجهد بين [[en:A]] و [[en:B]] بـ [[en:Voltage Divider]] أو [[en:Nodal]] أو [[en:Mesh]] أو [[en:Superposition]].'
  },
  {
-  label:'حساب R_TH',
-  title:'الخطوة 3: احسب المقاومة المكافئة R_TH المنظورة من A و B',
+  label:'حساب [[m:R_TH]]',
+  title:'الخطوة 3: احسب المقاومة المكافئة [[m:R_TH]] المنظورة من [[en:A]] و [[en:B]]',
   svg:'thStep3',
   tiles:[
-   {tag:'الحالة 1 (مصادر مستقلة فقط)',math:['V_S → Short[[gap]]I_S → Open'],sub:'الغي المصادر المستقلة واحسب المقاومة المكافئة بين A و B.'},
-   {tag:'الحالة 2 (فيها مصدر تابع Dependent)',math:['R_TH = [[frac:V_oc|I_sc]] = [[frac:v_t|i_t]]'],sub:'ممنوع تلغي المصدر التابع! احسب تيار القصر I_sc أو وصّل مصدر اختبار [[ltr:v_t = 1 V]].'}
+   {tag:'الحالة 1 (مصادر مستقلة فقط)',math:['V_S → [[u:Short (0 V)]][[sep]]I_S → [[u:Open (0 A)]]'],sub:'الغي المصادر المستقلة واحسب المقاومة المكافئة بين [[en:A]] و [[en:B]].'},
+   {tag:'الحالة 2 (فيها مصدر تابع [[en:Dependent]])',math:['R_TH = [[frac:V_oc|I_sc]] = [[frac:v_t|i_t]]'],sub:'ممنوع تلغي المصدر التابع! احسب تيار القصر [[m:I_sc]] أو وصّل مصدر اختبار [[m:v_t = 1 [[u:V]]]].'}
   ],
   desc:'حدّد الأول هل الدائرة فيها مصدر تابع ولا لأ؛ لو مصادر مستقلة فقط يبقى اختصار مباشر بالتوالي والتوازي، ولو فيه مصدر تابع استخدم القانون الثاني.'
  },
  {
   label:'الدائرة المكافئة',
-  title:'الخطوة 4: ارسم مكافئ ثيفينن وارجع وصّل الحمل R_L',
+  title:'الخطوة 4: ارسم مكافئ ثيفينن وارجع وصّل الحمل [[m:R_L]]',
   svg:'thStep4',
   tiles:[
    {tag:'تيار الحمل',math:['I_L = [[frac:V_TH|R_TH + R_L]]']},
    {tag:'جهد وقدرة الحمل',math:['V_L = V_TH [[pfrac:R_L|R_TH + R_L]]','P_L = I_L² R_L']}
   ],
-  desc:'الدائرة المعقدة كلها اختصرت لـ [[ltr:V_TH]] توالي مع [[ltr:R_TH]] ومعاهم الحمل [[ltr:R_L]]. تقدر تحسب تيار وجهد وقدرة أي حمل في خطوة واحدة.'
+  desc:'الدائرة المعقدة كلها اختصرت لـ [[m:V_TH]] توالي مع [[m:R_TH]] ومعاهم الحمل [[m:R_L]]. تقدر تحسب تيار وجهد وقدرة أي حمل في خطوة واحدة.'
  }
 ]
 
@@ -3613,113 +3726,114 @@ const FORMULA_TABS=[
     t:'الشحنة والتيار والجهد والمقاومة والتوصيل',sub:'Lec 1',
     cols:'cols3',
     tiles:[
-     {tag:'الجهد الكهربائي (Volt)',math:['V = [[frac:W|Q]]']},
-     {tag:'التيار والشحنة (Ampere)',math:['I = [[frac:Q|t]]','i(t) = [[frac:dq|dt]]']},
-     {tag:'الشحنة بالتكامل (Coulomb)',math:['q(t) = [[int:t_0|t|i dt]]']},
-     {tag:'قانون أوم (Ohm’s Law)',math:['V = I R','I = [[frac:V|R]]']},
-     {tag:'التوصيل (Conductance · S)',math:['G = [[frac:1|R]]','R_T = [[frac:1|G_T]]']},
+     {tag:'الجهد الكهربائي ([[en:Volt]])',math:['V = [[frac:W|Q]]']},
+     {tag:'التيار والشحنة ([[en:Ampere]])',math:['I = [[frac:Q|t]]','i(t) = [[frac:dq|dt]]']},
+     {tag:'الشحنة بالتكامل ([[en:Coulomb]])',math:['q(t) = [[int:t_0|t|i dt]]']},
+     {tag:'قانون أوم ([[en:Ohm’s Law]])',math:['V = I R','I = [[frac:V|R]][[sep]]R = [[frac:V|I]]']},
+     {tag:'التوصيل ([[en:Conductance · S]])',math:['G = [[frac:1|R]]','R_T = [[frac:1|G_T]]']},
      {tag:'اتزان القدرة والقدرة الكلية',math:['ΣP = 0','P_T = P_1 + P_2 + … + P_n']}
     ],
-    note:'التيار هو معدل تدفق الشحنة، والجهد هو الطاقة لكل وحدة شحنة، و [[ltr:G]] هي التوصيل الكهربائي ومقلوب المقاومة.'
+    note:'التيار هو معدل تدفق الشحنة، والجهد هو الطاقة لكل وحدة شحنة، و [[m:G]] هي التوصيل الكهربائي ومقلوب المقاومة.'
    },
    {
     t:'القدرة والطاقة الكهربائية',sub:'Lec 1–2',
     cols:'cols3',
     tiles:[
-     {tag:'قوانين القدرة (Watt)',math:['P = V I = I² R = [[frac:V²|R]]']},
-     {tag:'الطاقة الكهربائية (Joule)',math:['W = P · t','w = [[int:t_0|t|p dt]]']},
-     {tag:'تحويلات وحدات هامة',math:['1 kWh = 3.6 MJ','1 hp = 746 W']}
+     {tag:'قوانين القدرة ([[en:Watt]])',math:['P = V I = I² R = [[frac:V²|R]]']},
+     {tag:'الطاقة الكهربائية ([[en:Joule]])',math:['W = P · t','w = [[int:t_0|t|p dt]]']},
+     {tag:'تحويلات وحدات هامة',math:['1 [[u:kWh]] = 3.6 [[u:MJ]]','1 [[u:hp]] = 746 [[u:W]]']}
     ],
-    note:'قاعدة الإشارات (Passive Sign Convention): لو التيار داخل الطرف الموجب (+) يبقى [[ltr:p > 0]] (يمتص قدرة)، ولو خارج من (+) يبقى [[ltr:p < 0]] (يولّد قدرة).'
+    note:'قاعدة الإشارات ([[en:Passive Sign Convention]]): لو التيار داخل الطرف الموجب (+) يبقى [[m:p > 0]] (يمتص قدرة)، ولو خارج من (+) يبقى [[m:p < 0]] (يولّد قدرة).'
    },
    {
     t:'دوائر التوالي ومقسّم الجهد ومصادر الجهد',sub:'Lec 2 & 3',
     svg:'series',
     cols:'cols2',
     tiles:[
-     {tag:'المقاومة الكلية على التوالي',math:['R_T = R_1 + R_2 + … + R_n','R_T = n R'],sub:'القانون الثاني في حالة تساوي n مقاومة.'},
+     {tag:'المقاومة الكلية على التوالي',math:['R_T = R_1 + R_2 + … + R_n','R_T = n R'],sub:'القانون الثاني في حالة تساوي [[m:n]] مقاومة.'},
      {tag:'مصادر الجهد على التوالي',math:['V_tot = V_S1 ± V_S2 ± …'],sub:'نفس القطبية نجمع، والقطبية المعكوسة نطرح.'},
-     {tag:'مقسّم الجهد العادي (Unloaded)',math:['V_x = [[pfrac:R_x|R_T]] V_S'],accent:true},
-     {tag:'مقسّم الجهد مع حمل R_L (Loaded)',math:['V_out = [[pfrac:R_2 ∥ R_L|R_1 + R_2 ∥ R_L]] V_S'],accent:true}
+     {tag:'مقسّم الجهد العادي ([[en:Unloaded]])',math:['V_x = [[pfrac:R_x|R_T]] V_S'],accent:true},
+     {tag:'مقسّم الجهد مع حمل [[m:R_L]] ([[en:Loaded]])',math:['V_out = [[pfrac:R_2 ∥ R_L|R_1 + (R_2 ∥ R_L)]] V_S'],accent:true}
     ],
-    note:'التيار واحد في كل عناصر التوالي: [[ltr:I_T = V_T / R_T = V_x / R_x]].'
+    note:'التيار واحد في كل عناصر التوالي: [[m:I_T = V_T / R_T = V_x / R_x]].'
    },
    {
-    t:'دوائر التوازي وقانونا مقسّم التيار الاثنين (Current Divider)',sub:'Lec 2',
+    t:'دوائر التوازي وقانونا مقسّم التيار الاثنين [[en:(Current Divider)]]',sub:'Lec 2',
     svg:'parallel',
     cols:'cols2',
     tiles:[
-     {tag:'المقاومة المكافئة على التوازي (لأي n)',math:['[[frac:1|R_T]] = [[frac:1|R_1]] + [[frac:1|R_2]] + … + [[frac:1|R_n]]','R_T = [[frac:1|G_1 + G_2 + … + G_n]]']},
-     {tag:'حالات خاصة ومصادر التيار على التوازي',math:['R_T = [[frac:R_1 R_2|R_1 + R_2]][[gap]]R_T = [[frac:R|n]]','I_T = I_1 ± I_2 ± …'],sub:'الأول لمقاومتين فقط، والثاني لـ n مقاومة متساوية، والتيارات حسب اتجاه السهم.'},
-     {tag:'قانون مقسّم التيار الأول (العام لأي عدد فروع n ≥ 2)',math:['I_x = [[pfrac:R_T|R_x]] I_T'],sub:'حيث R_T هي المقاومة المكافئة لكل فروع التوازي معاً.',accent:true},
+     {tag:'المقاومة المكافئة على التوازي (لأي [[m:n]])',math:['[[frac:1|R_T]] = [[frac:1|R_1]] + [[frac:1|R_2]] + … + [[frac:1|R_n]]','R_T = [[frac:1|G_1 + G_2 + … + G_n]]']},
+     {tag:'حالات خاصة ومصادر التيار على التوازي',math:['R_T = [[frac:R_1 R_2|R_1 + R_2]][[sep]]R_T = [[frac:R|n]]','I_T = I_1 ± I_2 ± …'],sub:'الأول لمقاومتين فقط، والثاني لـ [[m:n]] مقاومة متساوية، والتيارات حسب اتجاه السهم.'},
+     {tag:'قانون مقسّم التيار الأول (العام لأي عدد فروع [[m:n ≥ 2]])',math:['I_x = [[pfrac:R_T|R_x]] I_T'],sub:'حيث [[m:R_T]] هي المقاومة المكافئة لكل فروع التوازي معاً.',accent:true},
      {tag:'قانون مقسّم التيار الثاني (الحالة الخاصة لفرعين فقط!)',math:['I_1 = [[pfrac:R_2|R_1 + R_2]] I_T','I_2 = [[pfrac:R_1|R_1 + R_2]] I_T'],sub:'اضرب في المقاومة المقابلة ÷ مجموع المقاومتين.',accent:true}
     ],
-    warn:'⚠️ تنبيه امتحان مهم جداً: قانون الفرعين يشتغل على فرعين اتنين بس! لو عندك 3 فروع أو أكتر لازم تستخدم القانون العام [[ltr:I_x = (R_T / R_x) I_T]] أو تضم باقي الفروع في مقاومة مكافئة الأول.'
+    warn:'⚠️ تنبيه امتحان مهم جداً: قانون الفرعين يشتغل على فرعين اتنين بس! لو عندك 3 فروع أو أكتر لازم تستخدم القانون العام [[m:I_x = (R_T / R_x) I_T]] أو تضم باقي الفروع في مقاومة مكافئة الأول.'
    }
   ]
  },
  {
   id:'f2',
-  label:'كيرشوف وطرق التحليل بالخطوات (3–5)',
+  label:'كيرشوف وطرق التحليل (3–5)',
   cards:[
    {
-    t:'قانونا كيرشوف (KVL & KCL) بالتطبيق العملي',sub:'Lec 3',
+    t:'قانونا كيرشوف [[en:(KVL & KCL)]] بالتطبيق العملي',sub:'Lec 3',
     svg:'kvlKcl',
     cols:'cols2',
     tiles:[
-     {tag:'قانون كيرشوف للجهد (KVL)',math:['ΣV_loop = 0','ΣV_drops = V_S'],accent:true},
-     {tag:'قانون كيرشوف للتيار (KCL)',math:['ΣI_in = ΣI_out','ΣI_node = 0'],accent:true}
+     {tag:'قانون كيرشوف للجهد ([[en:KVL]])',math:['ΣV_loop = 0','ΣV_drops = V_S'],accent:true},
+     {tag:'قانون كيرشوف للتيار ([[en:KCL]])',math:['ΣI_in = ΣI_out','ΣI_node = 0'],accent:true}
     ],
     steps:[
-     'في KVL: امشِ في اتجاه واحد ثابت جوه المسار المغلق (مع أو عكس عقارب الساعة)؛ أول إشارة تقابلك (+ أو −) اكتبها بنفس إشارتها وساوِ المجموع بصفر.',
-     'في KCL: عند أي نقطة التقاء (عقدة)، مجموع التيارات اللي سهمها داخل للعقدة = مجموع التيارات اللي سهمها خارج منها.'
+     'في [[en:KVL]]: امشِ في اتجاه واحد ثابت جوه المسار المغلق (مع أو عكس عقارب الساعة)؛ أول إشارة تقابلك (+ أو −) اكتبها بنفس إشارتها وساوِ المجموع بصفر.',
+     'في [[en:KCL]]: عند أي نقطة التقاء (عقدة)، مجموع التيارات اللي سهمها داخل للعقدة = مجموع التيارات اللي سهمها خارج منها.'
     ]
    },
    {
-    t:'تحويل المصادر (Source Transformation)',sub:'Lec 3',
+    t:'تحويل المصادر [[en:(Source Transformation)]]',sub:'Lec 3',
     svg:'srcTrans',
     cols:'cols2',
     tiles:[
-     {tag:'تحويل مصدر جهد → مصدر تيار',math:['I_S = [[frac:V_S|R_S]]'],sub:'المقاومة R_S تنتقل من التوالي إلى التوازي بنفس القيمة.',accent:true},
-     {tag:'تحويل مصدر تيار → مصدر جهد',math:['V_S = I_S R_S'],sub:'المقاومة R_S تنتقل من التوازي إلى التوالي بنفس القيمة.',accent:true}
+     {tag:'تحويل مصدر جهد ← مصدر تيار',math:['I_S = [[frac:V_S|R_S]]'],sub:'المقاومة [[m:R_S]] تنتقل من التوالي إلى التوازي بنفس القيمة.',accent:true},
+     {tag:'تحويل مصدر تيار ← مصدر جهد',math:['V_S = I_S R_S'],sub:'المقاومة [[m:R_S]] تنتقل من التوازي إلى التوالي بنفس القيمة.',accent:true}
     ],
     warn:'⚠️ اتجاه سهم مصدر التيار دايماً بيشير ناحية الطرف الموجب (+) لمصدر الجهد. ممنوع التحويل لو المقاومة مش توالي مع الجهد أو مش توازي مع التيار.'
    },
    {
-    t:'مبدأ التراكب (Superposition) خطوة بخطوة',sub:'Lec 3–4',
+    t:'مبدأ التراكب [[en:(Superposition)]] خطوة بخطوة',sub:'Lec 3–4',
     svg:'superpos',
     cols:'cols3',
     tiles:[
-     {tag:'إلغاء مصدر الجهد المستقل',math:['V_S → Short (0 V)']},
-     {tag:'إلغاء مصدر التيار المستقل',math:['I_S → Open (0 A)']},
+     {tag:'إلغاء مصدر الجهد المستقل',math:['V_S → [[u:Short (0 V)]]']},
+     {tag:'إلغاء مصدر التيار المستقل',math:['I_S → [[u:Open (0 A)]]']},
      {tag:'الجمع الجبري في النهاية',math:['I = I′ ± I″ ± …','V = V′ ± V″ ± …'],accent:true}
     ],
     steps:[
-     'سيب مصدر مستقل واحد بس شغّال، واستبدل باقي المصادر المستقلة بمقاومتها الداخلية (جهد → Short، تيار → Open).',
-     'المصادر التابعة (Dependent Sources زي [[ltr:2 v_x]] أو [[ltr:4 i_x]]) بتفضل شغّالة في كل الخطوات وممنوع تلغيها أبداً!',
+     'سيب مصدر مستقل واحد بس شغّال، واستبدل باقي المصادر المستقلة بمقاومتها الداخلية (جهد ← [[en:Short]]، تيار ← [[en:Open]]).',
+     'المصادر التابعة ([[en:Dependent Sources]] زي [[m:2 v_x]] أو [[m:4 i_x]]) بتفضل شغّالة في كل الخطوات وممنوع تلغيها أبداً!',
      'احسب التيار أو الجهد المطلوب لكل مصدر مستقل لوحده، وبعدين اجمعهم جبرياً حسب الاتجاه (نفس الاتجاه جمع، عكس الاتجاه طرح).'
     ],
-    warn:'⚠️ ممنوع تستخدم التراكب مباشرة على القدرة P لأن العلاقة تربيعية ([[ltr:P = I² R]])! احسب التيار أو الجهد الكلي الأول ثم احسب القدرة.'
+    warn:'⚠️ ممنوع تستخدم التراكب مباشرة على القدرة [[m:P]] لأن العلاقة تربيعية ([[m:P = I² R]])! احسب التيار أو الجهد الكلي الأول ثم احسب القدرة.'
    },
    {
-    t:'تحليل الحلقات (Mesh / Loop) وتحليل العقد (Nodal Analysis)',sub:'Lec 4–5',
+    t:'تحليل الفروع والحلقات والعقد [[en:(Branch / Mesh / Nodal)]]',sub:'Lec 4–5',
     svg:'meshNodal',
     cols:'cols2',
     tiles:[
-     {tag:'القاعدة السريعة لـ Mesh (Lec 4 p.8 & Lec 5 p.12)',math:['(ΣR_loop) I_loop − (R_shared) I_adj = ΣV_source','(R_1 + R_2) I_A − R_2 I_B = V_S1'],sub:'تيار المقاومة المشتركة بين حلقتين = الفرق بين تياريهما.',accent:true},
-     {tag:'معادلة العقدة لـ Nodal (KCL بجهود العقد)',math:['[[frac:V_A − V_S1|R_1]] + [[frac:V_A|R_2]] + [[frac:V_A − V_S2|R_3]] = 0','I_branch = [[frac:V_start − V_end|R]]'],sub:'اختار عقدة Reference = 0 V وطبق KCL عند كل عقدة مجهولة.',accent:true}
+     {tag:'القاعدة السريعة لـ [[en:Mesh / Loop]] ([[en:Lec 4 p.8 & Lec 5 p.12]])',math:['(ΣR_loop) I_loop − (R_shared) I_adj = ΣV_source','(R_1 + R_2) I_A − R_2 I_B = V_S1','−R_2 I_A + (R_2 + R_3) I_B = −V_S2'],sub:'تيار المقاومة المشتركة بين حلقتين بنفس الاتجاه = الفرق بين تياريهما.',accent:true},
+     {tag:'معادلة العقدة لـ [[en:Nodal Analysis]] ([[en:KCL]] بجهود العقد)',math:['[[frac:V_A − V_S1|R_1]] + [[frac:V_A|R_2]] + [[frac:V_A − V_S2|R_3]] = 0','I_branch = [[frac:V_start − V_end|R]]'],sub:'اختار عقدة مرجع [[m:Ref = 0 [[u:V]]]] وطبق [[en:KCL]] عند كل عقدة مجهولة.',accent:true}
     ],
     steps:[
-     'Mesh / Loop: افرض كل تيارات الحلقات في نفس الاتجاه (كلهم CCW أو كلهم CW) واكتب KVL لكل حلقة. لو فيه مصدر تيار مشترك بين حلقتين ← اعمل Supermesh (KVL للمحيط الخارجي + معادلة القيد لمصدر التيار).',
-     'Nodal Analysis: اختار عقدة المرجع (Ground = 0 V) عند أكتر عقدة متصلة بفروع أو بطرف مصدر جهد. لو فيه مصدر جهد بين عقدتين مجهولتين ← اعمل Supernode (KCL للعقدتين معاً + معادلة القيد [[ltr:V_1 − V_2 = V_S]]).',
-     'المصادر التابعة (VCVS / CCVS / VCCS / CCCS): اكتب معادلة إضافية تعبّر فيها عن متغير التحكم ([[ltr:v_x]] أو [[ltr:i_x]]) بدلالة تيارات الحلقات أو جهود العقد قبل حل المعادلات.'
+     '[[en:Branch Current]] ([[en:Lec 4 p.5]]): افرض تيار لكل فرع وحدّد قطبية كل مقاومة، ثم اكتب معادلات [[en:KVL]] للحلقات + [[en:KCL]] للعقد وحلهم معاً.',
+     '[[en:Mesh / Loop]]: افرض كل تيارات الحلقات في نفس الاتجاه (كلهم [[en:CW]] أو كلهم [[en:CCW]]) واكتب [[en:KVL]] لكل حلقة. لو فيه مصدر تيار مشترك بين حلقتين ← اعمل [[en:Supermesh]] ([[en:KVL]] للمحيط الخارجي + معادلة القيد لمصدر التيار).',
+     '[[en:Nodal Analysis]]: اختار عقدة المرجع ([[en:Ground = 0 V]]) عند أكتر عقدة متصلة بفروع أو بطرف مصدر جهد. لو فيه مصدر جهد بين عقدتين مجهولتين ← اعمل [[en:Supernode]] ([[en:KCL]] للعقدتين معاً + معادلة القيد [[m:V_1 − V_2 = V_S]]).',
+     'المصادر التابعة ([[en:VCVS / CCVS / VCCS / CCCS]]): اكتب معادلة إضافية تعبّر فيها عن متغير التحكم ([[m:v_x]] أو [[m:i_x]]) بدلالة تيارات الحلقات أو جهود العقد قبل حل المعادلات.'
     ]
    }
   ]
  },
  {
   id:'f3',
-  label:'ثيفينن ونورتن و Δ–Y (6–7)',
+  label:'ثيفينن ونورتن و [[en:Δ ↔ Y]] (6–7)',
   walkthrough:THEVENIN_WALK,
   cards:[
    {
@@ -3727,88 +3841,88 @@ const FORMULA_TABS=[
     svg:'norton',
     cols:'cols3',
     tiles:[
-     {tag:'تيار ومقاومة نورتن',math:['I_N = I_sc','R_N = R_TH'],sub:'I_sc هو تيار السلك المقصور بين A و B.'},
+     {tag:'تيار ومقاومة نورتن',math:['I_N = I_sc','R_N = R_TH'],sub:'[[m:I_sc]] هو تيار السلك المقصور بين [[en:A]] و [[en:B]].'},
      {tag:'التحويل بين ثيفينن ونورتن',math:['V_TH = I_N R_N','I_N = [[frac:V_TH|R_TH]]'],accent:true},
-     {tag:'تيار الحمل بعد توصيل R_L',math:['I_L = [[pfrac:R_N|R_N + R_L]] I_N'],accent:true}
+     {tag:'تيار الحمل بعد توصيل [[m:R_L]]',math:['I_L = [[pfrac:R_N|R_N + R_L]] I_N'],accent:true}
     ],
     steps:[
-     'افصل الحمل [[ltr:R_L]] ووصّل الطرفين [[ltr:A, B]] بسلك مباشر (Short Circuit) ← التيار اللي يمر في السلك ده هو [[ltr:I_N]].',
-     'احسب [[ltr:R_N]] بنفس طريقة [[ltr:R_TH]] بالظبط (لو فيه مصادر تابعة: احسب [[ltr:V_oc]] و [[ltr:I_sc]] واقسم [[ltr:R_N = V_oc / I_sc]]).',
-     'وصّل [[ltr:I_N]] توازي مع [[ltr:R_N]] وارجع وصّل [[ltr:R_L]] وهات تيار الحمل بـ Current Divider.'
+     'افصل الحمل [[m:R_L]] ووصّل الطرفين [[en:A, B]] بسلك مباشر ([[en:Short Circuit]]) ← التيار اللي يمر في السلك ده هو [[m:I_N]].',
+     'احسب [[m:R_N]] بنفس طريقة [[m:R_TH]] بالظبط؛ ولو فيه مصادر تابعة احسب [[m:V_oc]] و [[m:I_sc]] ثم اقسم [[m:R_N = V_oc / I_sc]].',
+     'وصّل [[m:I_N]] توازي مع [[m:R_N]] وارجع وصّل [[m:R_L]] وهات تيار الحمل بـ [[en:Current Divider]].'
     ]
    },
    {
-    t:'أقصى نقل للقدرة (Maximum Power Transfer)',sub:'Lec 7',
+    t:'أقصى نقل للقدرة [[en:(Maximum Power Transfer)]]',sub:'Lec 7 p.5–9',
     svg:'maxPower',
     cols:'cols3',
     tiles:[
-     {tag:'شرط أقصى قدرة للحمل',math:['R_L = R_TH'],accent:true},
-     {tag:'قيمة أقصى قدرة منقولة',math:['P_max = [[frac:V_TH²|4 R_TH]] = [[frac:I_N² R_N|4]]'],accent:true},
-     {tag:'نسبة القدرة المنقولة للحمل',math:['η = [[frac:P_L|P_source]] × 100%']}
+     {tag:'شرط أقصى قدرة وقدرة أي حمل',math:['R_L = R_TH','P_L = [[pfrac:V_TH|R_L + R_TH]]² R_L'],accent:true},
+     {tag:'قيمة أقصى قدرة منقولة',math:['P_max = [[frac:V_TH²|4 R_TH]]','P_max = [[frac:I_N² R_N|4]]'],accent:true},
+     {tag:'نسبة القدرة المنقولة للحمل',math:['η = [[frac:P_L|P_source]] × 100%'],sub:'احسب [[m:P_source]] من الدائرة الأصلية بعد توصيل [[m:R_L]].'}
     ],
     steps:[
-     'افصل مقاومة الحمل المتغيرة [[ltr:R_L]] وهات مكافئ ثيفينن ([[ltr:V_TH, R_TH]]) لباقي الدائرة.',
-     'قيمة الحمل اللي تحقق أقصى قدرة هي [[ltr:R_L = R_TH]] مباشرة، وعوّض في قانون [[ltr:P_max]]. ولو طلب النسبة المئوية احسب قدرة المصدر الأصلي بعد توصيل [[ltr:R_L]].'
+     'افصل مقاومة الحمل المتغيرة [[m:R_L]] وهات مكافئ ثيفينن ([[m:V_TH]], [[m:R_TH]]) لباقي الدائرة.',
+     'قيمة الحمل اللي تحقق أقصى قدرة هي [[m:R_L = R_TH]] مباشرة، وعوّض في قانون [[m:P_max]]. ولو طلب النسبة المئوية احسب قدرة المصدر الأصلي بعد توصيل [[m:R_L]].'
     ]
    },
    {
-    t:'تحويل دلتا ونجمة (Δ ↔ Y) لحل دوائر الجسر (Bridge)',sub:'Lec 7',
+    t:'تحويل دلتا ونجمة ([[en:Δ ↔ Y]]) لحل دوائر الجسر ([[en:Bridge]])',sub:'Lec 7 p.10–14',
     svg:'deltaWye',
     cols:'cols2',
     tiles:[
-     {tag:'تحويل [[ltr:Δ → Y]] (ضرب المجاورين ÷ مجموع الدلتا)',math:['R_1 = [[frac:R_A R_C|R_A + R_B + R_C]]','R_2 = [[frac:R_B R_C|R_A + R_B + R_C]]','R_3 = [[frac:R_A R_B|R_A + R_B + R_C]]','R_Y = [[frac:R_Δ|3]]'],sub:'القانون الأخير في حالة تساوي الثلاث مقاومات.',accent:true},
-     {tag:'تحويل [[ltr:Y → Δ]] (مجموع حواصل الضرب الثنائية ÷ المقابل)',math:['R_A = [[frac:R_1 R_2 + R_1 R_3 + R_2 R_3|R_2]]','R_B = [[frac:R_1 R_2 + R_1 R_3 + R_2 R_3|R_1]]','R_C = [[frac:R_1 R_2 + R_1 R_3 + R_2 R_3|R_3]]','R_Δ = 3 R_Y'],sub:'القانون الأخير في حالة تساوي الثلاث مقاومات.',accent:true}
+     {tag:'تحويل دلتا إلى نجمة [[en:Δ → Y]] (ضرب المجاورين ÷ مجموع الدلتا)',math:['R_1 = [[frac:R_A R_C|R_A + R_B + R_C]]','R_2 = [[frac:R_B R_C|R_A + R_B + R_C]]','R_3 = [[frac:R_A R_B|R_A + R_B + R_C]]','R_Y = [[frac:R_Δ|3]]'],sub:'القانون الأخير في حالة تساوي المقاومات الثلاث.',accent:true},
+     {tag:'تحويل نجمة إلى دلتا [[en:Y → Δ]] (مجموع حواصل الضرب الثنائية ÷ المقابل)',math:['R_A = [[frac:R_1 R_2 + R_1 R_3 + R_2 R_3|R_2]]','R_B = [[frac:R_1 R_2 + R_1 R_3 + R_2 R_3|R_1]]','R_C = [[frac:R_1 R_2 + R_1 R_3 + R_2 R_3|R_3]]','R_Δ = 3 R_Y'],sub:'القانون الأخير في حالة تساوي المقاومات الثلاث.',accent:true}
     ],
-    tip:'✓ طريقة استخدامه في الـ Bridge: حوّل المثلث (Δ) السفلي أو العلوي إلى نجمة (Y)، فالدائرة تتحول فوراً لتوالي وتوازي عادي جداً!'
+    tip:'✓ طريقة استخدامه في الـ [[en:Bridge]]: حوّل المثلث ([[en:Δ]]) السفلي أو العلوي إلى نجمة ([[en:Y]])، فالدائرة تتحول فوراً لتوالي وتوازي عادي جداً!'
    }
   ]
  },
  {
   id:'f4',
-  label:'المكثفات والملفات 100% (9 + شيت 8)',
+  label:'المكثفات والملفات (9 + شيت 8)',
   cards:[
    {
-    t:'المكثف (Capacitor) والملف (Inductor) — القوانين الأساسية وسلوك DC',sub:'Lec 9 p.5, 17, 23, 25',
+    t:'المكثف ([[en:Capacitor]]) والملف ([[en:Inductor]]) — القوانين الأساسية وسلوك [[en:DC]]',sub:'Lec 9 p.5, 17, 23, 25',
     svg:'capInd',
     cols:'cols2',
     tiles:[
-     {tag:'الشحنة والسعة للمكثف (Farad · F)',math:['Q = C V','C = [[frac:Q|V]][[gap]]V = [[frac:Q|C]]']},
+     {tag:'الشحنة والسعة للمكثف ([[en:Farad · F]])',math:['Q = C V','C = [[frac:Q|V]][[sep]]V = [[frac:Q|C]]']},
      {tag:'علاقة التيار والجهد في المكثف',math:['i(t) = C [[frac:dv|dt]]','v(t) = [[frac:1|C]] [[int:t_0|t|i(τ) dτ]] + v(t_0)'],accent:true},
      {tag:'قدرة وطاقة المكثف (المجال الكهربي)',math:['p(t) = v i = C v [[frac:dv|dt]]','w_C(t) = [[frac:1|2]] C v²(t)']},
-     {tag:'علاقة الجهد والتيار في الملف (Henry · H)',math:['v(t) = L [[frac:di|dt]]','i(t) = [[frac:1|L]] [[int:t_0|t|v(τ) dτ]] + i(t_0)'],accent:true},
+     {tag:'علاقة الجهد والتيار في الملف ([[en:Henry · H]])',math:['v(t) = L [[frac:di|dt]]','i(t) = [[frac:1|L]] [[int:t_0|t|v(τ) dτ]] + i(t_0)'],accent:true},
      {tag:'قدرة وطاقة الملف (المجال المغناطيسي)',math:['p(t) = v i = L i [[frac:di|dt]]','w_L(t) = [[frac:1|2]] L i²(t)']},
-     {tag:'القانون الفيزيائي للملف (Lec 9 p.23)',math:['L = [[frac:N² μ A|l]]'],sub:'N: عدد اللفات · μ: النفاذية · A: المساحة · l: طول القلب.'}
+     {tag:'القانون الفيزيائي للملف ([[en:Lec 9 p.23]])',math:['L = [[frac:N² μ A|ℓ]]'],sub:'[[m:N]]: عدد اللفات · [[m:μ]]: النفاذية · [[m:A]]: مساحة المقطع · [[m:ℓ]]: طول القلب.'}
     ],
-    warn:'⚠️ قاعدتين ذهبيتين في الفيزياء والامتحان: (1) جهد المكثف [[ltr:v_C(t)]] لا يمكن أن يتغير لحظياً (متصل دائماً)؛ (2) تيار الملف [[ltr:i_L(t)]] لا يمكن أن يتغير لحظياً (متصل دائماً).'
+    warn:'⚠️ قاعدتين ذهبيتين في الفيزياء والامتحان: (1) جهد المكثف [[m:v_C(t)]] لا يتغير لحظياً أبداً (بينما تياره [[m:i_C]] يمكن أن يقفز)؛ (2) تيار الملف [[m:i_L(t)]] لا يتغير لحظياً أبداً (بينما جهده [[m:v_L]] يمكن أن يقفز — [[en:Lec 9 p.22]]).'
    },
    {
     t:'توصيل المكثفات (توالي وتوازي) + مقسّم جهد المكثفات',sub:'Lec 9 p.6–11',
     cols:'cols3',
     tiles:[
-     {tag:'المكثفات على التوالي (عكس المقاومات)',math:['[[frac:1|C_T]] = [[frac:1|C_1]] + [[frac:1|C_2]] + … + [[frac:1|C_n]]','C_T = [[frac:C_1 C_2|C_1 + C_2]][[gap]]C_T = [[frac:C|n]]'],sub:'نفس الشحنة Q في كل مكثف. (الثاني لمكثفين، الثالث لمتساويين).'},
+     {tag:'المكثفات على التوالي (عكس المقاومات)',math:['[[frac:1|C_T]] = [[frac:1|C_1]] + [[frac:1|C_2]] + … + [[frac:1|C_n]]','C_T = [[frac:C_1 C_2|C_1 + C_2]][[sep]]C_T = [[frac:C|n]]'],sub:'نفس الشحنة [[m:Q_T = Q_1 = … = Q_n]] والجهد يتقسم على كل مكثف.'},
      {tag:'مقسّم الجهد على مكثفات التوالي (مهم!)',math:['V_x = [[pfrac:C_T|C_x]] V_T'],sub:'المكثف الأصغر سعة بياخد الجهد الأكبر!',accent:true},
-     {tag:'المكثفات على التوازي (جمع مباشر)',math:['C_T = C_1 + C_2 + … + C_n','C_T = n C'],sub:'نفس الجهد V على كل مكثف.'}
+     {tag:'المكثفات على التوازي (جمع مباشر)',math:['C_T = C_1 + C_2 + … + C_n','C_T = n C'],sub:'نفس الجهد [[m:V_T = V_1 = … = V_n]] والشحنة الكلية [[m:Q_T = ΣQ]].'}
     ]
    },
    {
-    t:'توصيل الملفات + الثوابت الزمنية + الشحن الثابت DC',sub:'Lec 9 p.16, 18, 24–27',
+    t:'توصيل الملفات + الثوابت الزمنية + الشحن الثابت [[en:DC]]',sub:'Lec 9 p.16, 18, 24–27',
     cols:'cols3',
     tiles:[
-     {tag:'توصيل الملفات (نفس قواعد المقاومات)',math:['L_T = L_1 + L_2 + … + L_n','[[frac:1|L_T]] = [[frac:1|L_1]] + [[frac:1|L_2]] + … + [[frac:1|L_n]]'],sub:'التوالي جمع مباشر (أو nL)، والتوازي مقلوب (أو حاصل الضرب ÷ المجموع لملفين).'},
-     {tag:'الثوابت الزمنية (RC & RL Time Constant)',math:['τ_RC = R C','τ_RL = [[frac:L|R]]'],sub:'الوحدة ثانية (s). مثلاً [[ltr:MΩ × μF = s]] و [[ltr:mH ÷ kΩ = μs]].',accent:true},
-     {tag:'الشحن بمصدر ثابت عند t = 0 (Lec 9 p.27)',math:['V_C(t) = [[frac:I_DC|C]] t + V_C(0)','I_L(t) = [[frac:V_DC|L]] t + I_L(0)'],sub:'الأول مكثف مع تيار ثابت I_DC، والثاني ملف مع جهد ثابت V_DC.'}
+     {tag:'توصيل الملفات (نفس قواعد المقاومات)',math:['L_T = L_1 + L_2 + … + L_n','[[frac:1|L_T]] = [[frac:1|L_1]] + [[frac:1|L_2]] + … + [[frac:1|L_n]]'],sub:'التوالي جمع مباشر (أو [[m:n L]])، والتوازي مقلوب (أو [[m:L_1 L_2 / (L_1 + L_2)]] لملفين).'},
+     {tag:'الثوابت الزمنية ([[en:RC & RL Time Constant]])',math:['τ_RC = R C','τ_RL = [[frac:L|R]]'],sub:'الوحدة ثانية ([[en:s]]). مثال: [[m:1 [[u:MΩ]] × 1 [[u:μF]] = 1 [[u:s]]]] و [[m:1 [[u:mH]] ÷ 1 [[u:kΩ]] = 1 [[u:μs]]]].',accent:true},
+     {tag:'الشحن بمصدر ثابت عند [[m:t = 0]] ([[en:Lec 9 p.27]])',math:['V_C(t) = [[frac:I_DC|C]] t + V_C(0)','I_L(t) = [[frac:V_DC|L]] t + I_L(0)'],sub:'الأول مكثف مع تيار ثابت [[m:I_DC]]، والثاني ملف مع جهد ثابت [[m:V_DC]].'}
     ],
-    tip:'✓ مسائل DC Steady State (زي Lec 9 p.25): استبدل كل مكثف بـ Open Circuit ([[ltr:i_C = 0]]) وكل ملف بـ Short Circuit ([[ltr:v_L = 0]])، وبعدين حل الدائرة عادي وهات الطاقة [[ltr:w_C = ½ C v²]] و [[ltr:w_L = ½ L i²]].'
+    tip:'✓ مسائل [[en:DC Steady State]] (زي [[en:Lec 9 p.25]]): استبدل كل مكثف بـ [[en:Open Circuit]] ([[m:i_C = 0]]) وكل ملف بـ [[en:Short Circuit]] ([[m:v_L = 0]])، وبعدين حل الدائرة عادي وهات الطاقة [[m:w_C = [[frac:1|2]] C v²]] و [[m:w_L = [[frac:1|2]] L i²]].'
    },
    {
-    t:'طريقة حل مسائل الموجات مع الزمن (Waveforms) — وهل محتاجة رسم؟',sub:'Lec 9 p.14, 21–22 & Sheet 8',
+    t:'طريقة حل مسائل الموجات مع الزمن ([[en:Waveforms]]) — وهل محتاجة رسم؟',sub:'Lec 9 p.14, 21–22 & Sheet 8',
     svg:'waveformGuide',
     steps:[
-     'هل محتاجة رسم؟ نعم! مسائل المحاضرة 9 وشيت 8 بتطلب صراحةً (Sketch / Plot) رسم موجات [[ltr:v(t), i(t), p(t), w(t)]] تحت بعض على نفس محور الزمن، وكمان الرسم بيخلّيك تشوف الميل والمساحة والاتصال بعينك من غير ما تغلط في الإشارات.',
-     'الخطوة 1 (قسّم الحل فترات زمنية Piecewise): اكتب معادلة كل فترة لوحدها (مثلاً [[ltr:0 ≤ t < 1]] ثم [[ltr:1 ≤ t < 3]] ثم [[ltr:3 ≤ t < 4]]).',
-     'الخطوة 2 (لو مطلوب تفاضل مثل [[ltr:i = C dv/dt]] أو [[ltr:v = L di/dt]]): فاضل معادلة كل فترة أو احسب ميل الخط [[ltr:Δy / Δt]] واضربه في [[ltr:C]] أو [[ltr:L]]. الخط المائل بيطلع رقم ثابت أفقي، والخط الأفقي تفاضله = صفر.',
-     'الخطوة 3 (لو مطلوب تكامل مثل [[ltr:v = (1/C)∫i dt + v(t_0)]] أو [[ltr:i = (1/L)∫v dt + i(t_0)]]): كامل كل فترة من بدايتها [[ltr:t_0]] إلى [[ltr:t]]، ولازم تجمع قيمة نهاية الفترة اللي قبلها ([[ltr:v(t_0)]] أو [[ltr:i(t_0)]]) عشان جهد المكثف وتيار الملف يفضلوا متصلين بدون قفزة!',
-     'الخطوة 4 (القدرة والطاقة والتخزين/التفريغ): احسب [[ltr:p(t) = v(t)·i(t)]] و [[ltr:w_C = ½ C v²]] أو [[ltr:w_L = ½ L i²]]. لو [[ltr:p(t) > 0]] ← العنصر بيخزّن طاقة (Storing)، ولو [[ltr:p(t) < 0]] ← بيفرّغ طاقة (Delivering).'
+     'هل محتاجة رسم؟ نعم! مسائل المحاضرة 9 وشيت 8 بتطلب صراحةً ([[en:Sketch / Plot]]) رسم موجات [[m:v(t), i(t), p(t), w(t)]] تحت بعض على نفس محور الزمن، وكمان الرسم بيخلّيك تشوف الميل والمساحة والاتصال بعينك من غير ما تغلط في الإشارات.',
+     'الخطوة 1 (قسّم الحل فترات زمنية [[en:Piecewise]]): اكتب معادلة كل فترة لوحدها، مثلاً [[m:0 ≤ t < 1]] ثم [[m:1 ≤ t < 3]] ثم [[m:3 ≤ t < 4]].',
+     'الخطوة 2 (لو مطلوب تفاضل زي [[m:i = C dv/dt]] أو [[m:v = L di/dt]]): فاضل معادلة كل فترة أو احسب ميل الخط [[m:Δy / Δt]] واضربه في [[m:C]] أو [[m:L]]. الخط المائل بيطلع رقم ثابت أفقي، والخط الأفقي تفاضله = صفر.',
+     'الخطوة 3 (لو مطلوب تكامل زي [[m:v = (1/C) ∫ i dt + v(t_0)]] أو [[m:i = (1/L) ∫ v dt + i(t_0)]]): كامل كل فترة من بدايتها [[m:t_0]] إلى [[m:t]]، ولازم تجمع قيمة نهاية الفترة اللي قبلها ([[m:v(t_0)]] أو [[m:i(t_0)]]) عشان جهد المكثف وتيار الملف يفضلوا متصلين بدون قفزة!',
+     'الخطوة 4 (القدرة والطاقة والتخزين/التفريغ): احسب [[m:p(t) = v(t)·i(t)]] و [[m:w_C = [[frac:1|2]] C v²]] أو [[m:w_L = [[frac:1|2]] L i²]]. لو [[m:p(t) > 0]] ← العنصر بيخزّن طاقة ([[en:Storing]])، ولو [[m:p(t) < 0]] ← بيفرّغ طاقة ([[en:Delivering]]).'
     ],
     tip:'✓ قاعدة للتحقق السريع في شيت 8: لو التيار رجع للصفر في مكثف وموجته كلها موجبة (زي المثلث الموجب)، بتفضل فيه شحنة متراكمة فجهد المكثف بيفضل ثابت بقيمة موجبة بعد انتهاء النبضة!'
    }
@@ -3817,14 +3931,73 @@ const FORMULA_TABS=[
 ]
 
 let activeFormulaTab='f1',walkIdx=0,walkAuto=null
+const FM_SUB_RM=/^(?:[0-9]+|TH|Th|IN|OUT|eq|AB|BC|CD|AC|BD|Δ|φ|RC|RL|max|oc|sc|loop|in|out|node|series|parallel|Y|T|S|S1|S2|L|N|C|R|R1|R2|R3|A|B|tot|adj|branch|source|start|end|ind|DC|drops|loaded|unloaded|shared)$/
+const MPAREN_L='<svg class="mpSvg" viewBox="0 0 8 36" preserveAspectRatio="none" aria-hidden="true"><path d="M7.2 1.2 C2.2 7 2.2 29 7.2 34.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
+const MPAREN_R='<svg class="mpSvg" viewBox="0 0 8 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0.8 1.2 C5.8 7 5.8 29 0.8 34.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
+
+function fmSubHtml(sub){
+ return FM_SUB_RM.test(sub)?'<sub class="mrm">'+sub+'</sub>':'<sub><i>'+sub+'</i></sub>'
+}
+function fmtFormulaMath(raw){
+ let s=String(raw||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const stash=[],hold=h=>(stash.push(h),'\uE000'+(stash.length-1)+'\uE001')
+ // 1. Upright text / unit spans [[u:...]]
+ s=s.replace(/\[\[u:([^\]]+)\]\]/g,(_,u)=>hold('<span class="fmunit">'+u+'</span>'))
+ // 2. Integrals, stacked fractions, and stretchy vector-paren fractions (with optional top-right ²)
+ s=s.replace(/\[\[int:([^|\]]+)\|([^|\]]+)\|([^\]]+)\]\]/g,(_,lo,hi,body)=>hold('<span class="mint" dir="ltr"><span class="mint-op"><span class="mint-hi">'+fmtFormulaMath(hi)+'</span><span class="mint-sym">∫</span><span class="mint-lo">'+fmtFormulaMath(lo)+'</span></span><span class="mint-body">'+fmtFormulaMath(body)+'</span></span>'))
+ s=s.replace(/\[\[pfrac:([^|\]]+)\|([^\]]+)\]\]²/g,(_,num,den)=>hold('<span class="mpfrac" dir="ltr">'+MPAREN_L+'<span class="mfrac"><span class="mnum">'+fmtFormulaMath(num)+'</span><span class="mden">'+fmtFormulaMath(den)+'</span></span>'+MPAREN_R+'<sup class="mpExp">2</sup></span>'))
+ s=s.replace(/\[\[frac:([^|\]]+)\|([^\]]+)\]\]/g,(_,num,den)=>hold('<span class="mfrac" dir="ltr"><span class="mnum">'+fmtFormulaMath(num)+'</span><span class="mden">'+fmtFormulaMath(den)+'</span></span>'))
+ s=s.replace(/\[\[pfrac:([^|\]]+)\|([^\]]+)\]\]/g,(_,num,den)=>hold('<span class="mpfrac" dir="ltr">'+MPAREN_L+'<span class="mfrac"><span class="mnum">'+fmtFormulaMath(num)+'</span><span class="mden">'+fmtFormulaMath(den)+'</span></span>'+MPAREN_R+'</span>'))
+ // 3. Symbol with BOTH subscript and ² (e.g., V_TH², I_L², I_N²)
+ s=s.replace(/([A-Za-zτ])_([A-Za-z0-9Δφ]+)²/g,(_,v,sub)=>hold('<span class="fmsym"><i class="fmvar">'+v+'</i><span class="fmss"><span class="fmsup">2</span><span class="fmsub'+(FM_SUB_RM.test(sub)?'':' it')+'">'+sub+'</span></span></span>'))
+ // 4. Differentials (dq, dt, dv, di, dτ) — handle non-ASCII τ cleanly
+ s=s.replace(/(?<![A-Za-z])d([qvtiτ])(?![A-Za-z])/g,(_,v)=>hold('<i class="fmvar">d'+v+'</i>'))
+ // 5. Functions with subscript or plain arg like v_C(t), w_C(t), V_C(0), v(t_0), i(τ)
+ s=s.replace(/([A-Za-zτ])_([A-Za-z0-9Δφ]+)/g,(_,v,sub)=>hold('<span class="fmsym"><i class="fmvar">'+v+'</i>'+fmSubHtml(sub)+'</span>'))
+ // 6. Prime marks on variables (I′, I″, V′, V″)
+ s=s.replace(/\b([A-Za-z])(″|′)/g,(_,v,pr)=>hold('<span class="fmsym"><i class="fmvar">'+v+'</i>'+pr+'</span>'))
+ // 7. Any variable followed by ² (e.g., I², V², N², v², i²)
+ s=s.replace(/\b([A-Za-zℓ])²/g,(_,v)=>hold('<span class="fmsym"><i class="fmvar">'+v+'</i><sup>2</sup></span>'))
+ // 8. Remaining standalone ² (e.g. after pfrac)
+ s=s.replace(/²/g,()=>hold('<span class="fmsym"><sup>2</sup></span>'))
+ // 9. Single-letter math variables (V, I, R, G, P, W, Q, C, L, N, A, n, t, v, i, p, w, q, x, k, ℓ, τ, Δy, Ref)
+ s=s.replace(/\bRef\b/g,()=>hold('<span class="fmunit">Ref</span>'))
+ s=s.replace(/Δ([ytvix])/g,(_,v)=>hold('<span class="fmsym">Δ<i class="fmvar">'+v+'</i></span>'))
+ s=s.replace(/(?<![A-Za-z0-9\uE000])([A-Za-zℓτ])(?![A-Za-z0-9\uE001])/g,(_,v)=>hold('<i class="fmvar">'+v+'</i>'))
+ return s.replace(/\uE000(\d+)\uE001/g,(_,idx)=>stash[+idx])
+}
 function fmtRichMath(txt){
- return String(txt||'').replace(/\[\[ltr:([^\]]+)\]\]/g,(_,inner)=>'<bdi dir="ltr" class="mchip">'+styleInlineMath(inner)+'</bdi>')
-  .split(/(<bdi dir="ltr" class="mchip">[\s\S]*?<\/bdi>)/g)
-  .map((part,i)=>i%2?part:styleInlineMath(part)).join('')
+ const stash=[],hold=h=>(stash.push(h),'\uE000'+(stash.length-1)+'\uE001')
+ // Support nested [[frac:...]] inside [[m:...]] by balanced bracket scan
+ let s=String(txt||'')
+ let out='',pos=0
+ while(pos<s.length){
+  const mIdx=s.indexOf('[[m:',pos),eIdx=s.indexOf('[[en:',pos)
+  let next=-1,kind=''
+  if(mIdx!==-1&&(eIdx===-1||mIdx<eIdx)){next=mIdx;kind='m'}
+  else if(eIdx!==-1){next=eIdx;kind='en'}
+  if(next===-1){out+=s.slice(pos);break}
+  out+=s.slice(pos,next)
+  const start=next+(kind==='m'?4:5)
+  let depth=1,j=start
+  while(j<s.length&&depth>0){
+   if(s[j]==='['&&s[j+1]==='['){depth++;j+=2}
+   else if(s[j]===']'&&s[j+1]===']'){depth--;if(depth===0)break;j+=2}
+   else j++
+  }
+  const inner=s.slice(start,j)
+  if(kind==='m')out+=hold('<bdi dir="ltr" class="mchip">'+fmtFormulaMath(inner)+'</bdi>')
+  else out+=hold('<bdi dir="ltr" class="echip">'+escHtml(inner)+'</bdi>')
+  pos=j+2
+ }
+ out=escHtml(out)
+ return out.replace(/\uE000(\d+)\uE001/g,(_,idx)=>stash[+idx])
 }
 function stopWalkAuto(){if(walkAuto){clearInterval(walkAuto);walkAuto=null}}
 function fmtEqLine(line){
- return line.split('[[gap]]').map(part=>styleInlineMath(part)).join('<span class="eqGap">·</span>')
+ const parts=line.split('[[sep]]')
+ if(parts.length===1)return `<span class="eqTerm">${fmtFormulaMath(parts[0])}</span>`
+ return parts.map(part=>`<span class="eqTerm">${fmtFormulaMath(part)}</span>`).join('<span class="eqSep" aria-hidden="true"></span>')
 }
 function renderTiles(tiles,cols=''){
  if(!tiles||!tiles.length)return ''
@@ -3837,7 +4010,7 @@ function openFormulas(){
  const bd=mountOverlay(
   `<div class="uxHead"><h3>${icon('sigma')} مرجع قوانين ECE211 والشرح العملي بالرسم</h3><button type="button" data-close-ux aria-label="إغلاق">${icon('x')}</button></div>`+
   `<div class="uxBody"><div class="fTabs" id="f-tabs"></div><div id="f-walk"></div><div class="fStack" id="f-grid"></div></div>`+
-  `<div class="uxFoot"><span>مُطابق 100% لسلايدات المحاضرات 1–9 وشيت 8 (قوانين وخطوات حل فقط بدون حلول أسئلة البنك)</span><span>اختصار سريع: L</span></div>`,
+  `<div class="uxFoot"><span>مُطابق 100% لسلايدات المحاضرات 1–9 وشيت 8 · مرجع القوانين وطرق الحل بالرسم</span><span>اختصار سريع: L</span></div>`,
   'guideModal'
  )
  bd.addEventListener('click',e=>{if(e.target===bd||e.target.closest('[data-close-ux]'))stopWalkAuto()})
@@ -3876,7 +4049,7 @@ function openFormulas(){
   return `<div class="fCard">${parts.join('')}</div>`
  }
  function drawTab(){
-  tabsEl.innerHTML=FORMULA_TABS.map(tb=>`<button type="button" class="fTab${tb.id===activeFormulaTab?' active':''}" data-ftab="${tb.id}">${tb.label}</button>`).join('')
+  tabsEl.innerHTML=FORMULA_TABS.map(tb=>`<button type="button" class="fTab${tb.id===activeFormulaTab?' active':''}" data-ftab="${tb.id}">${fmtRichMath(tb.label)}</button>`).join('')
   const cur=FORMULA_TABS.find(tb=>tb.id===activeFormulaTab)||FORMULA_TABS[0]
   drawWalk(cur.walkthrough)
   gridEl.innerHTML=cur.cards.map(drawCard).join('')
