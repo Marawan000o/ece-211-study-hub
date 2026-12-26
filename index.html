@@ -115,6 +115,11 @@ aside h3{font-weight:900}
 .source svg{width:14px;height:14px}
 .tag.kind{background:var(--ice);color:var(--aqua);border-color:color-mix(in srgb,var(--aqua) 25%,var(--card))}
 .flag{background:var(--soft);border:1px solid #fde68a;color:#92400e;border-radius:999px;font-size:12.5px;min-height:39px;padding:5px 12px;gap:5px;box-shadow:0 2px 6px #7840000b}
+/* Reserve the longer caption so the toolbar doesn't wrap when flagged. */
+.cardTools .flag{border-width:2px}
+.flag-label{display:grid}
+.flag-label::before,.flag-label>span{grid-area:1/1}
+.flag-label::before{content:'معلّم للمراجعة';font-weight:900;visibility:hidden}
 .flag.active,.flag.active:enabled:hover{background:#fee2e2;border:2px solid #dc2626;color:#b91c1c;font-weight:900;box-shadow:0 2px 8px #dc26262e}
 .flag:hover:enabled{background:#fffbeb;color:#92400e;border-color:#f59e0b}
 .dark .flag{background:#422006;color:#fef08a;border-color:#f59e0b}
@@ -1833,7 +1838,8 @@ dialog.diagramOverlay{max-width:96vw;width:fit-content;padding:10px;border:1px s
 
 /* Screen-only performance boost (#bank 141 cards) & mobile 150% scale mblock guard */
 @media screen{
- #app:not(.landing) article{content-visibility:auto;contain-intrinsic-size:auto 460px}
+ /* Single cards and time-sorted results need their actual height immediately. */
+ #app:not(.landing) main:not(.byTime) article:not(:only-of-type){content-visibility:auto;contain-intrinsic-size:auto 460px}
 }
 @media(max-width:540px){
  .mblock{
@@ -2824,10 +2830,7 @@ function handlePractice(q,a,v,button){
   const area=art(q).querySelector('.solView')
   art(q).querySelectorAll('[data-a^="solution-"]').forEach(b=>b.setAttribute('aria-pressed',String(show&&b===button)))
   area.innerHTML=stepContent(item,workedView.get(id))
-  if(show){
-   animate(area,[{opacity:.1,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],220)
-   if(area.getBoundingClientRect().top>innerHeight-230)button.closest('.solActions').scrollIntoView({behavior:motion(),block:'start'})
-  }
+  if(show)animate(area,[{opacity:.1,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],220)
   return true
  }
  if(a!=='grade')return false
@@ -2837,16 +2840,13 @@ function handlePractice(q,a,v,button){
  if(!results.some(r=>typeof r.ok==='boolean')){
   panel.querySelector('.solResponse').innerHTML=whyAnswer(item,results)
   const first=Math.max(0,results.findIndex(r=>r.error))
-  panel.querySelector('[data-response="'+first+'"]').focus()
+  panel.querySelector('[data-response="'+first+'"]').focus({preventScroll:true})
   return true
  }
  const incomplete=results.some(r=>r.skipped||r.error)
  mark(id,incomplete?'left':results.every(r=>r.ok)?'good':'bad',values)
  const response=art(q)?.querySelector('.solResponse')
- if(response){
-  animate(response,[{opacity:.1,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],200)
-  if(response.getBoundingClientRect().bottom>innerHeight-40)response.scrollIntoView({behavior:motion(),block:'center'})
- }
+ if(response)animate(response,[{opacity:.1,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],200)
  return true
 }
 function currentWork(panel,item){
@@ -2908,7 +2908,7 @@ function mark(id,result,attempt=null){
  else s.answers[id]={result:target,at:Date.now(),...(attempt?{attempt}:{})}
  sticky=id;s.id=id
  const bars=Array.from(app.querySelectorAll('.track>*'),x=>x.style.width)
- render(id)
+ render(id,attempt?'[data-a="grade"]':'.rating')
  app.querySelectorAll('.track>*').forEach((x,j)=>animate(x,[{width:bars[j]},{width:x.style.width}],380))
  pop(app.querySelector('[data-a="go-'+id+'"]'))
  pop(art(qObj)?.querySelector('.rating [aria-pressed=true]'))
@@ -2931,7 +2931,7 @@ function pop(el){
  animate(el,[{transform:'scale(.88)'},{transform:'scale(1.13)',offset:.44},{transform:'scale(1)'}],320)
 }
 const flagIcon='<span class="flag-glyph" aria-hidden="true">🚩</span>'
-const flagText=on=>flagIcon+(on?'معلّم للمراجعة':'للمراجعة')
+const flagText=on=>flagIcon+'<span class="flag-label"><span>'+(on?'معلّم للمراجعة':'للمراجعة')+'</span></span>'
 const removeFlags=n=>n?btn('clearflags','مسح الفلاجات ('+n+')','reset','wide'):''
 const dotTitle=q=>refsFor(q,s.lecture)[0]+' · '+en(topicFor(q))+(s.flags[q.id]?' · معلّم للمراجعة 🚩':'')
 function toggleFlag(id){
@@ -3323,13 +3323,43 @@ window.addEventListener('popstate',route)
 window.addEventListener('hashchange',()=>{if(history.state?.hash!==location.hash)route()})
 
 
-function render(anchor){
+// On grading, keep the other articles mounted. Replacing them would discard
+// their measured content-visibility heights and move the question on screen.
+function refreshQuiz(shell,id){
+ const main=app.querySelector('main'),next=shell.querySelector('main')
+ app.querySelector('aside').replaceWith(shell.querySelector('aside'))
+ const before=document.createRange()
+ before.setStart(main,0)
+ before.setEndBefore(main.querySelector('article'))
+ before.deleteContents()
+ const updated=next.querySelector('article')
+ // A new card would otherwise use the 460px estimate for its first frame.
+ updated.style.contentVisibility='visible'
+ requestAnimationFrame(()=>{updated.style.contentVisibility=''})
+ const head=document.createRange()
+ head.setStart(next,0)
+ head.setEndBefore(updated)
+ main.prepend(head.extractContents())
+ const wanted=new Set(visible.map(q=>q.id))
+ for(const el of main.querySelectorAll('article')){
+  if(!wanted.has(el.id)||el.id===id)el.remove()
+ }
+ // A time-sorted question can move, and the previous sticky result can drop out.
+ const following=visible[cursor+1]
+ main.insertBefore(updated,following?art(following):main.querySelector('.foot'))
+}
+let alignedScroll=null
+function render(anchor,control){
 if(page!=='quiz'){save();showMenu();return}
 const activeNoteEl=document.activeElement?.matches?.('textarea[data-note]')?document.activeElement:null
 const activeNoteState=activeNoteEl?{id:activeNoteEl.dataset.note,ss:activeNoteEl.selectionStart,se:activeNoteEl.selectionEnd}:null
 const mapScroll=app.querySelector(".map")?.scrollTop||0,asideScroll=app.querySelector("aside")?.scrollTop||0
 observer.disconnect()
-const y=anchor&&document.getElementById(anchor)?.getBoundingClientRect().top
+const locate=()=>{
+ const article=anchor?document.getElementById(anchor):null
+ return control?article?.querySelector(control):article
+}
+const point=locate(),y=point?.getBoundingClientRect().top
 const all=pool(),N=all.length,count=k=>all.filter(q=>match(q,k)).length,g=count('good'),b=count('bad'),l=N-g-b
 posMap=new Map(all.map((q,idx)=>[q.id,idx+1]))
 visible=list()
@@ -3344,7 +3374,9 @@ const filterBtn=(f,t,k)=>btn('filter-'+f,t+(f==='time'?'':'<b>'+count(f)+'</b>')
 const nav=`<nav class="panel">${btn('prev','السؤال السابق','right','',cursor?'':'disabled')}<b>${icon('focus')}سؤال ${cursor+1} من ${visible.length}</b>${btn('next','السؤال التالي '+icon('left'),'','primary',cursor+1<visible.length?'':'disabled')}</nav>`
 const pct=Math.round(100*(g+b)/N),flg=count('flag')
 const mobileHud=`<div class="mobileHud" aria-label="إحصائيات التقدّم"><div class="mobileHud-row">${btn('open','<b>'+g+'</b> صح','','mh-good','title="الأسئلة الصحيحة · افتح الخريطة"')}${btn('filter-bad','<b>'+b+'</b> غلط','','mh-bad'+(filter==='bad'?' active':''),'title="غلطاتي"')}${btn('filter-left','<b>'+l+'</b> متبقي','','mh-left'+(filter==='left'?' active':''),'title="المتبقي"')}${btn('filter-flag',flagIcon+'<b>'+flg+'</b>','','mh-flag'+(filter==='flag'?' active':''),'title="المعلّمة للمراجعة"')}${btn('open',pct+'%','','mh-pct','dir="ltr" title="افتح خريطة الأسئلة"')}</div><div class="track"><i style="width:${100*g/N}%"></i><em style="width:${100*b/N}%"></em></div></div>`
-app.innerHTML=`<aside><div class="aside-top"><div class="between">${btn('close','','x','mobile','aria-label="إغلاق"')}<div class="brand"><div><b>ECE211 Study Hub</b><br><small>CIRCUITS I</small></div>${icon('bolt').replace('ico','logo')}</div></div>
+const refresh=control&&!single&&point&&visible[cursor]?.id===anchor
+const shell=refresh?document.createElement('div'):app
+shell.innerHTML=`<aside><div class="aside-top"><div class="between">${btn('close','','x','mobile','aria-label="إغلاق"')}<div class="brand"><div><b>ECE211 Study Hub</b><br><small>CIRCUITS I</small></div>${icon('bolt').replace('ico','logo')}</div></div>
 <div class="sep"></div><div class="progHeader"><h3>${s.lecture===-1?'تقدّمك في البنك':'تقدّمك في المحاضرة'}</h3><div class="ringWrap" aria-label="نسبة الإنجاز ${pct}%"><svg class="ringSvg" viewBox="0 0 44 44"><circle class="ringBg" cx="22" cy="22" r="18"/><circle class="ringFg${pct===100?' is-done':''}" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="${(113.1*(1-pct/100)).toFixed(2)}"/></svg><span class="ringVal" dir="ltr">${pct}%</span></div></div>
 <div class="stats"><div class="good"><b>${g}</b>صح</div><div class="bad"><b>${b}</b>غلط</div><div><b>${l}</b>متبقي</div></div>
 <div class="track"><i style="width:${100*g/N}%"></i><em style="width:${100*b/N}%"></em></div><div class="sep"></div></div>
@@ -3353,7 +3385,7 @@ app.innerHTML=`<aside><div class="aside-top"><div class="between">${btn('close',
 <div class="legend">${['صح','غلط','متبقي','معلّم 🚩'].map((x,j)=>'<span style="--c:'+['#18b67a','#ea5661','#b9c8dc','#f3a315'][j]+'">'+x+'</span>').join('')}</div></div>
 <div class="aside-bot"><div class="sep"></div><h3>مراجعة الأسئلة</h3><div class="tools">${filterBtn('bad','غلطاتي','x')}${filterBtn('flag',flagIcon+' المعلّمة','flag')}${filterBtn('left','المتبقي','clock')}${filterBtn('','الكل','grid')}${filterBtn('time','بترتيب الحل','list')}</div>
 <div class="sep"></div><div class="tools actions">${btn('mix',s.order.length?'إلغاء الخلط':'خلط الأسئلة','shuffle',s.order.length?'active':'')}${btn('print','طباعة / PDF','print')}${btn('tools','بياناتي','save','','title="نسخ احتياطي أو تصفير التقدّم"')}${btn('shortcuts','اختصارات','kbd','','title="اختصارات الكيبورد (?)"')}${removeFlags(flg)}</div><div class="asideTimer">${btn('timer','<i class="timerDot"></i><span>مؤقت المذاكرة:</span> <span class="tClock" dir="ltr">'+fmtClock(getTimerSec())+'</span>','clock','timerMain'+(timerOn?' running':''),'aria-label="مؤقت المذاكرة"')}${btn('treset','','reset','timerResetBtn','title="تصفير المؤقت" aria-label="تصفير المؤقت"')}</div></div></aside>
-<main><header><div class="row">${rootLink()}${btn('open','<span>الأسئلة</span>','grid','mobile primary','aria-label="خريطة الأسئلة"')}${menu('lec',[[-1,'Question Bank'],...available.map(({n})=>[n,describe(n)])],s.lecture,'المحاضرات')}<a class="sectionLink" href="#lectures">فهرس المحاضرات</a></div>
+<main class="${filter==='time'?'byTime':''}"><header><div class="row">${rootLink()}${btn('open','<span>الأسئلة</span>','grid','mobile primary','aria-label="خريطة الأسئلة"')}${menu('lec',[[-1,'Question Bank'],...available.map(({n})=>[n,describe(n)])],s.lecture,'المحاضرات')}<a class="sectionLink" href="#lectures">فهرس المحاضرات</a></div>
 ${settings()}</header>
 <section class="hero">${traces}<div><small dir="ltr">ECE211 &nbsp; / &nbsp; CIRCUITS I</small><h1 class="quizName" dir="ltr">${titles[s.lecture]||"Question Bank"}</h1><span><bdi>${s.lecture===-1?"كل المحاضرات":describe(s.lecture)}</bdi> · <bdi>${arCount(N,'سؤال واحد','سؤالان','أسئلة','سؤال')}</bdi> · <bdi>${arCount(lec.topics.length,'موضوع واحد','موضوعان','موضوعات','موضوع')}</bdi></span></div></section>
 ${mobileHud}
@@ -3362,8 +3394,9 @@ ${printSummary(visible)}
 ${menu('topic',[['','All topics'],...lec.topics.map(x=>[x,en(x)])],topic,'الموضوع')}${sourceOptions(all).length>2?menu('source',sourceOptions(all),source,'المصدر'):''}${topic||source||filter||query?btn('clear','إلغاء الكل','x','clear'):''}</div></div>
 ${activeFilterChips(visible.length,N)}
 ${storageError?'<div class="notice">تعذّر حفظ التقدّم في المتصفح.</div>':''}
-${!visible.length?'<div class="panel empty">مفيش أسئلة مطابقة حاليًا'+btn('clear','عرض كل الأسئلة')+'</div>':single?card(visible[cursor])+nav:visible.map(card).join('')}
+${!visible.length?'<div class="panel empty">مفيش أسئلة مطابقة حاليًا'+btn('clear','عرض كل الأسئلة')+'</div>':single?card(visible[cursor])+nav:refresh?card(visible[cursor]):visible.map(card).join('')}
 <div class="foot">أسئلة المحاضرات ١–٩ والشيتات ١–٨ · حلول وتصحيح وتقييم ذاتي لكل الأسئلة</div><div class="printFoot" dir="ltr">ECE211 Study Hub · Electric Circuits I · by Marawan Badawey</div></main>${btn("top","","left","backtop",'aria-label="الرجوع لأعلى"')}`
+if(refresh)refreshQuiz(shell,anchor)
 app.querySelector('aside').scrollTop=asideScroll
 app.querySelector('.map').scrollTop=mapScroll
 syncMap()
@@ -3374,8 +3407,14 @@ if(activeNoteState){
 }
 readPosition()
 requestAnimationFrame(readPosition)
-if(anchor&&s.mode==='all')app.querySelectorAll('article').forEach(el=>{if(el.getBoundingClientRect().top>=innerHeight)observer.observe(el)})
-if(y!=null&&document.getElementById(anchor))scrollBy(0,document.getElementById(anchor).getBoundingClientRect().top-y)
+if(anchor&&s.mode==='all')app.querySelectorAll('article').forEach(el=>{if(el.id!==anchor&&el.getBoundingClientRect().top>=innerHeight)observer.observe(el)})
+const current=locate()
+if(y!=null&&current){
+ if(control)sizePaperMath(current.closest('article'))
+ const delta=current.getBoundingClientRect().top-y
+ if(Math.abs(delta)>1)scrollBy({top:delta,behavior:'instant'})
+ if(control&&!single)alignedScroll=scrollY
+}
 }
 function syncMap(){
  const grid=app.querySelector('.map'),now=grid?.querySelector('.current')
@@ -4860,7 +4899,10 @@ window.addEventListener('resize',()=>{
 })
 window.addEventListener('scroll',()=>{
  readPosition()
- if(s.mode!=='all'||!visible.length)return
+ // A layout correction isn't a request to select the neighbouring question.
+ const aligned=alignedScroll
+ alignedScroll=null
+ if(s.mode!=='all'||!visible.length||scrollY===aligned)return
  const q=visible.find(q=>art(q)?.getBoundingClientRect().bottom>innerHeight*.32)
  if(q&&q.id!==s.id){
   s.id=q.id;saveSoon()
